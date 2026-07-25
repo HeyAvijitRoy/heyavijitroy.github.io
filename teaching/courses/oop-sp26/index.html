@@ -128,7 +128,7 @@
 
 </head>
 
-<body>
+<body class="main-site course-site">
   <!-- HEADER -->
   <header class="site-header">
     <div class="container nav">
@@ -158,8 +158,10 @@
         </ol>
       </nav>
       <div class="course-hero">
-        <span class="badge">Spring 2026</span> <span class="badge"
-          style="background: rgba(16,185,129,0.1); color: #10b981;">John Jay College</span>
+        <div class="course-context" aria-label="Course term and institution">
+          <span class="course-term">Spring 2026</span>
+          <span class="course-institution">John Jay College</span>
+        </div>
         <h1>CSCI 272: Object-Oriented Programming (C++)</h1>
         <p class="lead" style="max-width: none; font-size: 1.15rem; line-height: 1.8;">
           This course builds practical C++ skills through object-oriented design: classes, composition, operator
@@ -171,22 +173,21 @@
           <strong>Note:</strong> This page contains the full course syllabus for CSCI 272.
         </p>
 
-        <div class="instructor-meta" style="display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap;">
-          <div class="meta-group">
-            <div class="meta-item"><i class="fa-solid fa-user-tie"></i> <strong>Instructor:</strong> Avijit Roy</div>
-            <div class="meta-item"><i class="fa-solid fa-door-open"></i> <strong>Office:</strong> NB 6.63.29</div>
+        <div class="instructor-meta">
+          <div class="meta-item"><i class="fa-solid fa-user-tie"></i> <strong>Instructor:</strong> Avijit Roy</div>
+          <div class="meta-item meta-item-schedule">
+            <i class="fa-regular fa-clock"></i>
+            <strong>Schedule:</strong>
+            <span class="meta-schedule-lines">
+              <span>Section 1: Mon &amp; Wed, 09:25 AM – 10:40 AM</span>
+              <span>Section 2: Mon &amp; Wed, 10:50 AM – 12:05 PM</span>
+            </span>
           </div>
-
-          <div class="meta-item" style="align-items: flex-start;">
-            <i class="fa-regular fa-clock" style="margin-top: 4px;"></i>
-            <div>
-              <strong>Schedule:</strong><br>
-              <span style="font-size: 0.9rem; color: var(--muted-text);">Section 1: Mon &amp; Wed, 09:25 AM – 10:40
-                AM</span><br>
-              <span style="font-size: 0.9rem; color: var(--muted-text);">Section 2: Mon &amp; Wed, 10:50 AM – 12:05
-                PM</span>
-            </div>
-          </div>
+          <div class="meta-item"><i class="fa-solid fa-door-open"></i> <strong>Office:</strong> NB 6.63.29</div>
+          <a class="course-meta-logo" href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer"
+            aria-label="John Jay College of Criminal Justice">
+            <img src="../../../assets/img/JJC_Logo.png" alt="John Jay College of Criminal Justice Logo">
+          </a>
         </div>
 
         <div class="cta" style="margin-top: 32px;">
@@ -428,7 +429,7 @@
 
         <div class="card-grid"
           style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-          <article class="card editorial-block" style="border-left-color: var(--brand);">
+          <article class="card editorial-block">
             <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 12px;">Grading
               Breakdown</h3>
             <table class="nice-table" style="margin-top: 0;">
@@ -462,7 +463,7 @@
             </table>
           </article>
 
-          <article class="card editorial-block" style="border-left-color: #10b981;">
+          <article class="card editorial-block">
             <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 12px; color: #10b981;">
               Extra Credit Policy</h3>
             <p class="muted">Students will have multiple opportunities throughout the semester to earn extra credit.
@@ -488,7 +489,7 @@
           style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 1.5rem;">
 
           <!-- 1. Course Expectations -->
-          <article class="card editorial-block" style="border-left-color: var(--brand);">
+          <article class="card editorial-block">
             <h3>Course Expectations</h3>
             <p>
               This course meets twice per week in person. You are expected to keep up with weekly materials,
@@ -534,7 +535,7 @@
           </article>
 
           <!-- 4. Attendance -->
-          <article class="card editorial-block" style="border-left-color: var(--brand);">
+          <article class="card editorial-block">
             <h3>Attendance</h3>
             <p>
               Regular attendance is crucial. More than 3 unexcused absences may lower your final grade by
@@ -549,8 +550,8 @@
           </article>
 
           <!-- 5. Late Work & Make-Up Policy -->
-          <article class="card editorial-block" style="border-left-color: #f59e0b;">
-            <h3 style="color: #f59e0b;">Late Work &amp; Make-Up Policy</h3>
+          <article class="card editorial-block policy-late-work">
+            <h3>Late Work &amp; Make-Up Policy</h3>
             <ul>
               <li><strong>Quizzes, labs, and participation tasks:</strong> You must submit these on time. They cannot be
                 made up because feedback is required before the next module starts.</li>
@@ -563,7 +564,7 @@
           </article>
 
           <!-- 6. Academic Integrity -->
-          <article class="card editorial-block" style="border-left-color: #ef4444;">
+          <article class="card editorial-block">
             <h3 style="color: #ef4444;">Academic Integrity</h3>
             <p>
               All submitted work must be your own. Sharing solutions, copying code without attribution, or submitting
@@ -581,7 +582,7 @@
           </article>
 
           <!-- 7. Use of AI Tools -->
-          <article class="card editorial-block" style="border-left-color: #8b5cf6;">
+          <article class="card editorial-block">
             <h3 style="color: #8b5cf6;">Use of AI Tools</h3>
             <ul>
               <li>Use AI tools to learn and explore ideas &mdash; not as a substitute for your own work.</li>

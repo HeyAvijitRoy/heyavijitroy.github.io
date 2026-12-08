@@ -48,6 +48,7 @@ His recent work includes adversarial robustness evaluation of perceptual hashing
 - Adjunct Assistant Professor, Division of Computer Science, Mathematics and Science, Lesley H. and William L. Collins College of Professional Studies, St. John's University (September 2026-present; graduate digital forensics)
 - Data Analyst, CUNY Central Office / International Student and Scholar Services (ISSS) (July 2024-present): SEVIS data validation and enrollment analytics across CUNY's 25 colleges
 - AI and cybersecurity researcher involved in CUNY-affiliated research activities
+- Principal Investigator, NAIRR Pilot Start-Up allocation NAIRR260688, trustworthy multilingual language models in Bengali and other underserved languages (December 2026-present)
 - Principal Investigator, NSF ACCESS allocation CIS260616, Bengali programming assistance (April 2026-present)
 - Researcher and Allocation Manager, NSF ACCESS allocation CIS260131, adversarial attacks on perceptual image hashing (January 2026-present)
 
@@ -144,6 +145,7 @@ Avijit Roy is a co-author of the Wiley Applied Research article "AI-Driven and C
 
 ## Current and Ongoing Projects
 
+- Trustworthy Multilingual Language Models: NAIRR Pilot Start-Up allocation NAIRR260688 (PI: Avijit Roy), awarded December 8, 2026, providing 2,000 GPU hours on the SDSC Expanse AI Resource through March 7, 2027, for research on answer quality, evaluation reliability, and robustness in Bengali and other underserved languages. Listing: https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260688. Research support: https://avijitroy.com/research/#nairr-260688.
 - LaPEL AI Strand: $25,000 in CUNY AI Innovation Fund support awarded in November 2026 for validation and deployment of an AI-assisted Spanish placement platform at John Jay College. Avijit Roy serves as Developer; PI: Cristina Lozano-Argüelles. Research support: https://avijitroy.com/research/#lapel-ai-strand.
 - ZeroRoll: Privacy-preserving attendance and identity verification system using client-side face recognition and ciphertext-only server storage.
 - SecureBench: Browser-native benchmark for privacy-preserving client-side AI inference across ONNX Runtime Web, TensorFlow.js, Transformers.js, WebGPU, and WASM.

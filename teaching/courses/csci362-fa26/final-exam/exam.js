@@ -4,7 +4,7 @@
   const LETTERS = "ABCDEFGH";
   const $ = id => document.getElementById(id);
   let questions = [];
-  let state = JSON.parse(sessionStorage.getItem(STORE) || "null") || { name: "", pass: "", answers: {}, receipt: "" };
+  let state = JSON.parse(sessionStorage.getItem(STORE) || "null") || { name: "", emplid: "", pass: "", answers: {}, receipt: "" };
   let sending = false;
   let finished = false;
   const save = () => sessionStorage.setItem(STORE, JSON.stringify(state));
@@ -27,16 +27,20 @@
 
   const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 
-  async function unlock(pass) {
-    const response = await fetch("exam.json", { cache: "no-store" });
+  // The passcode and EMPL ID together unlock the exam key. No IDs are stored in the file.
+  async function unlock(pass, emplid) {
+    const response = await fetch("exam.json?v=2", { cache: "no-store" });
     if (!response.ok) throw new Error("network");
     const box = await response.json();
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-    const key = await crypto.subtle.deriveKey(
-      { name: "PBKDF2", hash: "SHA-256", salt: bytes(box.salt), iterations: 600000 },
-      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
-    return JSON.parse(new TextDecoder().decode(plain));
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(`${pass}:${emplid}`), "PBKDF2", false, ["deriveBits"]);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-512", salt: bytes(box.salt), iterations: 1000000 }, base, 512));
+    const entry = box.keys[btoa(String.fromCharCode(...bits.slice(0, 16)))];
+    if (!entry) return null;
+    const open = async (key, iv, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(iv) },
+      await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["decrypt"]), bytes(data));
+    const examKey = await open(bits.slice(32), entry[0], entry[1]);
+    return JSON.parse(new TextDecoder().decode(await open(examKey, box.iv, box.data)));
   }
 
   function render() {
@@ -100,7 +104,7 @@
     updateProgress();
   }
 
-  const answerText = () => ["CSCI 362 FINAL EXAM", `Name: ${state.name}`,
+  const answerText = () => ["CSCI 362 FINAL EXAM", `Name: ${state.name}`, `EMPL ID: ${state.emplid}`,
     ...questions.map((_, i) => `Q${i + 1}: ${(state.answers[i + 1] || []).join(",")}`)].join("\n");
 
   function say(id, message, error) {
@@ -146,20 +150,27 @@
     e.preventDefault();
     const name = $("studentName").value.trim();
     const pass = $("passcode").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const emplid = $("emplid").value.replace(/\D/g, "");
     if (!name) return say("gate-status", "Enter your full name.", true);
+    if (emplid.length !== 8) return say("gate-status", "Enter your 8-digit EMPL ID.", true);
+    if (!pass) return say("gate-status", "Enter the exam passcode.", true);
     $("start").disabled = true;
     say("gate-status", "Opening the exam…");
     try {
-      const loaded = await unlock(pass);
+      const loaded = await unlock(pass, emplid);
+      if (!loaded) {
+        say("gate-status", "That EMPL ID and passcode do not match. Check both and try again.", true);
+        $("start").disabled = false;
+        return;
+      }
       state.name = name;
+      state.emplid = emplid;
       state.pass = pass;
       save();
       questions = loaded;
       render();
-    } catch (error) {
-      say("gate-status", error.name === "OperationError"
-        ? "That passcode is not correct."
-        : "The exam could not load. Check your connection and try again.", true);
+    } catch {
+      say("gate-status", "The exam could not load. Check your connection and try again.", true);
     }
     $("start").disabled = false;
   });
@@ -186,7 +197,7 @@
     fields.forEach(f => { f.disabled = true; });
     say("submit-status", "Saving your exam. Do not close this tab…");
     try {
-      await send({ name: `CSCI 362 | ${state.name}`, code: answerText(), output: "", receipt: state.receipt });
+      await send({ name: `CSCI 362 | ${state.name} | ${state.emplid}`, code: answerText(), output: "", receipt: state.receipt });
       finished = true;
       sessionStorage.removeItem(STORE);
       $("receipt").textContent = `${state.name}, your answers were saved. Receipt: ${state.receipt}`;
@@ -213,6 +224,7 @@
   // After an accidental refresh, reopen the exam with the saved answers.
   if (state.pass) {
     $("studentName").value = state.name;
+    $("emplid").value = state.emplid;
     $("passcode").value = state.pass;
     $("gate").requestSubmit();
   }

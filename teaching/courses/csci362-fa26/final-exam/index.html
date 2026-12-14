@@ -7,7 +7,7 @@
     <title>CSCI 362 Final Exam</title>
     <link rel="canonical" href="https://avijitroy.com/teaching/courses/csci362-fa26/final-exam/" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4VM6347X4"></script>
 <script>
@@ -26,9 +26,11 @@
             <p>Databases and Data Mining, Fall 2026</p>
         </header>
 
-        <form id="gate" class="card">
+        <form id="gate" class="card" novalidate>
             <label for="studentName">Full name</label>
             <input id="studentName" type="text" autocomplete="off" maxlength="90" required>
+            <label for="emplid">EMPL ID (8 digits)</label>
+            <input id="emplid" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required>
             <label for="passcode">Exam passcode</label>
             <input id="passcode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
             <button id="start" type="submit">Start Exam</button>
@@ -53,7 +55,7 @@
         </section>
         <noscript><p class="card">This exam needs JavaScript. Please turn it on or use another browser.</p></noscript>
     </main>
-    <script src="exam.js"></script>
+    <script src="exam.js?v=2"></script>
 </body>
 
 </html>

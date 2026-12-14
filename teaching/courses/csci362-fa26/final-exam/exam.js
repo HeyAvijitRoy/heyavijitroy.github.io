@@ -4,6 +4,7 @@
   const LETTERS = "ABCDEFGH";
   const $ = id => document.getElementById(id);
   let questions = [];
+  let order = []; // display position -> original question index
   let state = JSON.parse(sessionStorage.getItem(STORE) || "null") || { name: "", emplid: "", pass: "", answers: {}, receipt: "" };
   let sending = false;
   let finished = false;
@@ -43,13 +44,34 @@
     return JSON.parse(new TextDecoder().decode(await open(examKey, box.iv, box.data)));
   }
 
+  // Each EMPL ID gives its own fixed order, so a refresh shows the same exam.
+  function shuffled(length, label) {
+    let seed = 2166136261;
+    for (const ch of `${state.emplid}:${label}`) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619);
+    const random = () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const list = Array.from({ length }, (_, i) => i);
+    for (let i = length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  // Inputs keep the original question numbers and letters, so saved answers match the key.
   function render() {
-    questions.forEach((q, i) => {
-      const n = i + 1;
+    order = shuffled(questions.length, "questions");
+    order.forEach((index, position) => {
+      const q = questions[index];
+      const n = index + 1;
       const saved = state.answers[n] || [];
       const card = document.createElement("section");
       card.className = "question";
-      card.innerHTML = `<h2 id="h${n}">Question ${n} <span>(${q.p} point${q.p === 1 ? "" : "s"})</span></h2><div class="body">${q.q}</div>`;
+      card.innerHTML = `<h2 id="h${n}">Question ${position + 1} <span>(${q.p} point${q.p === 1 ? "" : "s"})</span></h2><div class="body">${q.q}</div>`;
       if (q.t === "SA") {
         const input = document.createElement("input");
         input.type = "text";
@@ -63,7 +85,9 @@
         const group = document.createElement("div");
         group.setAttribute("role", q.t === "MS" ? "group" : "radiogroup");
         group.setAttribute("aria-labelledby", `h${n}`);
-        q.o.forEach((option, j) => {
+        const choices = q.t === "TF" ? [0, 1] : shuffled(q.o.length, `q${n}`);
+        choices.forEach((j, place) => {
+          const option = q.o[j];
           const label = document.createElement("label");
           label.className = "option";
           const input = document.createElement("input");
@@ -72,7 +96,7 @@
           input.value = LETTERS[j];
           input.checked = saved.includes(LETTERS[j]);
           const text = document.createElement("span");
-          text.innerHTML = `${LETTERS[j]}. ${option}`;
+          text.innerHTML = `${LETTERS[place]}. ${option}`;
           label.append(input, text);
           group.append(label);
         });
@@ -87,7 +111,7 @@
     updateProgress();
   }
 
-  const unanswered = () => questions.map((_, i) => i + 1).filter(n => !(state.answers[n] || []).length);
+  const unanswered = () => order.flatMap((index, position) => (state.answers[index + 1] || []).length ? [] : [position + 1]);
 
   function updateProgress() {
     $("progress").textContent = `${questions.length - unanswered().length} of ${questions.length} questions answered`;

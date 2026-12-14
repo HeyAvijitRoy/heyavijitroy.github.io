@@ -1,0 +1,219 @@
+(() => {
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzwQiHCPpQ5D_Zmp7MRQlsA_n3TyTsZXen8reO5UlDK-NF1Myh_yhduS5DCHY1BMBGP/exec";
+  const STORE = "csci362-fa26-final";
+  const LETTERS = "ABCDEFGH";
+  const $ = id => document.getElementById(id);
+  let questions = [];
+  let state = JSON.parse(sessionStorage.getItem(STORE) || "null") || { name: "", pass: "", answers: {}, receipt: "" };
+  let sending = false;
+  let finished = false;
+  const save = () => sessionStorage.setItem(STORE, JSON.stringify(state));
+
+  // Copy, paste and related shortcuts are disabled during the exam.
+  for (const type of ["copy", "cut", "paste", "contextmenu", "dragstart", "drop"]) {
+    document.addEventListener(type, e => e.preventDefault(), true);
+  }
+  document.addEventListener("beforeinput", e => {
+    if (/^insertFrom(Paste|Drop|Yank)/.test(e.inputType)) e.preventDefault();
+  }, true);
+  document.addEventListener("keydown", e => {
+    const key = e.key.toLowerCase();
+    if (((e.ctrlKey || e.metaKey) && ["c", "x", "v", "a", "p", "s", "u"].includes(key)) ||
+        (e.shiftKey && key === "insert") || (e.ctrlKey && key === "insert")) e.preventDefault();
+  }, true);
+  window.addEventListener("beforeunload", e => {
+    if (questions.length && !finished) e.preventDefault();
+  });
+
+  const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+
+  async function unlock(pass) {
+    const response = await fetch("exam.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("network");
+    const box = await response.json();
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt: bytes(box.salt), iterations: 600000 },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  function render() {
+    questions.forEach((q, i) => {
+      const n = i + 1;
+      const saved = state.answers[n] || [];
+      const card = document.createElement("section");
+      card.className = "question";
+      card.innerHTML = `<h2 id="h${n}">Question ${n} <span>(${q.p} point${q.p === 1 ? "" : "s"})</span></h2><div class="body">${q.q}</div>`;
+      if (q.t === "SA") {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = `q${n}`;
+        input.maxLength = 40;
+        input.autocomplete = "off";
+        input.setAttribute("aria-labelledby", `h${n}`);
+        input.value = saved[0] || "";
+        card.append(input);
+      } else {
+        const group = document.createElement("div");
+        group.setAttribute("role", q.t === "MS" ? "group" : "radiogroup");
+        group.setAttribute("aria-labelledby", `h${n}`);
+        q.o.forEach((option, j) => {
+          const label = document.createElement("label");
+          label.className = "option";
+          const input = document.createElement("input");
+          input.type = q.t === "MS" ? "checkbox" : "radio";
+          input.name = `q${n}`;
+          input.value = LETTERS[j];
+          input.checked = saved.includes(LETTERS[j]);
+          const text = document.createElement("span");
+          text.innerHTML = `${LETTERS[j]}. ${option}`;
+          label.append(input, text);
+          group.append(label);
+        });
+        card.append(group);
+      }
+      $("questions").append(card);
+    });
+    // A refresh during submission keeps the answers locked to what was already sent.
+    if (state.receipt) $("questions").querySelectorAll("input").forEach(f => { f.disabled = true; });
+    $("gate").hidden = true;
+    $("exam").hidden = false;
+    updateProgress();
+  }
+
+  const unanswered = () => questions.map((_, i) => i + 1).filter(n => !(state.answers[n] || []).length);
+
+  function updateProgress() {
+    $("progress").textContent = `${questions.length - unanswered().length} of ${questions.length} questions answered`;
+  }
+
+  function collect() {
+    questions.forEach((q, i) => {
+      const fields = [...document.getElementsByName(`q${i + 1}`)];
+      state.answers[i + 1] = q.t === "SA"
+        ? fields.map(f => f.value.trim()).filter(Boolean)
+        : fields.filter(f => f.checked).map(f => f.value);
+    });
+    save();
+    updateProgress();
+  }
+
+  const answerText = () => ["CSCI 362 FINAL EXAM", `Name: ${state.name}`,
+    ...questions.map((_, i) => `Q${i + 1}: ${(state.answers[i + 1] || []).join(",")}`)].join("\n");
+
+  function say(id, message, error) {
+    $(id).textContent = message;
+    $(id).classList.toggle("error", !!error);
+  }
+
+  // Sends through the existing exam submission service, which answers by postMessage.
+  function send(submission) {
+    return new Promise((resolve, reject) => {
+      const channel = crypto.randomUUID();
+      const frame = document.createElement("iframe");
+      let peer;
+      const finish = (done, value) => {
+        clearTimeout(timer);
+        window.removeEventListener("message", listen);
+        frame.remove();
+        done(value);
+      };
+      const listen = event => {
+        if (!/^https:\/\/(script\.google\.com|(?:[a-z0-9-]+\.)?[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(event.origin)) return;
+        const message = event.data;
+        if (!message || message.channel !== channel) return;
+        if (message.kind === "exam-ready" && !peer) {
+          peer = event.source;
+          peer.postMessage({ kind: "exam-submit", channel, submission }, event.origin);
+        } else if (message.kind === "exam-result" && event.source === peer) {
+          if (message.receipt === submission.receipt) finish(resolve);
+          else finish(reject, new Error("not saved"));
+        }
+      };
+      const timer = setTimeout(() => finish(reject, new Error("timeout")), 45000);
+      window.addEventListener("message", listen);
+      frame.hidden = true;
+      frame.title = "Submission connection";
+      frame.referrerPolicy = "no-referrer";
+      frame.src = `${ENDPOINT}?channel=${channel}`;
+      document.body.append(frame);
+    });
+  }
+
+  $("gate").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("studentName").value.trim();
+    const pass = $("passcode").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!name) return say("gate-status", "Enter your full name.", true);
+    $("start").disabled = true;
+    say("gate-status", "Opening the exam…");
+    try {
+      const loaded = await unlock(pass);
+      state.name = name;
+      state.pass = pass;
+      save();
+      questions = loaded;
+      render();
+    } catch (error) {
+      say("gate-status", error.name === "OperationError"
+        ? "That passcode is not correct."
+        : "The exam could not load. Check your connection and try again.", true);
+    }
+    $("start").disabled = false;
+  });
+
+  $("exam").addEventListener("input", collect);
+  $("exam").addEventListener("change", collect);
+  // Enter in an answer box must not submit the exam.
+  $("exam").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") e.preventDefault();
+  });
+
+  $("exam").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (sending || finished) return;
+    collect();
+    const missing = unanswered();
+    const warning = missing.length ? `You have not answered: ${missing.join(", ")}.\n\n` : "";
+    if (!confirm(`${warning}Submit your exam now? You cannot change it afterward.`)) return;
+    sending = true;
+    state.receipt ||= crypto.randomUUID();
+    save();
+    $("submit-exam").disabled = true;
+    const fields = [...$("questions").querySelectorAll("input")];
+    fields.forEach(f => { f.disabled = true; });
+    say("submit-status", "Saving your exam. Do not close this tab…");
+    try {
+      await send({ name: `CSCI 362 | ${state.name}`, code: answerText(), output: "", receipt: state.receipt });
+      finished = true;
+      sessionStorage.removeItem(STORE);
+      $("receipt").textContent = `${state.name}, your answers were saved. Receipt: ${state.receipt}`;
+      $("questions").textContent = "";
+      $("exam").hidden = true;
+      $("done").hidden = false;
+      scrollTo(0, 0);
+    } catch {
+      // The save may have gone through, so a retry sends the same locked answers.
+      say("submit-status", "The server did not confirm the save. Press Submit Exam to try again. If it keeps failing, download your answers and tell your instructor.", true);
+      $("submit-exam").disabled = false;
+      $("download").hidden = false;
+    }
+    sending = false;
+  });
+
+  $("download").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([answerText()], { type: "text/plain" }));
+    link.download = `CSCI362-Final-${state.name.replace(/[^\w-]+/g, "_")}.txt`;
+    link.click();
+  });
+
+  // After an accidental refresh, reopen the exam with the saved answers.
+  if (state.pass) {
+    $("studentName").value = state.name;
+    $("passcode").value = state.pass;
+    $("gate").requestSubmit();
+  }
+})();

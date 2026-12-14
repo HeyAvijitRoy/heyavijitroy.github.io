@@ -3,11 +3,15 @@
   const STORE = "csci362-fa26-final";
   const LETTERS = "ABCDEFGH";
   const $ = id => document.getElementById(id);
+  const MINUTES = 70;
   let questions = [];
   let order = []; // display position -> original question index
   let state = JSON.parse(sessionStorage.getItem(STORE) || "null") || { name: "", emplid: "", pass: "", answers: {}, receipt: "" };
   let sending = false;
   let finished = false;
+  let testing = false;
+  let record = {};
+  let clock;
   const save = () => sessionStorage.setItem(STORE, JSON.stringify(state));
 
   // Copy, paste and related shortcuts are disabled during the exam.
@@ -30,7 +34,7 @@
 
   // The passcode and EMPL ID together unlock the exam key. No IDs are stored in the file.
   async function unlock(pass, emplid) {
-    const response = await fetch("exam.json?v=2", { cache: "no-store" });
+    const response = await fetch("exam.json?v=3", { cache: "no-store" });
     if (!response.ok) throw new Error("network");
     const box = await response.json();
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(`${pass}:${emplid}`), "PBKDF2", false, ["deriveBits"]);
@@ -38,6 +42,7 @@
       { name: "PBKDF2", hash: "SHA-512", salt: bytes(box.salt), iterations: 1000000 }, base, 512));
     const entry = box.keys[btoa(String.fromCharCode(...bits.slice(0, 16)))];
     if (!entry) return null;
+    testing = entry.length > 2;
     const open = async (key, iv, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(iv) },
       await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["decrypt"]), bytes(data));
     const examKey = await open(bits.slice(32), entry[0], entry[1]);
@@ -128,7 +133,7 @@
     updateProgress();
   }
 
-  const answerText = () => ["CSCI 362 FINAL EXAM", `Name: ${state.name}`, `EMPL ID: ${state.emplid}`,
+  const answerText = () => ["CSCI 362 FINAL EXAM", `Name: ${state.name}`, `EMPL ID: ${state.emplid}`, `Started: ${new Date(state.started).toLocaleString("en-US")}`,
     ...questions.map((_, i) => `Q${i + 1}: ${(state.answers[i + 1] || []).join(",")}`)].join("\n");
 
   function say(id, message, error) {
@@ -190,9 +195,18 @@
       state.name = name;
       state.emplid = emplid;
       state.pass = pass;
+      record = testing ? {} : JSON.parse(localStorage.getItem(recordKey()) || "{}");
+      if (record.done) {
+        state.pass = "";
+        sessionStorage.removeItem(STORE);
+        say("gate-status", "This exam was already submitted for that EMPL ID. See your instructor.", true);
+        $("start").disabled = false;
+        return;
+      }
       save();
       questions = loaded;
       render();
+      startClock();
     } catch {
       say("gate-status", "The exam could not load. Check your connection and try again.", true);
     }
@@ -206,37 +220,78 @@
     if (e.key === "Enter" && e.target.tagName === "INPUT") e.preventDefault();
   });
 
-  $("exam").addEventListener("submit", async e => {
-    e.preventDefault();
+  async function submitExam(attempts) {
     if (sending || finished) return;
     collect();
-    const missing = unanswered();
-    const warning = missing.length ? `You have not answered: ${missing.join(", ")}.\n\n` : "";
-    if (!confirm(`${warning}Submit your exam now? You cannot change it afterward.`)) return;
     sending = true;
     state.receipt ||= crypto.randomUUID();
     save();
     $("submit-exam").disabled = true;
-    const fields = [...$("questions").querySelectorAll("input")];
-    fields.forEach(f => { f.disabled = true; });
+    $("questions").querySelectorAll("input").forEach(f => { f.disabled = true; });
     say("submit-status", "Saving your exam. Do not close this tab…");
-    try {
-      await send({ name: `CSCI 362 | ${state.name} | ${state.emplid}`, code: answerText(), output: "", receipt: state.receipt });
+    const submission = { name: `CSCI 362 | ${state.name} | ${state.emplid}`, code: answerText(), output: "", receipt: state.receipt };
+    let saved = false;
+    while (!saved && attempts-- > 0) {
+      try {
+        await send(submission);
+        saved = true;
+      } catch { /* The same receipt and locked answers are sent again. */ }
+    }
+    if (saved) {
       finished = true;
+      clearInterval(clock);
+      if (!testing) localStorage.setItem(recordKey(), JSON.stringify({ ...record, done: true }));
       sessionStorage.removeItem(STORE);
       $("receipt").textContent = `${state.name}, your answers were saved. Receipt: ${state.receipt}`;
       $("questions").textContent = "";
       $("exam").hidden = true;
       $("done").hidden = false;
       scrollTo(0, 0);
-    } catch {
-      // The save may have gone through, so a retry sends the same locked answers.
+    } else {
       say("submit-status", "The server did not confirm the save. Press Submit Exam to try again. If it keeps failing, download your answers and tell your instructor.", true);
       $("submit-exam").disabled = false;
       $("download").hidden = false;
+      $("submit-status").scrollIntoView({ block: "center" });
     }
     sending = false;
+  }
+
+  $("exam").addEventListener("submit", e => {
+    e.preventDefault();
+    if (sending || finished) return;
+    collect();
+    const missing = unanswered();
+    const warning = missing.length ? `You have not answered: ${missing.join(", ")}.\n\n` : "";
+    if (confirm(`${warning}Submit your exam now? You cannot change it afterward.`)) submitExam(1);
   });
+
+  // The start time is kept per EMPL ID, so a refresh or a new tab does not add time.
+  function recordKey() {
+    let hash = 2166136261;
+    for (const ch of state.emplid) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+    return `${STORE}-${(hash >>> 0).toString(36)}`;
+  }
+
+  function startClock() {
+    const minutes = testing && Number(new URLSearchParams(location.search).get("minutes")) || MINUTES;
+    const started = testing ? state.started : record.started;
+    const deadline = (started || Date.now()) + minutes * 60000;
+    state.started = deadline - minutes * 60000;
+    record.started = state.started;
+    if (!testing) localStorage.setItem(recordKey(), JSON.stringify(record));
+    save();
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      $("timer").textContent = left ? `Time left: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "Time is up";
+      $("timer").classList.toggle("low", left <= 300);
+      if (!left) {
+        clearInterval(clock);
+        submitExam(3);
+      }
+    };
+    clock = setInterval(tick, 1000);
+    tick();
+  }
 
   $("download").addEventListener("click", () => {
     const link = document.createElement("a");

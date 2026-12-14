@@ -20,3 +20,5 @@ button:disabled { background: #7d8ba0; cursor: default; }
 .status.error { color: #a12438; }
 [hidden] { display: none !important; }
 @media print { body { display: none; } }
+.timer { position: sticky; top: 8px; z-index: 1; margin: 0 0 16px; padding: 10px 20px; color: white; background: #1d54a2; border-radius: 10px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.timer.low { background: #a12438; }

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSCI 272 Employee Payroll OOP Checker</title>
+    <link rel="canonical" href="https://avijitroy.com/teaching/courses/csci272-fa26/final-xm-validator/" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>CSCI 272 Final Coding Checker</h1>
+            <p class="subtitle">Paste your C++ code and program output to get a checklist score estimate.</p>
+        </header>
+
+        <div class="workspace">
+        <section class="prompt">
+            <h2>Coding Task: Employee Payroll System (25 Points)</h2>
+            <ol>
+                <li>
+                    Create a class named <strong>Person</strong> with a protected string variable
+                    <strong>name</strong> and a parameterized constructor that initializes it.
+                </li>
+                <li>
+                    Create a class named <strong>Employee</strong> that publicly inherits from Person, with a private
+                    double variable <strong>salary</strong>, a parameterized constructor that initializes both name and
+                    salary, a public <strong>display()</strong> function that prints both, and an overloaded
+                    <strong>+</strong> operator that returns the combined salary of two employees as a double.
+                </li>
+                <li>
+                    In <strong>main()</strong>, create employees "Alex" (3000) and "Jordan" (4000), display both, and use
+                    the overloaded + operator to display their combined salary.
+                </li>
+            </ol>
+            <p><strong>Expected output</strong> (do not hardcode it):</p>
+            <pre>Name: Alex
+Salary: 3000
+Name: Jordan
+Salary: 4000
+Total Salary: 7000</pre>
+        </section>
+
+        <form id="checker-form" class="checker-form" aria-label="Check your code">
+            <div class="field">
+                <label for="codeInput">1. Your code (main.cpp)</label>
+                <textarea id="codeInput" spellcheck="false" autocapitalize="off"
+                    placeholder="Paste your C++ code here…"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="outputInput">2. Your program’s output <span class="optional">Optional</span></label>
+                <p id="output-help" class="field-help">Copy the output from OnlineGDB. The last 2 points stay pending when this is blank.</p>
+                <textarea id="outputInput" spellcheck="false" autocapitalize="off" aria-describedby="output-help"
+                    placeholder="Paste your program output here…"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" aria-keyshortcuts="Control+Enter Meta+Enter">Check My Code</button>
+                <span class="shortcut">Ctrl or ⌘ + Enter</span>
+            </div>
+
+            <section class="submission" aria-labelledby="submission-heading" data-submission-url="https://script.google.com/macros/s/AKfycbzwQiHCPpQ5D_Zmp7MRQlsA_n3TyTsZXen8reO5UlDK-NF1Myh_yhduS5DCHY1BMBGP/exec">
+                <h2 id="submission-heading">Final submission</h2>
+                <label for="studentName">Full name</label>
+                <input id="studentName" type="text" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="submission-help">
+                <p class="field-help" id="submission-help">Submits the code and output currently entered above.</p>
+                <button type="button" id="submit-final" disabled>Submit Final Answer</button>
+                <p id="submission-status" class="submission-status" role="status" aria-atomic="true">Online submission is currently unavailable.</p>
+            </section>
+        </form>
+        </div>
+
+        <p id="results-status" class="sr-only" role="status" aria-atomic="true"></p>
+        <section id="results" class="results hidden" aria-label="Checklist results"></section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="submission.js"></script>
+</body>
+
+</html>

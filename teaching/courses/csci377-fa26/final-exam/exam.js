@@ -27,6 +27,7 @@
   let halted = false;   // saving stopped (another window, closed exam)
   let strikes = 0;
   let blocks = 0;
+  let unlocks = 0;      // after any unlock, the next strike or blocked action locks again
   let locked = false;
   let deadline = 0;
   let skew = 0;         // server clock minus this computer's clock
@@ -78,6 +79,8 @@
   let closeDialog = null;
   function dialog(title, text, buttons = [{ label: "OK", value: true }]) {
     if (closeDialog) closeDialog(undefined);
+    // Focus goes back where it was, so keys never stay on a hidden button.
+    const before = document.activeElement;
     return new Promise(resolve => {
       $("dialog-title").textContent = title;
       $("dialog-text").textContent = text;
@@ -85,6 +88,8 @@
       closeDialog = value => {
         closeDialog = null;
         $("dialog").hidden = true;
+        if (before && before !== document.body && before.isConnected && !before.closest("#dialog")) before.focus();
+        else document.activeElement?.blur?.();
         resolve(value);
       };
       buttons.forEach(b => {
@@ -113,6 +118,7 @@
     if (!running() || locked) return dialog("Not allowed", text + recorded());
     save();
     blocks++;
+    if (unlocks) return lock("again");
     if (blocks >= MAX_BLOCKS) return lock("blocked");
     dialog("Not allowed", `${text} This was recorded: blocked action ${blocks} of ${MAX_BLOCKS}. ` +
       `At ${MAX_BLOCKS}, the exam locks and you need a code from your instructor to continue.`);
@@ -126,7 +132,7 @@
 
   for (const type of ["copy", "cut", "paste", "drop", "contextmenu", "dragstart"]) {
     document.addEventListener(type, e => {
-      if (!guarded() || e.target.closest?.("#dialog")) return;
+      if (!guarded() || (!$("dialog").hidden && e.target.closest?.("#dialog"))) return;
       e.preventDefault();
       if (type === "dragstart") return;
       if (type === "contextmenu") return dialog("Not allowed", "Right-click is turned off during the exam.");
@@ -311,6 +317,7 @@
       if (!locked && away >= LOCK_AWAY * 1000) awayTooLong();
       const left = Math.max(1, Math.ceil(LOCK_AWAY - away / 1000));
       $("shield-text").textContent = locked ? "Your exam is locked. Come back to the exam page."
+        : unlocks ? "Come back now. Because your exam was unlocked before, being away 2 seconds or more locks it again."
         : away < AWAY_LIMIT * 1000 ? `Come back now, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
           : `This counts as strike ${strikes + 1} of ${MAX_STRIKES}. Come back now: the exam locks in ${left} second${left === 1 ? "" : "s"}.`;
     };
@@ -368,6 +375,7 @@
     save();
     if (locked) return;
     strikes++;
+    if (unlocks) return lock("again");
     if (strikes >= MAX_STRIKES) return lock("away");
     dialog("You left the exam", `You were away for ${seconds} seconds. This is strike ${strikes} of ${MAX_STRIKES}. ` +
       `At ${MAX_STRIKES}, the exam locks and you need a code from your instructor to continue. The clock keeps running.`);
@@ -379,7 +387,8 @@
     locked = true;
     $("lock-reason").textContent = {
       blocked: `You had ${MAX_BLOCKS} blocked actions (copy or paste, screenshot, print or developer-tool keys, or writing-tool text).`,
-      long: `You were away from the exam page for ${LOCK_AWAY} seconds or more.`
+      long: `You were away from the exam page for ${LOCK_AWAY} seconds or more.`,
+      again: "You broke an exam rule again after your exam was unlocked."
     }[reason] || `You left the exam page ${MAX_STRIKES} times.`;
     if (closeDialog) closeDialog(undefined);
     document.body.classList.add("locked");
@@ -394,9 +403,12 @@
     locked = false;
     strikes = data.strikes || 0;
     blocks = data.blocks || 0;
+    unlocks = Math.max(unlocks + 1, data.unlocks || 0);
     document.body.classList.remove("locked");
     $("lock").hidden = true;
     show(current);
+    dialog("Exam unlocked", "You can continue. From now on, the next time you leave the exam page for 2 seconds or more, " +
+      "or the next blocked action (copy, paste, screenshot or developer-tool keys, writing tools), locks your exam again.");
   }
 
   async function tryUnlock() {
@@ -496,6 +508,7 @@
         else if (!locked) {
           strikes = Math.max(strikes, data.strikes || 0);
           blocks = Math.max(blocks, data.blocks || 0);
+          unlocks = Math.max(unlocks, data.unlocks || 0);
         }
       } else if (!submitting) stopped(data.error);
     } catch {
@@ -775,6 +788,7 @@
     deadline = data.deadline;
     strikes = data.strikes || 0;
     blocks = data.blocks || 0;
+    unlocks = data.unlocks || 0;
     answers = data.answers || {};
     const local = backup.read();
     const newer = !!local && local.at > (data.savedAt || 0);
@@ -900,7 +914,7 @@
   // ?demo shows sample questions without a server. ?demo&minutes=1 shortens the
   // clock, and ?demo&offline makes every save fail. The demo unlock code is 1234.
 
-  const demoState = { strikes: 0, blocks: 0, locked: false };
+  const demoState = { strikes: 0, blocks: 0, unlocks: 0, locked: false };
   async function demoServer(body) {
     await sleep(400);
     if (body.action === "login") {
@@ -918,14 +932,15 @@
     }
     if (body.action === "unlock") {
       if (body.code !== "1234") return { error: "unlock" };
-      Object.assign(demoState, { strikes: 0, blocks: 0, locked: false });
-      return { unlocked: true, strikes: 0, blocks: 0 };
+      demoState.locked = false;
+      demoState.unlocks++;
+      return { unlocked: true, ...demoState };
     }
     if (params.has("offline")) throw new Error("offline");
     (body.events || []).forEach(ev => {
       if (demoState.locked) return;
-      if (ev.type === "away" && (++demoState.strikes >= MAX_STRIKES || ev.n >= LOCK_AWAY)) demoState.locked = true;
-      if (["clip", "key", "insert"].includes(ev.type) && ++demoState.blocks >= MAX_BLOCKS) demoState.locked = true;
+      if (ev.type === "away" && (++demoState.strikes >= MAX_STRIKES || ev.n >= LOCK_AWAY || demoState.unlocks)) demoState.locked = true;
+      if (["clip", "key", "insert"].includes(ev.type) && (++demoState.blocks >= MAX_BLOCKS || demoState.unlocks)) demoState.locked = true;
     });
     console.info("Demo save", body);
     return { saved: true, receipt: "DEMO", ...demoState };

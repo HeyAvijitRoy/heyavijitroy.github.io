@@ -6,7 +6,8 @@
   const MAX_STRIKES = 5;   // strikes before the exam locks (the server decides too)
   const LETTERS = "ABCDEF";
   const params = new URLSearchParams(location.search);
-  const demo = params.has("demo");
+  // Practice mode works only on this computer (local testing), never on the live site.
+  const demo = params.has("demo") && ["localhost", "127.0.0.1"].includes(location.hostname);
   const $ = id => document.getElementById(id);
 
   let login = null;     // { empl, code, name }

@@ -1,6 +1,6 @@
 (() => {
-  // Address of the Apps Script web app. Until it is set, only ?demo works.
-  const ENDPOINT = "";
+  // Address of the Apps Script web app (CSCI 377 Final Exam Server).
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbz-kPU_mfonEdi6Sj_rFdn17TIfqvf2wU-uFOLpNTxmOE37eMWZ4gvmAGdZGrZJs-pD/exec";
   const SAVE_EVERY = 30000;
   const LETTERS = "ABCDEF";
   const params = new URLSearchParams(location.search);
@@ -94,7 +94,11 @@
     if (!away && awaySince) {
       const seconds = Math.round((Date.now() - awaySince) / 1000);
       awaySince = 0;
-      if (seconds >= 2) record("away", { n: seconds });
+      // Shorter blips (a notification, a misclick) are not recorded.
+      if (seconds >= 5) {
+        record("away", { n: seconds });
+        save();
+      }
     }
   }
   for (const type of ["blur", "focus"]) window.addEventListener(type, () => setTimeout(checkAway, 50));
@@ -329,7 +333,7 @@
       const field = (isChoice(q) ? choiceField : textField)(q, answers[q.no] || "");
       field.setAttribute("aria-labelledby", `h${q.no} b${q.no}`);
       card.append(head, body);
-      if (q.type === "MS") card.append(make("p", { className: "hint", textContent: "Select all that apply." }));
+      if (q.type === "MS") card.append(make("p", { className: "hint", textContent: "Select all that apply. Each correct choice earns part of the points, and each wrong choice takes the same part away (never below 0)." }));
       if (q.type === "CODE") card.append(make("p", { className: "hint", textContent: "Tab indents. To move to the next question with the keyboard, press Escape, then Tab." }));
       card.append(field);
       $("questions").append(card);
@@ -427,11 +431,12 @@
       await sleep(1000);
     }
     say("gate-status", "Opening the exam…");
-    await sleep(Math.random() * 4000);
+    // Spread the class out so the server is not asked by everyone at once.
+    await sleep(Math.random() * 10000);
   }
 
   const signInErrors = {
-    "sign-in": "That EMPL ID and access code do not match. Check both and try again.",
+    "sign-in": "That EMPL ID and passcode do not match. Check both and try again. Use the EMPL ID your instructor has for this class.",
     wait: "Too many attempts. Wait 5 minutes and try again, or contact your instructor.",
     submitted: "You already submitted this exam.",
     closed: "This exam is closed."
@@ -463,7 +468,7 @@
     const code = $("code").value.toLowerCase().replace(/[^a-z0-9]/g, "");
     if (!demo && !ENDPOINT) return say("gate-status", "The exam is not open yet.", true);
     if (empl.length !== 8) return say("gate-status", "Enter your 8-digit EMPL ID.", true);
-    if (!code) return say("gate-status", "Enter your access code.", true);
+    if (!code) return say("gate-status", "Enter the exam passcode.", true);
     if (!$("agree").checked) return say("gate-status", "Check the box to continue.", true);
     login = { empl, code };
     $("start").disabled = true;

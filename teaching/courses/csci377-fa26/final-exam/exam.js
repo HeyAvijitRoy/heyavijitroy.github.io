@@ -2,7 +2,7 @@
   // Address of the Apps Script web app (CSCI 377 Final Exam Server).
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbz-kPU_mfonEdi6Sj_rFdn17TIfqvf2wU-uFOLpNTxmOE37eMWZ4gvmAGdZGrZJs-pD/exec";
   const SAVE_EVERY = 30000;
-  const AWAY_LIMIT = 5;    // seconds away before it counts as a strike
+  const AWAY_LIMIT = 2;    // seconds away that count as a strike; shorter blips are only logged
   const MAX_STRIKES = 5;   // strikes before the exam locks (the server decides too)
   const MAX_BLOCKS = 3;    // blocked actions before the exam locks (the server decides too)
   const LETTERS = "ABCDEF";
@@ -293,9 +293,10 @@
   document.addEventListener("focusout", e => { if (isTextField(e.target)) outsideChange(); }, true);
 
   // ---------------- Leaving the page ----------------
-  // The questions blur as soon as the page loses focus. Coming back within
-  // AWAY_LIMIT seconds costs nothing. Longer is a strike, and MAX_STRIKES lock
-  // the exam until the instructor gives an unlock code.
+  // The questions blur as soon as the page loses focus. Time away of
+  // AWAY_LIMIT seconds or more is a strike, and MAX_STRIKES lock the exam until
+  // the instructor gives an unlock code. Shorter blips (a notification, a
+  // misclick) are logged for the instructor but are not strikes.
 
   let awaySince = 0;
   let awayClock;
@@ -304,9 +305,9 @@
     document.body.classList.add("away");
     $("shield").hidden = false;
     const update = () => {
-      const left = AWAY_LIMIT - Math.floor((Date.now() - awaySince) / 1000);
+      const short = Date.now() - awaySince < AWAY_LIMIT * 1000;
       $("shield-text").textContent = locked ? "Come back to the exam page."
-        : left > 0 ? `Come back within ${left} second${left === 1 ? "" : "s"}, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
+        : short ? `Come back now, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
           : `This counts as strike ${strikes + 1} of ${MAX_STRIKES}. Come back to the exam page now.`;
     };
     clearInterval(awayClock);
@@ -331,10 +332,11 @@
       showShield();
     }
     if (!away && awaySince) {
-      const seconds = Math.round((Date.now() - awaySince) / 1000);
+      const ms = Date.now() - awaySince;
       awaySince = 0;
       hideShield();
-      if (seconds >= AWAY_LIMIT) strike(seconds);
+      if (ms >= AWAY_LIMIT * 1000) strike(Math.round(ms / 1000));
+      else record("blip", { n: Math.round(ms / 100) / 10 });
     }
   }
   for (const type of ["blur", "focus"]) window.addEventListener(type, () => setTimeout(checkAway, 50));

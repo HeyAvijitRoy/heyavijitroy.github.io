@@ -7,7 +7,7 @@
     <title>CSCI 377 Final Exam</title>
     <link rel="canonical" href="https://avijitroy.com/teaching/courses/csci377-fa26/final-exam/" />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4VM6347X4"></script>
 <script>
@@ -33,15 +33,19 @@
             <ul>
                 <li>The exam is 120 minutes, from 1:00 to 3:00 PM. It submits by itself at 3:00 PM.</li>
                 <li>You may use your own notes, the printed textbook and scratch paper. Do not use AI tools, websites or other people. Work alone and do not share questions or answers.</li>
-                <li>Your answers save automatically while you work. If your connection drops, keep working and leave this page open.</li>
-                <li>If your browser or computer fails, sign in again. Your saved answers will be there, but the clock keeps running.</li>
-                <li>Copy and paste are turned off. This page records copy and paste attempts, when you leave the exam page, large blocks of text that appear at once, and sign-ins. Your instructor reviews these records. Nothing locks you out.</li>
+                <li>Stay on this page. Clicking anywhere else, including Zoom, blurs the exam. Coming back within 5 seconds is fine. Each longer time away is a strike, and after 5 strikes the exam locks until your instructor gives you an unlock code. The clock keeps running.</li>
+                <li>Copy, paste, right-click, screenshots and developer tools are turned off. Attempts, time away, large blocks of text that appear at once, and sign-ins are recorded for your instructor.</li>
+                <li>Your answers save automatically. If your connection drops, keep working and leave this page open. If the page or your computer closes, open this page again and sign in the same way: your saved answers come back, but the clock keeps running.</li>
             </ul>
             <label for="empl">EMPL ID (8 digits)</label>
             <input id="empl" type="text" inputmode="numeric" autocomplete="off" maxlength="12">
             <label for="code">Exam passcode (your instructor gives it at the start)</label>
             <input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20">
-            <label class="agree"><input id="agree" type="checkbox"> <span>This will be my own work, and I understand what is recorded.</span></label>
+            <label class="agree"><input id="agree" type="checkbox"> <span>This will be my own work, and I understand the rules above and what is recorded.</span></label>
+            <div id="name-box" hidden>
+                <label for="fullname">Your full name</label>
+                <input id="fullname" type="text" autocomplete="off" spellcheck="false" maxlength="100">
+            </div>
             <button id="start" type="submit">Start</button>
             <p id="gate-status" class="status" role="status"></p>
         </form>
@@ -51,12 +55,31 @@
                 <span id="timer" role="timer"></span>
                 <span id="save-state" role="status"></span>
             </div>
-            <div id="questions"></div>
-            <div class="card">
-                <p id="progress"></p>
-                <button id="submit-exam" type="submit">Submit Exam</button>
-                <p id="submit-status" class="status" role="status"></p>
-                <button id="download" type="button" hidden>Download My Answers</button>
+            <section id="lock" class="card lock" hidden>
+                <h2>Your exam is locked</h2>
+                <p>You left the exam page 5 times. Your answers are saved and the clock keeps running. Ask your instructor on Zoom for your unlock code.</p>
+                <label for="unlock-code">Unlock code</label>
+                <input id="unlock-code" type="text" inputmode="numeric" autocomplete="off" maxlength="8">
+                <button id="unlock-button" type="button">Unlock</button>
+                <p id="unlock-status" class="status" role="status"></p>
+            </section>
+            <div id="paper">
+                <div class="card">
+                    <p class="hint">Go to any question. Answered questions are shaded.</p>
+                    <nav id="nav" class="nav" aria-label="Questions"></nav>
+                </div>
+                <div id="questions"></div>
+                <div class="pager">
+                    <button id="prev" type="button">Previous</button>
+                    <span id="position"></span>
+                    <button id="next" type="button">Next</button>
+                </div>
+                <div class="card">
+                    <p id="progress"></p>
+                    <button id="submit-exam" type="submit">Submit Exam</button>
+                    <p id="submit-status" class="status" role="status"></p>
+                    <button id="download" type="button" hidden>Download My Answers</button>
+                </div>
             </div>
         </form>
 
@@ -68,7 +91,22 @@
 
         <noscript><p class="card">This exam needs JavaScript. Please turn it on or use another browser.</p></noscript>
     </main>
-    <script src="exam.js?v=3"></script>
+
+    <div id="shield" class="shield" hidden>
+        <div class="box">
+            <h2>You left the exam</h2>
+            <p id="shield-text"></p>
+        </div>
+    </div>
+
+    <div id="dialog" class="overlay" hidden>
+        <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+            <h2 id="dialog-title"></h2>
+            <p id="dialog-text"></p>
+            <div id="dialog-buttons" class="buttons"></div>
+        </div>
+    </div>
+    <script src="exam.js?v=4"></script>
 </body>
 
 </html>

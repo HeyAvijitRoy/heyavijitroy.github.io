@@ -2,14 +2,17 @@
   // Address of the Apps Script web app (CSCI 377 Final Exam Server).
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbz-kPU_mfonEdi6Sj_rFdn17TIfqvf2wU-uFOLpNTxmOE37eMWZ4gvmAGdZGrZJs-pD/exec";
   const SAVE_EVERY = 30000;
+  const AWAY_LIMIT = 5;    // seconds away before it counts as a strike
+  const MAX_STRIKES = 5;   // strikes before the exam locks (the server decides too)
   const LETTERS = "ABCDEF";
   const params = new URLSearchParams(location.search);
   const demo = params.has("demo");
   const $ = id => document.getElementById(id);
 
-  let login = null;     // { empl, code }
+  let login = null;     // { empl, code, name }
   let session = "";
   let questions = [];   // in the order shown
+  let current = 0;      // the question on screen
   let answers = {};     // question number -> text, or original letters such as "A, C"
   let events = [];      // recorded since the last save
   let seq = 0;
@@ -18,6 +21,9 @@
   let busy = null;
   let submitting = false;
   let finished = false;
+  let halted = false;   // saving stopped (another window, closed exam)
+  let strikes = 0;
+  let locked = false;
   let deadline = 0;
   let skew = 0;         // server clock minus this computer's clock
   let timer;
@@ -25,7 +31,7 @@
 
   const now = () => Date.now() + skew;
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const running = () => questions.length > 0 && !submitting && !finished;
+  const running = () => questions.length > 0 && !submitting && !finished && !halted;
   const fieldsOf = () => $("questions").querySelectorAll("input, textarea");
 
   function hash(text) {
@@ -40,10 +46,11 @@
   }
 
   // ---------------- Server ----------------
-  // login:  { empl, code, device } -> { session, deadline, savedAt, answers, questions }
+  // login:  { empl, code, name, device } -> { session, deadline, savedAt, answers, questions, strikes, locked }
   //         or { wait: true, opens } or { error }
-  // save and submit: { empl, session, seq, answers, events } -> { saved, receipt } or { error }
-  // Every reply has `now`. Saves with a `seq` that was already stored must be ignored.
+  // save and submit: { empl, session, seq, answers, events } -> { saved, receipt, strikes, locked } or { error }
+  // unlock: { empl, session, code } -> { unlocked, strikes } or { error }
+  // Every reply has `now`. Saves with a `seq` that was already stored are ignored.
 
   async function post(body) {
     if (demo) return demoServer(body);
@@ -60,9 +67,41 @@
     return data;
   }
 
+  // ---------------- Messages ----------------
+  // An in-page box. The browser's own alert and confirm boxes would take focus
+  // away from the page and count as leaving it.
+
+  let closeDialog = null;
+  function dialog(title, text, buttons = [{ label: "OK", value: true }]) {
+    if (closeDialog) closeDialog(undefined);
+    return new Promise(resolve => {
+      $("dialog-title").textContent = title;
+      $("dialog-text").textContent = text;
+      $("dialog-buttons").textContent = "";
+      closeDialog = value => {
+        closeDialog = null;
+        $("dialog").hidden = true;
+        resolve(value);
+      };
+      buttons.forEach(b => {
+        const button = make("button", { type: "button", textContent: b.label, className: b.quiet ? "quiet" : "" });
+        button.addEventListener("click", () => closeDialog(b.value));
+        $("dialog-buttons").append(button);
+      });
+      $("dialog").hidden = false;
+      $("dialog-buttons").lastChild.focus();
+    });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && closeDialog && $("dialog-buttons").children.length === 1) closeDialog(true);
+  });
+
   // ---------------- Recording ----------------
 
   const questionOf = target => Number(target?.closest?.("[data-no]")?.dataset.no) || 0;
+  // The sign-in screen is guarded too, but only the exam is recorded.
+  const guarded = () => running() || !$("gate").hidden;
+  const recorded = () => running() ? " This was recorded, and your instructor will see it." : "";
 
   function record(type, details) {
     if (!running()) return;
@@ -72,33 +111,90 @@
 
   for (const type of ["copy", "cut", "paste", "drop", "contextmenu", "dragstart"]) {
     document.addEventListener(type, e => {
-      if (!running()) return;
+      if (!guarded() || e.target.closest?.("#dialog")) return;
       e.preventDefault();
-      if (type === "contextmenu" || type === "dragstart") return;
+      if (type === "dragstart") return;
+      if (type === "contextmenu") return dialog("Not allowed", "Right-click is turned off during the exam.");
       // Only the length is recorded, never the clipboard's contents.
       const data = type === "paste" ? e.clipboardData : type === "drop" ? e.dataTransfer : null;
       record("clip", { what: type, q: questionOf(e.target), n: data ? data.getData("text/plain").length : 0 });
+      dialog("Not allowed", `Copy, cut and paste are turned off. Type your answers yourself.${recorded()}`);
     }, true);
   }
   document.addEventListener("beforeinput", e => {
-    if (running() && /^insertFrom(Paste|Drop|Yank)/.test(e.inputType)) e.preventDefault();
-  }, true);
-  document.addEventListener("keydown", e => {
-    if (running() && (e.ctrlKey || e.metaKey) && ["p", "s"].includes(e.key.toLowerCase())) e.preventDefault();
+    if (guarded() && /^insertFrom(Paste|Drop|Yank)/.test(e.inputType)) e.preventDefault();
   }, true);
 
+  function blockedKey(e) {
+    const mod = e.ctrlKey || e.metaKey;
+    const letter = e.code.replace(/^Key|^Digit/, "");
+    if (mod && !e.shiftKey && ["P", "S"].includes(letter)) return ["print or save", "Printing and saving the page are turned off."];
+    if (e.key === "F12" || (mod && e.shiftKey && ["I", "J", "C"].includes(letter)) ||
+        (e.metaKey && e.altKey && ["I", "J", "C"].includes(letter)) || (mod && letter === "U")) {
+      return ["developer tools", "Developer tools are not allowed during the exam."];
+    }
+    if (e.metaKey && e.shiftKey && ["3", "4", "5", "S"].includes(letter)) return ["screenshot", "Screenshots are not allowed during the exam."];
+    return null;
+  }
+  document.addEventListener("keydown", e => {
+    if (!guarded()) return;
+    const hit = blockedKey(e);
+    if (!hit) return;
+    e.preventDefault();
+    record("key", { what: hit[0], q: questionOf(e.target) });
+    dialog("Not allowed", hit[1] + recorded());
+  }, true);
+  // Print Screen cannot be stopped, only noticed after the picture is taken.
+  document.addEventListener("keyup", e => {
+    if (!guarded() || e.key !== "PrintScreen") return;
+    navigator.clipboard?.writeText("").catch(() => {});
+    record("key", { what: "print screen" });
+    dialog("Not allowed", `Screenshots are not allowed during the exam.${recorded()}`);
+  }, true);
+
+  // ---------------- Leaving the page ----------------
+  // The questions blur as soon as the page loses focus. Coming back within
+  // AWAY_LIMIT seconds costs nothing. Longer is a strike, and MAX_STRIKES lock
+  // the exam until the instructor gives an unlock code.
+
   let awaySince = 0;
+  let awayClock;
+
+  function showShield() {
+    document.body.classList.add("away");
+    $("shield").hidden = false;
+    const update = () => {
+      const left = AWAY_LIMIT - Math.floor((Date.now() - awaySince) / 1000);
+      $("shield-text").textContent = locked ? "Come back to the exam page."
+        : left > 0 ? `Come back within ${left} second${left === 1 ? "" : "s"}, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
+          : `This counts as strike ${strikes + 1} of ${MAX_STRIKES}. Come back to the exam page now.`;
+    };
+    clearInterval(awayClock);
+    update();
+    awayClock = setInterval(update, 250);
+  }
+
+  function hideShield() {
+    clearInterval(awayClock);
+    document.body.classList.remove("away");
+    $("shield").hidden = true;
+  }
+
   function checkAway() {
+    if (!running()) {
+      awaySince = 0;
+      return hideShield();
+    }
     const away = document.hidden || !document.hasFocus();
-    if (away && !awaySince) awaySince = Date.now();
+    if (away && !awaySince) {
+      awaySince = Date.now();
+      showShield();
+    }
     if (!away && awaySince) {
       const seconds = Math.round((Date.now() - awaySince) / 1000);
       awaySince = 0;
-      // Shorter blips (a notification, a misclick) are not recorded.
-      if (seconds >= 5) {
-        record("away", { n: seconds });
-        save();
-      }
+      hideShield();
+      if (seconds >= AWAY_LIMIT) strike(seconds);
     }
   }
   for (const type of ["blur", "focus"]) window.addEventListener(type, () => setTimeout(checkAway, 50));
@@ -110,6 +206,56 @@
   window.addEventListener("beforeunload", e => {
     if (questions.length && !finished) e.preventDefault();
   });
+
+  function strike(seconds) {
+    record("away", { n: seconds });
+    save();
+    if (locked) return;
+    strikes++;
+    if (strikes >= MAX_STRIKES) return lock();
+    dialog("You left the exam", `You were away for ${seconds} seconds. This is strike ${strikes} of ${MAX_STRIKES}. ` +
+      `At ${MAX_STRIKES}, the exam locks and you need a code from your instructor to continue. The clock keeps running.`);
+  }
+
+  function lock() {
+    locked = true;
+    if (closeDialog) closeDialog(undefined);
+    document.body.classList.add("locked");
+    $("lock").hidden = false;
+    $("unlock-code").value = "";
+    say("unlock-status", "");
+    $("lock").scrollIntoView({ block: "center" });
+    $("unlock-code").focus();
+  }
+
+  function unlock(count) {
+    locked = false;
+    strikes = count || 0;
+    document.body.classList.remove("locked");
+    $("lock").hidden = true;
+    show(current);
+  }
+
+  async function tryUnlock() {
+    const code = $("unlock-code").value.replace(/\D/g, "");
+    if (!code) return say("unlock-status", "Enter the code from your instructor.", true);
+    $("unlock-button").disabled = true;
+    say("unlock-status", "Checking…");
+    while (busy) await busy.catch(() => {});
+    busy = post({ action: "unlock", empl: login.empl, session, code });
+    try {
+      const data = await busy;
+      if (data.unlocked) unlock(data.strikes);
+      else say("unlock-status", { wait: "Too many tries. Wait 5 minutes.", session: "This exam was opened in another window." }[data.error]
+        || "That code is not right. Check it with your instructor.", true);
+    } catch {
+      say("unlock-status", "Could not reach the server. Try again.", true);
+    } finally {
+      busy = null;
+      $("unlock-button").disabled = false;
+    }
+  }
+  $("unlock-button").addEventListener("click", tryUnlock);
 
   // ---------------- Saving ----------------
 
@@ -170,8 +316,12 @@
     if (!running() || busy || (!dirty && !pending)) return;
     try {
       const data = await send("save");
-      if (data.saved) showSaved(true);
-      else if (!submitting) stopped(data.error);
+      if (data.saved) {
+        showSaved(true);
+        // The server keeps the count, so a reload cannot clear it.
+        if (data.locked && !locked && running()) lock();
+        else if (!locked && data.strikes > strikes) strikes = data.strikes;
+      } else if (!submitting) stopped(data.error);
     } catch {
       if (!submitting) showSaved(false);
     }
@@ -183,6 +333,8 @@
       submitted: "This exam was already submitted.",
       closed: "The exam has closed. Download your answers and email them to your instructor now."
     };
+    halted = true;
+    hideShield();
     clearInterval(saver);
     $("save-state").textContent = "Not saving";
     $("save-state").classList.add("offline");
@@ -195,6 +347,7 @@
     if (submitting || finished) return;
     collect();
     submitting = true;
+    hideShield();
     clearInterval(saver);
     $("submit-exam").disabled = true;
     fieldsOf().forEach(f => { f.disabled = true; });
@@ -213,6 +366,8 @@
       finished = true;
       clearInterval(timer);
       backup.clear();
+      if (closeDialog) closeDialog(undefined);
+      document.body.classList.remove("locked");
       $("receipt").textContent = `Your answers were saved. Receipt number: ${data.receipt}`;
       $("questions").textContent = "";
       $("exam").hidden = true;
@@ -323,10 +478,11 @@
     const quick = list.filter(q => isChoice(q) || q.type === "NUM");
     questions = [...shuffled(quick, "questions"), ...list.filter(q => !quick.includes(q))];
     $("questions").textContent = "";
+    $("nav").textContent = "";
     questions.forEach((q, position) => {
       const card = make("section", { className: "question" });
       card.dataset.no = q.no;
-      const head = make("h2", { id: `h${q.no}`, textContent: `Question ${position + 1} ` });
+      const head = make("h2", { id: `h${q.no}`, textContent: `Question ${position + 1} of ${questions.length} ` });
       head.append(make("span", { textContent: `(${q.points} point${q.points === 1 ? "" : "s"})` }));
       const body = make("div", { className: "body", id: `b${q.no}` });
       fill(body, q.text);
@@ -334,13 +490,40 @@
       field.setAttribute("aria-labelledby", `h${q.no} b${q.no}`);
       card.append(head, body);
       if (q.type === "MS") card.append(make("p", { className: "hint", textContent: "Select all that apply. Each correct choice earns part of the points, and each wrong choice takes the same part away (never below 0)." }));
+      if (q.type === "NUM") card.append(make("p", { className: "hint", textContent: "Enter one whole number." }));
       if (q.type === "CODE") card.append(make("p", { className: "hint", textContent: "Tab indents. To move to the next question with the keyboard, press Escape, then Tab." }));
       card.append(field);
       $("questions").append(card);
+      const go = make("button", { type: "button", textContent: position + 1 });
+      go.setAttribute("aria-label", `Question ${position + 1}`);
+      go.addEventListener("click", () => show(position));
+      $("nav").append(go);
     });
     $("gate").hidden = true;
     $("exam").hidden = false;
+    show(0);
   }
+
+  // One question is on screen at a time.
+  function show(index) {
+    current = Math.max(0, Math.min(questions.length - 1, index));
+    [...$("questions").children].forEach((card, i) => { card.hidden = i !== current; });
+    $("prev").disabled = current === 0;
+    $("next").disabled = current === questions.length - 1;
+    $("position").textContent = `${current + 1} of ${questions.length}`;
+    mark();
+  }
+
+  function mark() {
+    [...$("nav").children].forEach((button, i) => {
+      button.classList.toggle("done", !!(answers[questions[i].no] || "").trim());
+      if (i === current) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+  }
+
+  $("prev").addEventListener("click", () => show(current - 1));
+  $("next").addEventListener("click", () => show(current + 1));
 
   function collect() {
     for (const q of questions) {
@@ -350,11 +533,13 @@
         : fields[0].value;
     }
     $("progress").textContent = `${questions.length - unanswered().length} of ${questions.length} questions answered`;
+    mark();
   }
 
   const unanswered = () => questions.flatMap((q, i) => (answers[q.no] || "").trim() ? [] : [i + 1]);
 
   $("exam").addEventListener("input", e => {
+    if (!questionOf(e.target)) return;
     const no = questionOf(e.target);
     const typed = e.target.matches("textarea, input[type=text]");
     const grown = typed ? e.target.value.length - (answers[no] || "").length : 0;
@@ -364,22 +549,26 @@
     backup.write();
   });
 
-  // Enter in a one-line answer must not submit the exam.
   $("exam").addEventListener("keydown", e => {
-    if (e.key === "Enter" && e.target.tagName === "INPUT") e.preventDefault();
+    if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+    // Enter in a one-line answer must not submit the exam.
+    e.preventDefault();
+    if (e.target.id === "unlock-code") tryUnlock();
   });
 
-  $("exam").addEventListener("submit", e => {
+  $("exam").addEventListener("submit", async e => {
     e.preventDefault();
-    if (submitting || finished) return;
+    if (submitting || finished || locked) return;
     collect();
     const missing = unanswered();
-    const warning = missing.length ? `You have not answered: ${missing.join(", ")}.\n\n` : "";
-    if (confirm(`${warning}Submit your exam now? You cannot change it afterward.`)) submit(false);
+    const warning = missing.length ? `You have not answered: ${missing.join(", ")}. ` : "";
+    const sure = await dialog("Submit your exam?", `${warning}You cannot change your answers after you submit.`,
+      [{ label: "Keep working", value: false, quiet: true }, { label: "Submit now", value: true }]);
+    if (sure) submit(false);
   });
 
   $("download").addEventListener("click", () => {
-    const text = ["CSCI 377 Final Exam", `EMPL ID: ${login.empl}`, `Downloaded: ${new Date(now())}`,
+    const text = ["CSCI 377 Final Exam", `Name: ${login.name}`, `EMPL ID: ${login.empl}`, `Downloaded: ${new Date(now())}`,
       ...Object.keys(answers).map(Number).sort((a, b) => a - b).map(n => `\nQ${n}:\n${answers[n]}`)].join("\n");
     const link = make("a", { href: URL.createObjectURL(new Blob([text], { type: "text/plain" })), download: "CSCI377-final-answers.txt" });
     link.click();
@@ -402,16 +591,19 @@
   function begin(data) {
     session = data.session;
     deadline = data.deadline;
+    strikes = data.strikes || 0;
     answers = data.answers || {};
     const local = backup.read();
     const newer = !!local && local.at > (data.savedAt || 0);
     if (newer) answers = { ...answers, ...local.answers };
+    $("timer").title = `${login.name}, EMPL ID ${login.empl}`;
     render(data.questions);
     collect();
     dirty = newer;
     showSaved(true);
     timer = setInterval(tick, 1000);
     tick();
+    if (data.locked) lock();
     // Different students save at different moments.
     setTimeout(() => {
       if (!running()) return;
@@ -462,15 +654,23 @@
     say("gate-status", "Could not reach the exam server. Check your connection and press Start again.", true);
   }
 
+  // The name box appears once the student checks the agreement.
+  $("agree").addEventListener("change", () => {
+    $("name-box").hidden = !$("agree").checked;
+    if ($("agree").checked) $("fullname").focus();
+  });
+
   $("gate").addEventListener("submit", async e => {
     e.preventDefault();
     const empl = $("empl").value.replace(/\D/g, "");
     const code = $("code").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const name = $("fullname").value.replace(/\s+/g, " ").trim();
     if (!demo && !ENDPOINT) return say("gate-status", "The exam is not open yet.", true);
     if (empl.length !== 8) return say("gate-status", "Enter your 8-digit EMPL ID.", true);
     if (!code) return say("gate-status", "Enter the exam passcode.", true);
     if (!$("agree").checked) return say("gate-status", "Check the box to continue.", true);
-    login = { empl, code };
+    if (!name) return say("gate-status", "Type your full name.", true);
+    login = { empl, code, name };
     $("start").disabled = true;
     say("gate-status", "Signing in…");
     await signIn();
@@ -479,27 +679,36 @@
 
   // ---------------- Demo ----------------
   // ?demo shows sample questions without a server. ?demo&minutes=1 shortens the
-  // clock, and ?demo&offline makes every save fail.
+  // clock, and ?demo&offline makes every save fail. The demo unlock code is 1234.
 
+  const demoState = { strikes: 0, locked: false };
   async function demoServer(body) {
     await sleep(400);
     if (body.action === "login") {
       return {
-        session: "demo", deadline: Date.now() + (Number(params.get("minutes")) || 120) * 60000,
+        session: "demo", deadline: Date.now() + (Number(params.get("minutes")) || 120) * 60000, ...demoState,
         questions: [
           { no: 1, type: "MC", points: 2, text: "Which algorithm has a worst-case running time of `O(n log n)`?", options: ["Merge sort", "Insertion sort", "Selection sort", "Bubble sort"] },
           { no: 2, type: "MS", points: 3, text: "Which of these use divide and conquer?", options: ["Merge sort", "Quicksort", "Insertion sort", "Binary search"] },
           { no: 3, type: "TF", points: 1, text: "Binary search needs a sorted array.", options: ["True", "False"] },
-          { no: 4, type: "NUM", points: 2, text: "How many times does this loop run when `n` is 16?\n```cpp\nfor (int i = 1; i < n; i *= 2) {\n    count++;\n}\n```\nEnter one whole number.", options: [] },
+          { no: 4, type: "NUM", points: 2, text: "How many times does this loop run when `n` is 16?\n```cpp\nfor (int i = 1; i < n; i *= 2) {\n    count++;\n}\n```", options: [] },
           { no: 5, type: "SHORT", points: 2, text: "<p>Fill in the missing running time.</p><table><tr><th>Operation</th><th>Sorted array</th></tr><tr><td>Search</td><td>O(log n)</td></tr><tr><td>Insert</td><td>?</td></tr></table>", options: [] },
-          { no: 6, type: "LONG", points: 5, text: "Explain in your own words why quicksort can be slow on an array that is already sorted.", options: [] },
-          { no: 7, type: "CODE", points: 10, text: "Write a function that returns the index of `target` in a sorted `vector<int>`, or -1 if it is missing. Use binary search.", options: [] }
+          { no: 6, type: "LONG", points: 5, text: "Explain in your own words why quicksort can be slow on an array that is already sorted.", options: [] }
         ]
       };
     }
+    if (body.action === "unlock") {
+      if (body.code !== "1234") return { error: "unlock" };
+      Object.assign(demoState, { strikes: 0, locked: false });
+      return { unlocked: true, strikes: 0 };
+    }
     if (params.has("offline")) throw new Error("offline");
+    (body.events || []).filter(ev => ev.type === "away" && !demoState.locked).forEach(() => {
+      demoState.strikes++;
+      if (demoState.strikes >= MAX_STRIKES) demoState.locked = true;
+    });
     console.info("Demo save", body);
-    return { saved: true, receipt: "DEMO" };
+    return { saved: true, receipt: "DEMO", ...demoState };
   }
 
   $("demo-note").hidden = !demo;

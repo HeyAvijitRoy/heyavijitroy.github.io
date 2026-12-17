@@ -3277,6 +3277,12 @@ body.main-site.page-engagement {
   align-items: start;
 }
 
+/* A lone card (e.g., a single upcoming event) spans the full row;
+   with two or more cards the grid returns to two columns automatically. */
+.main-site.page-engagement .engagement-highlights > .engagement-entry:only-child {
+  grid-column: 1 / -1;
+}
+
 .main-site.page-engagement .engagement-entry {
   min-width: 0;
 }

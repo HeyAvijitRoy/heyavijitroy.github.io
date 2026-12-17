@@ -434,7 +434,16 @@ Free, step-by-step educational materials, all authored by Avijit Roy for CUNY/Jo
 
 ## Professional Engagement
 
-The Professional Engagement page (https://avijitroy.com/professional-engagement/) documents community leadership, invited speaking and facilitation, hackathon judging, selected delegations, and professional participation. Four selected records are supported by a complete year-grouped timeline, with roles distinguishing active contributions from attendance. Research presentations and scholarly peer review remain on Research; teaching assignments and open learning resources remain on Teaching.
+The Professional Engagement page (https://avijitroy.com/professional-engagement/) documents community leadership, invited speaking and facilitation, hackathon judging, selected delegations, and professional participation. One upcoming session and four selected records are supported by a complete year-grouped timeline, with roles distinguishing active contributions from attendance. Research presentations and scholarly peer review remain on Research; teaching assignments and open learning resources remain on Teaching.
+
+### Faculty Development Day 2027 (upcoming)
+
+- **Date and venue:** January 27, 2027, 1:30-2:30 p.m., in person, John Jay College of Criminal Justice, New York, NY.
+- **Organizers:** Teaching & Learning Center and Academic Programs, John Jay College.
+- **Role and session:** Workshop leader, "From Classroom to Workplace: Rethinking Career Readiness in the AI Era." Track: Approaches to Student Career Readiness. Conference theme: Critical Reflection & Inquiry in Justice Education and Scholarship.
+- **Abstract:** Artificial intelligence is changing what employers expect from graduates, placing greater weight on teamwork, professionalism, critical thinking, and the ethical use of technology, four of the NACE Career Readiness Competencies. Drawing on team-based projects in computer science courses at John Jay College, this workshop shows how experiential learning and authentic assessment can bring workplace conditions into the classroom: working with unfamiliar teammates, sharing responsibility for deliverables, and adjusting when team membership or requirements change. Participants will critically examine where AI fits as a professional tool, how instructors can preserve individual accountability and sound assessment when students use it, and how these practices can remain equitable for students balancing work, caregiving, or limited access to technology. Through scenario-based discussion and a hands-on redesign activity, faculty from any discipline will map one of their own assignments to specific career competencies and leave with a revised draft they can use this spring.
+- **Status:** Scheduled; this record will be updated after the event.
+- **Page anchor:** https://avijitroy.com/professional-engagement/#fdd-2027
 
 ### CUNY International Student Success Conference
 

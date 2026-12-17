@@ -41,6 +41,7 @@ button:disabled { background: #7d8ba0; cursor: default; }
 .option { display: flex; gap: 10px; align-items: baseline; padding: 9px 10px; margin: 4px 0; border-radius: 8px; cursor: pointer; }
 .option:hover { background: #f0f5fc; }
 .hint { margin: 8px 0 0; color: #4d5c70; font-size: .875rem; }
+.hint.warn { color: #a12438; font-weight: 700; }
 
 .status { margin: 12px 0 0; font-weight: 600; overflow-wrap: anywhere; }
 .status.error { color: #a12438; }

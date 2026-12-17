@@ -249,8 +249,24 @@
         (type === "insertText" && assisted(e.data))) {
       e.preventDefault();
       refuse(e.target, type, e.data ? Array.from(e.data).length : 0);
+    } else if (e.target.dataset.whole && type === "insertText" && !/^[0-9-]$/.test(e.data || "")) {
+      // Whole-number answers take digits only. A wrong key is ignored, not counted.
+      e.preventDefault();
+      notWhole(e.target);
     }
   }, true);
+
+  function notWhole(field) {
+    const hint = field.closest(".question")?.querySelector(".whole-hint");
+    if (!hint) return;
+    hint.textContent = "Digits only: enter one whole number, such as 12.";
+    hint.classList.add("warn");
+    clearTimeout(hint.timer);
+    hint.timer = setTimeout(() => {
+      hint.classList.remove("warn");
+      hint.textContent = "Enter one whole number.";
+    }, 2500);
+  }
 
   // Called for every edit of a text answer. Returns whether it was kept.
   function acceptEdit(field, no) {
@@ -271,6 +287,11 @@
         refuse(field, reason, size);
         return false;
       }
+    }
+    if (field.dataset.whole && !/^-?\d*$/.test(text)) {
+      putBack(field, previous, diffSpan(previous, text).start);
+      notWhole(field);
+      return false;
     }
     answers[no] = text;
     return true;
@@ -641,6 +662,12 @@
       name: `q${q.no}`, value: saved, autocomplete: "off", maxLength: small ? 500 : 20000
     });
     if (small) field.type = "text";
+    if (q.type === "NUM") {
+      // Digits only (and a leading minus); phones show the number keypad.
+      field.inputMode = "numeric";
+      field.maxLength = 12;
+      field.dataset.whole = "1";
+    }
     // Spellcheck, autocorrect and writing suggestions would only offer edits
     // that the writing-tool guard refuses.
     field.spellcheck = false;
@@ -686,7 +713,7 @@
       field.setAttribute("aria-labelledby", `h${q.no} b${q.no}`);
       card.append(head, body);
       if (q.type === "MS") card.append(make("p", { className: "hint", textContent: "Select all that apply. Each correct choice earns part of the points, and each wrong choice takes the same part away (never below 0)." }));
-      if (q.type === "NUM") card.append(make("p", { className: "hint", textContent: "Enter one whole number." }));
+      if (q.type === "NUM") card.append(make("p", { className: "hint whole-hint", textContent: "Enter one whole number." }));
       if (q.type === "CODE") card.append(make("p", { className: "hint", textContent: "Tab indents. To move to the next question with the keyboard, press Escape, then Tab." }));
       card.append(field);
       $("questions").append(card);

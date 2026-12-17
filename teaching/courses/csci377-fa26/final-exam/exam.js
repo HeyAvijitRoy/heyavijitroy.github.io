@@ -153,6 +153,132 @@
     dialog("Not allowed", `Screenshots are not allowed during the exam.${recorded()}`);
   }, true);
 
+  // ---------------- Writing tools ----------------
+  // Typing changes one character at a time, where the cursor is. Spellcheck,
+  // autocorrect, text suggestions, dictation, browser AI rewrite and extensions
+  // insert or swap several characters at once, or change text away from the
+  // cursor. Those changes are refused (the student's own text stays) and
+  // recorded. Same rules as the Spanish exam tool. A determined student can
+  // still retype a suggestion by hand: this is a deterrent, not proof.
+
+  const ASSISTED_MIN = 3;
+  const isTextField = el => !!el?.matches?.("#questions input[type=text], #questions textarea");
+  let cursorAt = null;     // selection just before the latest edit
+  let allowBulk = false;   // undo, redo and the page's own Tab indent
+  let refuseNext = false;  // a composition that inserted a whole word
+  let composing = false;
+  const lastRefusal = {};
+
+  // A word or more arriving in one edit is not typing. Two letters at once are
+  // refused too; two characters with a non-letter can come from a dead key.
+  function assisted(data) {
+    if (!data) return false;
+    const length = Array.from(data).length;
+    return length >= ASSISTED_MIN || (length === 2 && /^\p{L}{2}$/u.test(data));
+  }
+
+  // The one changed span between two texts.
+  function diffSpan(before, after) {
+    let start = 0;
+    const limit = Math.min(before.length, after.length);
+    while (start < limit && before[start] === after[start]) start++;
+    let end = 0;
+    while (end < limit - start && before[before.length - 1 - end] === after[after.length - 1 - end]) end++;
+    return { start, oldEnd: before.length - end, newEnd: after.length - end };
+  }
+
+  // Typing edits at the cursor. One letter typed inside a run of the same
+  // letter ("lo|o") diffs to the end of the run, so that gap is allowed.
+  function atCursor(before, after, change, cursor) {
+    if (change.start <= cursor.end && change.oldEnd >= cursor.start) return true;
+    const inserted = after.slice(change.start, change.newEnd);
+    const removed = before.slice(change.start, change.oldEnd);
+    const letter = inserted.length === 1 && !removed ? inserted : removed.length === 1 && !inserted ? removed : null;
+    if (letter === null) return false;
+    const gap = change.start > cursor.end ? before.slice(cursor.end, change.start) : before.slice(change.oldEnd, cursor.start);
+    return gap.length > 0 && Array.from(gap).every(c => c === letter);
+  }
+
+  function putBack(field, text, at) {
+    field.value = text;
+    if (document.activeElement === field) {
+      const place = Math.min(at, text.length);
+      field.setSelectionRange(place, place);
+    }
+  }
+
+  function refuse(field, reason, size) {
+    const no = questionOf(field);
+    // A tool that keeps trying is reported once every 5 seconds, not 400 times.
+    if (Date.now() - (lastRefusal[no] || 0) < 5000) return;
+    lastRefusal[no] = Date.now();
+    record("insert", { q: no, n: size, what: reason });
+    dialog("Not allowed", `Text from autocorrect, a writing tool, dictation or another program was blocked. Type your answers yourself.${recorded()}`);
+  }
+
+  document.addEventListener("beforeinput", e => {
+    if (!running() || !isTextField(e.target)) return;
+    const type = e.inputType;
+    cursorAt = { start: e.target.selectionStart, end: e.target.selectionEnd };
+    if ((type === "insertCompositionText" || type === "insertFromComposition") && assisted(e.data)) {
+      // Cannot be cancelled here; the change is refused when it lands.
+      refuseNext = true;
+    } else if (type === "historyUndo" || type === "historyRedo") {
+      allowBulk = true;
+    } else if (type === "insertReplacementText" || type === "insertFromDictation" || type === "insertFromYank" ||
+        (type === "insertText" && assisted(e.data))) {
+      e.preventDefault();
+      refuse(e.target, type, e.data ? Array.from(e.data).length : 0);
+    }
+  }, true);
+
+  // Called for every edit of a text answer. Returns whether it was kept.
+  function acceptEdit(field, no) {
+    const previous = answers[no] || "";
+    const text = field.value;
+    const bulk = allowBulk;
+    const refused = refuseNext;
+    const cursor = cursorAt;
+    allowBulk = refuseNext = false;
+    cursorAt = null;
+    if (!bulk) {
+      const change = diffSpan(previous, text);
+      const size = change.newEnd - change.start;
+      const reason = refused ? "composition" : size >= ASSISTED_MIN ? "bulk"
+        : cursor && !atCursor(previous, text, change, cursor) ? "off-cursor" : "";
+      if (reason) {
+        putBack(field, previous, change.start);
+        refuse(field, reason, size);
+        return false;
+      }
+    }
+    answers[no] = text;
+    return true;
+  }
+
+  // Some tools (Grammarly for Mac, accessibility writers, scripts) change the
+  // box without any input event. Typing always fires one, so a box that differs
+  // from the accepted answer was written from outside: put the answer back.
+  function outsideChange(e) {
+    if (!running() || composing || e?.isComposing) return;
+    for (const q of questions) {
+      if (isChoice(q)) continue;
+      const field = document.getElementsByName(`q${q.no}`)[0];
+      const expected = answers[q.no] || "";
+      if (!field || field.value === expected) continue;
+      const change = diffSpan(expected, field.value);
+      putBack(field, expected, change.start);
+      refuse(field, "outside", change.newEnd - change.start);
+    }
+  }
+  document.addEventListener("compositionstart", () => { composing = true; }, true);
+  document.addEventListener("compositionend", () => { composing = false; }, true);
+  setInterval(outsideChange, 400);
+  // Before the next keystroke, so an outside edit never mixes with typing.
+  document.addEventListener("keydown", e => { if (isTextField(e.target)) outsideChange(e); }, true);
+  document.addEventListener("focusin", e => { if (isTextField(e.target)) outsideChange(); }, true);
+  document.addEventListener("focusout", e => { if (isTextField(e.target)) outsideChange(); }, true);
+
   // ---------------- Leaving the page ----------------
   // The questions blur as soon as the page loses focus. Coming back within
   // AWAY_LIMIT seconds costs nothing. Longer is a strike, and MAX_STRIKES lock
@@ -450,9 +576,15 @@
   function textField(q, saved) {
     const small = q.type === "NUM" || q.type === "SHORT";
     const field = make(small ? "input" : "textarea", {
-      name: `q${q.no}`, value: saved, autocomplete: "off", spellcheck: q.type === "LONG", maxLength: small ? 500 : 20000
+      name: `q${q.no}`, value: saved, autocomplete: "off", maxLength: small ? 500 : 20000
     });
     if (small) field.type = "text";
+    // Spellcheck, autocorrect and writing suggestions would only offer edits
+    // that the writing-tool guard refuses.
+    field.spellcheck = false;
+    field.setAttribute("autocorrect", "off");
+    field.setAttribute("autocapitalize", "off");
+    field.setAttribute("writingsuggestions", "false");
     if (q.type === "CODE") {
       field.className = "code";
       field.setAttribute("autocapitalize", "none");
@@ -467,6 +599,7 @@
       if (e.key === "Escape") leaving = true;
       else if (e.key === "Tab" && !e.shiftKey && !leaving) {
         e.preventDefault();
+        allowBulk = true;
         field.setRangeText("    ", field.selectionStart, field.selectionEnd, "end");
         field.dispatchEvent(new Event("input", { bubbles: true }));
       } else if (e.key !== "Shift") leaving = false;
@@ -475,9 +608,9 @@
   }
 
   function render(list) {
-    // Choice and number questions are shuffled. Written ones follow in order.
-    const quick = list.filter(q => isChoice(q) || q.type === "NUM");
-    questions = [...shuffled(quick, "questions"), ...list.filter(q => !quick.includes(q))];
+    // Questions stay in the form's order (module by module), so the questions
+    // that share one graph or tree sit together. Answer choices are shuffled.
+    questions = [...list].sort((a, b) => a.no - b.no);
     $("questions").textContent = "";
     $("nav").textContent = "";
     questions.forEach((q, position) => {
@@ -529,9 +662,10 @@
   function collect() {
     for (const q of questions) {
       const fields = [...document.getElementsByName(`q${q.no}`)];
+      // Text answers change only through edits the writing-tool guard accepted.
       answers[q.no] = isChoice(q)
         ? fields.filter(f => f.checked).map(f => f.value).sort().join(", ")
-        : fields[0].value;
+        : answers[q.no] || "";
     }
     $("progress").textContent = `${questions.length - unanswered().length} of ${questions.length} questions answered`;
     mark();
@@ -540,13 +674,11 @@
   const unanswered = () => questions.flatMap((q, i) => (answers[q.no] || "").trim() ? [] : [i + 1]);
 
   $("exam").addEventListener("input", e => {
-    if (!questionOf(e.target)) return;
     const no = questionOf(e.target);
-    const typed = e.target.matches("textarea, input[type=text]");
-    const grown = typed ? e.target.value.length - (answers[no] || "").length : 0;
+    if (!no) return;
+    if (isTextField(e.target) && !acceptEdit(e.target, no)) return;
     collect();
     dirty = true;
-    if (grown >= 40) record("insert", { q: no, n: grown });
     backup.write();
   });
 

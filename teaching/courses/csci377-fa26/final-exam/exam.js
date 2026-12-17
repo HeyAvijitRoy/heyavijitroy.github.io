@@ -4,6 +4,7 @@
   const SAVE_EVERY = 30000;
   const AWAY_LIMIT = 2;    // seconds away that count as a strike; shorter blips are only logged
   const MAX_STRIKES = 5;   // strikes before the exam locks (the server decides too)
+  const LOCK_AWAY = 10;    // seconds away at once that lock the exam, whatever the strikes
   const MAX_BLOCKS = 3;    // blocked actions before the exam locks (the server decides too)
   const LETTERS = "ABCDEF";
   const params = new URLSearchParams(location.search);
@@ -305,10 +306,13 @@
     document.body.classList.add("away");
     $("shield").hidden = false;
     const update = () => {
-      const short = Date.now() - awaySince < AWAY_LIMIT * 1000;
-      $("shield-text").textContent = locked ? "Come back to the exam page."
-        : short ? `Come back now, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
-          : `This counts as strike ${strikes + 1} of ${MAX_STRIKES}. Come back to the exam page now.`;
+      const away = Date.now() - awaySince;
+      // One long absence locks at once: time enough to look something up.
+      if (!locked && away >= LOCK_AWAY * 1000) awayTooLong();
+      const left = Math.max(1, Math.ceil(LOCK_AWAY - away / 1000));
+      $("shield-text").textContent = locked ? "Your exam is locked. Come back to the exam page."
+        : away < AWAY_LIMIT * 1000 ? `Come back now, or this counts as strike ${strikes + 1} of ${MAX_STRIKES}.`
+          : `This counts as strike ${strikes + 1} of ${MAX_STRIKES}. Come back now: the exam locks in ${left} second${left === 1 ? "" : "s"}.`;
     };
     clearInterval(awayClock);
     update();
@@ -349,6 +353,16 @@
     if (questions.length && !finished) e.preventDefault();
   });
 
+  // Away LOCK_AWAY seconds at once: recorded and locked while the student is
+  // still away. The server locks too, so a reload does not undo it. The full
+  // time away is recorded again when they come back.
+  function awayTooLong() {
+    record("away", { n: LOCK_AWAY });
+    strikes++;
+    lock("long");
+    save();
+  }
+
   function strike(seconds) {
     record("away", { n: seconds });
     save();
@@ -359,13 +373,14 @@
       `At ${MAX_STRIKES}, the exam locks and you need a code from your instructor to continue. The clock keeps running.`);
   }
 
-  const lockReason = data => data.blocks >= MAX_BLOCKS ? "blocked" : "away";
+  const lockReason = data => data.reason || (data.blocks >= MAX_BLOCKS ? "blocked" : "away");
 
   function lock(reason) {
     locked = true;
-    $("lock-reason").textContent = reason === "blocked"
-      ? `You had ${MAX_BLOCKS} blocked actions (copy or paste, screenshot, print or developer-tool keys, or writing-tool text).`
-      : `You left the exam page ${MAX_STRIKES} times.`;
+    $("lock-reason").textContent = {
+      blocked: `You had ${MAX_BLOCKS} blocked actions (copy or paste, screenshot, print or developer-tool keys, or writing-tool text).`,
+      long: `You were away from the exam page for ${LOCK_AWAY} seconds or more.`
+    }[reason] || `You left the exam page ${MAX_STRIKES} times.`;
     if (closeDialog) closeDialog(undefined);
     document.body.classList.add("locked");
     $("lock").hidden = false;
@@ -909,7 +924,7 @@
     if (params.has("offline")) throw new Error("offline");
     (body.events || []).forEach(ev => {
       if (demoState.locked) return;
-      if (ev.type === "away" && ++demoState.strikes >= MAX_STRIKES) demoState.locked = true;
+      if (ev.type === "away" && (++demoState.strikes >= MAX_STRIKES || ev.n >= LOCK_AWAY)) demoState.locked = true;
       if (["clip", "key", "insert"].includes(ev.type) && ++demoState.blocks >= MAX_BLOCKS) demoState.locked = true;
     });
     console.info("Demo save", body);

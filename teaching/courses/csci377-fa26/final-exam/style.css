@@ -24,6 +24,7 @@ button:disabled { background: #7d8ba0; cursor: default; }
 /* Clock and save state */
 .bar { position: sticky; top: 8px; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 16px; padding: 10px 20px; color: white; background: #1d54a2; border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .bar.low { background: #a12438; }
+#who { flex: 1; min-width: 0; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .bar .offline { padding: 0 8px; color: #18263b; background: #ffd66b; border-radius: 6px; }
 
 /* Questions */

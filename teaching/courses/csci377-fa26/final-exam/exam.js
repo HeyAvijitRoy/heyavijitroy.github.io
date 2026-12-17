@@ -596,7 +596,8 @@
     const local = backup.read();
     const newer = !!local && local.at > (data.savedAt || 0);
     if (newer) answers = { ...answers, ...local.answers };
-    $("timer").title = `${login.name}, EMPL ID ${login.empl}`;
+    $("who").textContent = login.name;
+    $("bar").title = `${login.name}, EMPL ID ${login.empl}`;
     render(data.questions);
     collect();
     dirty = newer;

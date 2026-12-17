@@ -34,7 +34,7 @@
                 <li>The exam is 1 hour 45 minutes, from 1:10 to 2:55 PM. It submits by itself at 2:55 PM.</li>
                 <li>You may use your own notes, the printed textbook and scratch paper. Do not use AI tools, websites or other people. Work alone and do not share questions or answers.</li>
                 <li>Stay on this page. Clicking anywhere else, including Zoom, blurs the exam. Coming back within 5 seconds is fine. Each longer time away is a strike, and after 5 strikes the exam locks until your instructor gives you an unlock code. The clock keeps running.</li>
-                <li>Copy, paste, right-click, screenshots and developer tools are turned off. Autocorrect, spelling suggestions, dictation and writing tools are blocked too: type every answer yourself. Attempts, time away, blocked text and sign-ins are recorded for your instructor.</li>
+                <li>Copy, paste, right-click, screenshots and developer tools are turned off. Autocorrect, spelling suggestions, dictation and writing tools are blocked too: type every answer yourself. Each attempt is a blocked action, and 3 blocked actions lock the exam until your instructor gives you an unlock code. Attempts, time away and sign-ins are recorded for your instructor.</li>
                 <li>Your answers save automatically. If your connection drops, keep working and leave this page open. If the page or your computer closes, open this page again and sign in the same way: your saved answers come back, but the clock keeps running.</li>
             </ul>
             <label for="empl">EMPL ID (8 digits)</label>
@@ -58,7 +58,7 @@
             </div>
             <section id="lock" class="card lock" hidden>
                 <h2>Your exam is locked</h2>
-                <p>You left the exam page 5 times. Your answers are saved and the clock keeps running. Ask your instructor on Zoom for your unlock code.</p>
+                <p><span id="lock-reason"></span> Your answers are saved and the clock keeps running. Ask your instructor on Zoom for your unlock code.</p>
                 <label for="unlock-code">Unlock code</label>
                 <input id="unlock-code" type="text" inputmode="numeric" autocomplete="off" maxlength="8">
                 <button id="unlock-button" type="button">Unlock</button>
@@ -107,7 +107,7 @@
             <div id="dialog-buttons" class="buttons"></div>
         </div>
     </div>
-    <script src="exam.js?v=8"></script>
+    <script src="exam.js?v=9"></script>
 </body>
 
 </html>

@@ -783,6 +783,36 @@
 
   // ---------------- Signing in ----------------
 
+  // Plain device and browser names for the instructor, such as "Windows computer"
+  // and "Chrome 131". An iPad reports itself as a Mac, so touch support tells them apart.
+  function describeDevice() {
+    const ua = navigator.userAgent;
+    const touch = navigator.maxTouchPoints > 1;
+    const os = /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "ChromeOS" : /Android/.test(ua) ? "Android"
+      : /iPhone|iPod/.test(ua) ? "iPhone" : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? "iPad"
+        : /Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "Other";
+    const kind = os === "iPhone" ? "iPhone" : os === "iPad" ? "iPad tablet"
+      : os === "Android" ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : `${os} computer`;
+    const browsers = [["Edge", /Edg(?:e|A|iOS)?\/(\d+)/], ["Opera", /OPR\/(\d+)/], ["Samsung Internet", /SamsungBrowser\/(\d+)/],
+      ["Firefox", /(?:Firefox|FxiOS)\/(\d+)/], ["Chrome", /(?:Chrome|CriOS)\/(\d+)/], ["Safari", /Version\/(\d+).*Safari/]];
+    const found = browsers.find(([, pattern]) => pattern.test(ua));
+    return { kind, browser: found ? `${found[0]} ${ua.match(found[1])[1]}` : "Other" };
+  }
+
+  // The device's public IP address. Apps Script cannot see it, so the browser
+  // asks a free lookup service. Reported by the browser: a hint, not proof (a
+  // VPN shows the VPN's address). It never holds up signing in.
+  let publicIp = "";
+  let ipLookup = null;
+  function lookUpIp() {
+    if (demo) return Promise.resolve();
+    ipLookup ??= fetch("https://api64.ipify.org?format=json", { cache: "no-store", signal: AbortSignal.timeout(4000) })
+      .then(response => response.json())
+      .then(data => { publicIp = String(data.ip || "").replace(/[^0-9a-fA-F.:]/g, "").slice(0, 45); })
+      .catch(() => { ipLookup = null; });
+    return ipLookup;
+  }
+
   async function waitForOpening(opens) {
     const when = new Date(opens).toLocaleString([], { weekday: "long", hour: "numeric", minute: "2-digit" });
     while (now() < opens) {
@@ -805,10 +835,11 @@
 
   async function signIn() {
     const device = `${navigator.userAgent} ${screen.width}x${screen.height}`;
+    const { kind, browser } = describeDevice();
     for (let failed = 0; failed < 6;) {
       let data;
       try {
-        data = await post({ action: "login", ...login, device });
+        data = await post({ action: "login", ...login, device, kind, browser, ip: publicIp });
       } catch {
         failed++;
         say("gate-status", "Connecting. Please wait…");
@@ -826,7 +857,10 @@
   // The name box appears once the student checks the agreement.
   $("agree").addEventListener("change", () => {
     $("name-box").hidden = !$("agree").checked;
-    if ($("agree").checked) $("fullname").focus();
+    if ($("agree").checked) {
+      $("fullname").focus();
+      lookUpIp();
+    }
   });
 
   $("gate").addEventListener("submit", async e => {
@@ -842,6 +876,7 @@
     login = { empl, code, name };
     $("start").disabled = true;
     say("gate-status", "Signing in…");
+    await Promise.race([lookUpIp(), sleep(2500)]);
     await signIn();
     $("start").disabled = false;
   });

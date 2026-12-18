@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSCI 377 Final Exam</title>
+    <link rel="canonical" href="https://avijitroy.com/teaching/courses/csci377-fa26/final-exam/" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="style.css?v=6" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4VM6347X4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y4VM6347X4');
+</script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1 id="title">CSCI 377 Final Exam</h1>
+            <p>Computer Algorithms, Fall 2026</p>
+        </header>
+
+        <p id="demo-note" class="demo" hidden>Demo with sample questions. Nothing is saved or sent. Use any 8-digit EMPL ID and any passcode.</p>
+
+        <form id="gate" class="card" novalidate>
+            <h2>Before you start</h2>
+            <ul>
+                <li>The exam is 1 hour 45 minutes, from 1:10 to 2:55 PM. It submits by itself at 2:55 PM.</li>
+                <li>You may use your own notes, the printed textbook and scratch paper. Do not use AI tools, websites or other people. Work alone and do not share questions or answers.</li>
+                <li>Stay on this page. Clicking anywhere else, including Zoom, blurs the exam. Each time you are away for 2 seconds or more is a strike (shorter blips are recorded). After 5 strikes, or after being away 10 seconds at once, the exam locks until your instructor gives you an unlock code. The clock keeps running. After an unlock, the next strike or blocked action locks it again.</li>
+                <li>Copy, paste, right-click, screenshots and developer tools are turned off. Autocorrect, spelling suggestions, dictation and writing tools are blocked too: type every answer yourself. Each attempt is a blocked action, and 3 blocked actions lock the exam until your instructor gives you an unlock code. Attempts, time away and sign-ins (with your device, browser and IP address) are recorded for your instructor.</li>
+                <li>Your answers save automatically. If your connection drops, keep working and leave this page open. If the page or your computer closes, open this page again and sign in the same way: your saved answers come back, but the clock keeps running.</li>
+            </ul>
+            <label for="empl">EMPL ID (8 digits)</label>
+            <input id="empl" type="text" inputmode="numeric" autocomplete="off" maxlength="12">
+            <label for="code">Exam passcode (your instructor gives it at the start)</label>
+            <input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20">
+            <label class="agree"><input id="agree" type="checkbox"> <span>This will be my own work, and I understand the rules above and what is recorded.</span></label>
+            <div id="name-box" hidden>
+                <label for="fullname">Your full name</label>
+                <input id="fullname" type="text" autocomplete="off" spellcheck="false" maxlength="100">
+            </div>
+            <button id="start" type="submit">Start</button>
+            <p id="gate-status" class="status" role="status"></p>
+        </form>
+
+        <form id="exam" hidden novalidate>
+            <div id="bar" class="bar">
+                <span id="timer" role="timer"></span>
+                <span id="who"></span>
+                <span id="save-state" role="status"></span>
+            </div>
+            <section id="lock" class="card lock" hidden>
+                <h2>Your exam is locked</h2>
+                <p><span id="lock-reason"></span> Your answers are saved and the clock keeps running. Ask your instructor on Zoom for your unlock code.</p>
+                <label for="unlock-code">Unlock code</label>
+                <input id="unlock-code" type="text" inputmode="numeric" autocomplete="off" maxlength="8">
+                <button id="unlock-button" type="button">Unlock</button>
+                <p id="unlock-status" class="status" role="status"></p>
+            </section>
+            <div id="paper">
+                <div class="card">
+                    <p class="hint">Go to any question. Answered questions are shaded.</p>
+                    <nav id="nav" class="nav" aria-label="Questions"></nav>
+                </div>
+                <div id="questions"></div>
+                <div class="pager">
+                    <button id="prev" type="button">Previous</button>
+                    <span id="position"></span>
+                    <button id="next" type="button">Next</button>
+                </div>
+                <div class="card">
+                    <p id="progress"></p>
+                    <button id="submit-exam" type="submit">Submit Exam</button>
+                    <p id="submit-status" class="status" role="status"></p>
+                    <button id="download" type="button" hidden>Download My Answers</button>
+                </div>
+            </div>
+        </form>
+
+        <section id="done" class="card" hidden>
+            <h2>Exam submitted</h2>
+            <p id="receipt"></p>
+            <p>Save this receipt number. You can close this page.</p>
+        </section>
+
+        <noscript><p class="card">This exam needs JavaScript. Please turn it on or use another browser.</p></noscript>
+    </main>
+
+    <div id="shield" class="shield" hidden>
+        <div class="box">
+            <h2>You left the exam</h2>
+            <p id="shield-text"></p>
+        </div>
+    </div>
+
+    <div id="dialog" class="overlay" hidden>
+        <div class="box" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+            <h2 id="dialog-title"></h2>
+            <p id="dialog-text"></p>
+            <div id="dialog-buttons" class="buttons"></div>
+        </div>
+    </div>
+    <script src="exam.js?v=14"></script>
+</body>
+
+</html>

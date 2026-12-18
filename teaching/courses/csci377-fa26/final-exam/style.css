@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #18263b; background: #eff3f7; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+.container { max-width: 1080px; margin: auto; padding: 24px 14px 60px; }
+.page-header { padding: 22px; margin-bottom: 18px; color: white; background: #172b46; border-radius: 14px; }
+h1, h2, .page-header p { margin: 0; }
+.card, .question { min-width: 0; margin: 0 0 16px; padding: 20px; background: white; border: 1px solid #d5deea; border-radius: 14px; }
+.demo { margin: 0 0 16px; padding: 12px 20px; background: #fff1ce; border: 1px solid #e5c873; border-radius: 10px; font-weight: 600; }
+
+/* Sign-in */
+#gate li { margin: 6px 0; }
+#gate label { display: block; margin-top: 12px; font-weight: 700; }
+#gate label.agree { display: flex; gap: 10px; align-items: baseline; font-weight: 400; }
+
+/* Fields */
+input[type="text"], textarea { width: 100%; padding: 8px 12px; border: 1px solid #889ab2; border-radius: 8px; font: inherit; -webkit-user-select: text; user-select: text; }
+input[type="text"] { max-width: 420px; min-height: 44px; }
+textarea { min-height: 9rem; margin-top: 10px; resize: vertical; }
+.question > input[type="text"] { margin-top: 10px; }
+textarea.code { min-height: 16rem; font: 15px/1.5 Consolas, "Liberation Mono", monospace; tab-size: 4; white-space: pre; overflow-x: auto; }
+button { min-height: 44px; margin-top: 14px; padding: 8px 20px; color: white; background: #1d54a2; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { background: #7d8ba0; cursor: default; }
+:focus-visible { outline: 3px solid #1d54a2; outline-offset: 2px; }
+
+/* Clock and save state */
+.bar { position: sticky; top: 8px; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 16px; padding: 10px 20px; color: white; background: #1d54a2; border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar.low { background: #a12438; }
+#who { flex: 1; min-width: 0; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.bar .offline { padding: 0 8px; color: #18263b; background: #ffd66b; border-radius: 6px; }
+
+/* Questions */
+#questions { -webkit-user-select: none; user-select: none; }
+.question { scroll-margin-top: 70px; }
+.question h2 { margin-bottom: 8px; font-size: 1.05rem; }
+.question h2 span { color: #4d5c70; font-size: .9rem; font-weight: 400; }
+.body { overflow-x: auto; }
+.text { white-space: pre-wrap; }
+.question pre { margin: 8px 0; padding: 10px; overflow-x: auto; white-space: pre; background: #f5f7fa; border: 1px solid #cbd5e1; border-radius: 8px; }
+.question code, .question pre { font-family: Consolas, "Liberation Mono", monospace; }
+.question table { border-collapse: collapse; }
+.question td, .question th { padding: 5px 9px; border: 1px solid #a9b3bf; text-align: left; }
+.option { display: flex; gap: 10px; align-items: baseline; padding: 9px 10px; margin: 4px 0; border-radius: 8px; cursor: pointer; }
+.option:hover { background: #f0f5fc; }
+.hint { margin: 8px 0 0; color: #4d5c70; font-size: .875rem; }
+.hint.warn { color: #a12438; font-weight: 700; }
+
+.status { margin: 12px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.status.error { color: #a12438; }
+/* One question at a time */
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.nav button { min-width: 40px; min-height: 40px; margin: 0; padding: 0 6px; color: #1d54a2; background: white; border: 1px solid #889ab2; font-weight: 600; }
+.nav button.done { background: #dbe7f7; border-color: #1d54a2; }
+.nav button[aria-current] { color: white; background: #1d54a2; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.pager button { margin: 0; }
+.pager button:disabled { visibility: hidden; }
+#position { color: #4d5c70; font-weight: 600; }
+
+/* Away, locked, messages */
+#gate #name-box label { display: block; margin-top: 12px; font-weight: 700; }
+body.away #exam > :not(#bar) { filter: blur(14px); }
+body.locked #paper { display: none; }
+.lock { border: 2px solid #a12438; }
+.lock h2 { color: #a12438; }
+.lock label { display: block; margin-top: 12px; font-weight: 700; }
+.lock input { max-width: 200px; font-size: 1.25rem; letter-spacing: .15em; }
+.shield, .overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.shield { background: rgba(23, 43, 70, .55); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.overlay { z-index: 11; background: rgba(23, 43, 70, .45); }
+.shield .box, .overlay .box { max-width: 460px; padding: 22px; background: white; border-top: 6px solid #a12438; border-radius: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .3); }
+.shield .box h2, .overlay .box h2 { margin-bottom: 8px; }
+.shield p { font-size: 1.1rem; font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.buttons button { margin-top: 6px; }
+button.quiet { color: #1d54a2; background: white; border: 1px solid #1d54a2; }
+
+[hidden] { display: none !important; }
+@media print { body { display: none; } }

@@ -20,6 +20,7 @@ His work focuses on adversarial machine learning, privacy-preserving AI, percept
 - Research: https://avijitroy.com/research/
 - Teaching: https://avijitroy.com/teaching/
 - Projects: https://avijitroy.com/projects/
+- LIMO (Local Intelligent Media Organizer): https://avijitroy.com/limo/
 - Experience: https://avijitroy.com/experience/
 - Professional Engagement: https://avijitroy.com/professional-engagement/
 - John Jay College Feature: https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai
@@ -366,6 +367,21 @@ It evaluates frameworks such as:
 - WebGPU / WASM inference paths
 
 The project measures latency, memory behavior, UI responsiveness, offline replay behavior, and browser-side deployment feasibility for AI workloads.
+
+### LIMO (Local Intelligent Media Organizer)
+
+LIMO is a free, open-source (MIT) photo organizer and offline face-search application for 64-bit Windows, built and maintained by Avijit Roy. Version 1.5.0 was released on December 14, 2026, with a Windows installer, a standalone executable, and signed in-app updates.
+
+Main capabilities:
+
+- Browse photo folders while a background scanner builds a local SQLite index
+- Find a person from a reference photo by comparing 128-dimensional face embeddings, with adjustable match tolerance
+- Confirm or reject matches; confirmed faces become extra examples and rejected faces are excluded for that reference
+- Suggested categories (Portrait, Couple, Group, Landscape, Documents) that take saved corrections into account
+- Saved people, side-by-side comparison, favorites, and review of exact and visually similar duplicates
+- EXIF details such as capture date, camera, lens, and exposure
+
+All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
 
 ### Bengali Programming Assistance and Low-Resource AI Systems
 

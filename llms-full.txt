@@ -370,13 +370,15 @@ The project measures latency, memory behavior, UI responsiveness, offline replay
 
 ### LIMO (Local Intelligent Media Organizer)
 
-LIMO is a free, open-source (MIT) photo organizer and offline face-search application for 64-bit Windows, built and maintained by Avijit Roy. Version 1.5.0 was released on December 14, 2026, with a Windows installer, a standalone executable, and signed in-app updates.
+LIMO is a free, open-source (MIT) photo organizer and offline face-search application for 64-bit Windows, built and maintained by Avijit Roy. Version 1.7.0 was released on December 19, 2026, with a Windows installer, a standalone executable, and signed in-app updates.
 
 Main capabilities:
 
 - Browse photo folders while a background scanner builds a local SQLite index
+- Read JPEG, PNG, BMP, WebP, TIFF, HEIC and HEIF, and camera RAW files (DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2 and more) through the preview each camera embeds
 - Find a person from a reference photo by comparing 128-dimensional face embeddings, with adjustable match tolerance
-- Confirm or reject matches; confirmed faces become extra examples and rejected faces are excluded for that reference
+- Confirm or reject matches; confirmed faces become extra examples, a rejected face also hides faces closer to it than to the person, and after a few answers LIMO sets the match tolerance for that person
+- Review uncertain matches: LIMO asks about the faces nearest its cut-off, where an answer teaches it the most
 - Suggested categories (Portrait, Couple, Group, Landscape, Documents) that take saved corrections into account
 - Saved people, side-by-side comparison, favorites, and review of exact and visually similar duplicates
 - EXIF details such as capture date, camera, lens, and exposure

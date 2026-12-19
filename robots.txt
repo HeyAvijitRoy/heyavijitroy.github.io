@@ -20,6 +20,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://avijitroy.com/sitemap.xml
+Sitemap: https://avijitroy.com/limo/sitemap.xml
 
 # LLM / AI agent context files
 # https://avijitroy.com/llms.txt

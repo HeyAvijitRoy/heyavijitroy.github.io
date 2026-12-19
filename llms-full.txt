@@ -23,6 +23,7 @@ His work focuses on adversarial machine learning, privacy-preserving AI, percept
 - Experience: https://avijitroy.com/experience/
 - Professional Engagement: https://avijitroy.com/professional-engagement/
 - John Jay College Feature: https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai
+- CUNY Office of Graduate Studies Newsletter Feature (Faculty Spotlight, December 18, 2026): https://avijitroy.com/assets/img/avijit-roy-cuny-graduate-studies-newsletter-feature.png
 - ORCID: https://orcid.org/0009-0007-8036-0952
 - Google Scholar: https://scholar.google.com/citations?user=mCpLl1EAAAAJ
 - Semantic Scholar: https://www.semanticscholar.org/author/Avijit-Roy/2154709503
@@ -157,6 +158,7 @@ As part of capstone work, inherited a nonfunctional multi-agency human-trafficki
 - **Leonard E. Reisman Medal, John Jay College of Criminal Justice, 2021:** Awarded to an outstanding graduating senior for distinguished scholarship and exceptional service.
 - **Dean's List and President's List Honors:** Recognized during undergraduate and associate degree studies.
 - **Institutional Press Feature, John Jay College, 2026:** Profiled in "Avijit Roy '21, '25, '26: Computer Scientist Protecting People in the Age of AI." URL: https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai
+- **Newsletter Feature, CUNY Office of Graduate Studies, 2026:** Profiled as the Faculty Spotlight in the inaugural issue of the CUNY Office of Graduate Studies newsletter, sent December 18, 2026, which shared his path from international student from Bangladesh to John Jay College faculty with prospective international graduate students. Image of the feature: https://avijitroy.com/assets/img/avijit-roy-cuny-graduate-studies-newsletter-feature.png
 
 ## Research Interests
 

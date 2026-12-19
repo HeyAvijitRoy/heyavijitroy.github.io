@@ -75,6 +75,7 @@
 
   <!-- Premium Scripts -->
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/engagement.js" defer></script>
 
   <!-- JSON-LD (Person) -->
   <script type="application/ld+json">
@@ -206,6 +207,30 @@
             "@type": "CollegeOrUniversity",
             "name": "John Jay College of Criminal Justice",
             "url": "https://www.jjay.cuny.edu/"
+          },
+          "about": {
+            "@id": "https://avijitroy.com/#person"
+          }
+        },
+        {
+          "@type": "Article",
+          "headline": "Faculty Spotlight: Avijit Roy",
+          "name": "Faculty Spotlight: From International Student to John Jay Faculty",
+          "datePublished": "2026-12-18",
+          "description": "Faculty Spotlight in the inaugural issue of the CUNY Office of Graduate Studies newsletter, sharing Avijit Roy's path from international student from Bangladesh to John Jay College faculty with prospective international graduate students.",
+          "image": "https://avijitroy.com/assets/img/avijit-roy-cuny-graduate-studies-newsletter-feature.png",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "CUNY Office of Graduate Studies Newsletter"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "CUNY Office of Graduate Studies",
+            "parentOrganization": {
+              "@type": "CollegeOrUniversity",
+              "name": "City University of New York",
+              "url": "https://www.cuny.edu/"
+            }
           },
           "about": {
             "@id": "https://avijitroy.com/#person"
@@ -359,6 +384,19 @@
           <a class="button small" style="margin-top: 10px;"
             href="https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai"
             target="_blank" rel="noopener noreferrer">Read the Feature <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <div class="editorial-card">
+          <span class="badge" style="margin-bottom: 6px;">Newsletter Feature &middot; CUNY Office of Graduate Studies</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 8px;">
+            Faculty Spotlight: From International Student to John Jay Faculty
+          </h3>
+          <p class="muted">
+            Featured in the first issue of the CUNY Graduate Studies newsletter (December 18, 2026), which shares
+            my path from Bangladesh to teaching at John Jay with prospective international students.
+          </p>
+          <a class="button small" style="margin-top: 10px;"
+            href="assets/img/avijit-roy-cuny-graduate-studies-newsletter-feature.png" data-image-dialog
+            aria-haspopup="dialog" aria-controls="newsletter-feature-dialog">View the Spotlight</a>
         </div>
       </section>
 
@@ -690,6 +728,15 @@
       </p> -->
     </div>
   </main>
+
+  <dialog id="newsletter-feature-dialog" class="engagement-results-dialog engagement-photo-dialog" aria-labelledby="newsletter-feature-title" aria-describedby="newsletter-feature-caption">
+    <div class="engagement-results-header">
+      <h2 id="newsletter-feature-title">CUNY Graduate Studies newsletter &middot; Faculty Spotlight</h2>
+      <button type="button" class="button small" data-image-close autofocus>Close</button>
+    </div>
+    <p id="newsletter-feature-caption">Faculty Spotlight in the first issue of the CUNY Office of Graduate Studies newsletter, sent December 18, 2026.</p>
+    <img src="assets/img/avijit-roy-cuny-graduate-studies-newsletter-feature.png" alt="Newsletter card titled Faculty Spotlight with Avijit Roy's photo, his title as Lecturer (Substitute), Computer Science, John Jay College of Criminal Justice, a short biography, and the quote: Because of John Jay, I got to explore the human side of computer science." width="872" height="631" loading="lazy" />
+  </dialog>
 
   <dialog class="business-card-dialog" id="businessCardDialog" aria-labelledby="businessCardTitle"
     aria-describedby="businessCardDescription">

@@ -376,9 +376,12 @@ Main capabilities:
 
 - Browse photo folders while a background scanner builds a local SQLite index
 - Read JPEG, PNG, BMP, WebP, TIFF, HEIC and HEIF, and camera RAW files (DNG, CR2, CR3, NEF, ARW, RAF, ORF, RW2 and more) through the preview each camera embeds
-- Find a person from a reference photo by comparing 128-dimensional face embeddings, with adjustable match tolerance
-- Confirm or reject matches; confirmed faces become extra examples, a rejected face also hides faces closer to it than to the person, and after a few answers LIMO sets the match tolerance for that person
-- Review uncertain matches: LIMO asks about the faces nearest its cut-off, where an answer teaches it the most
+- Find a person from a reference photo by comparing 128-dimensional face embeddings (dlib), with a Matching setting from Very strict to Very relaxed
+- Confirm or reject any match; confirmed faces become extra examples, a rejected face also hides faces closer to it than to the person, and after a few answers LIMO tunes matching for that person
+- Each result marks the matched face; in a group photo, Wrong face lets the user pick the right person, confirming that face and rejecting the other in one step
+- Answer many selected results at once, and correct earlier answers (Undo, or Review matches re-asking answers that look like mistakes)
+- Review matches: LIMO asks about the faces nearest its cut-off, where an answer teaches it the most
+- Filter the library, folders, face search and Browse Disk by file type (JPEG, HEIC, RAW, TIFF, PNG, WebP, BMP)
 - Suggested categories (Portrait, Couple, Group, Landscape, Documents) that take saved corrections into account
 - Saved people, side-by-side comparison, favorites, and review of exact and visually similar duplicates
 - EXIF details such as capture date, camera, lens, and exposure

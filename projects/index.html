@@ -100,8 +100,8 @@
               "alternateName": "Local Intelligent Media Organizer",
               "applicationCategory": "MultimediaApplication",
               "description": "A free, open-source (MIT) Windows photo organizer with offline face search. It indexes photo folders in the background, finds people from a reference photo, learns from the user's answers and marks which face in a group photo it matched, suggests categories, reviews exact and near-duplicate photos, and shows EXIF data, all on the user's PC. It reads JPEG, PNG, WebP, TIFF, HEIC and camera RAW files, and filters by file type.",
-              "operatingSystem": "Windows (64-bit)",
               "softwareVersion": "1.7.3",
+              "operatingSystem": "Windows (64-bit)",
               "url": "https://avijitroy.com/limo/",
               "downloadUrl": "https://github.com/HeyAvijitRoy/limo/releases/download/v1.7.3/LIMO_Setup-1.7.3.exe",
               "releaseNotes": "https://avijitroy.com/limo/release-notes/",
@@ -356,34 +356,21 @@
     <div class="container">
       <header class="index-hero">
         <div class="index-hero-copy">
+          <p class="page-kicker">Software &amp; systems</p>
           <h1>Engineering Portfolio</h1>
           <p class="lead-editorial">
-            A selected record of systems I have built across security, data, desktop
-            and web tooling, and educational technology. Each entry centers the
-            problem it addresses and the engineering choices behind it; repository
-            and live links are included where available.
+            I build software for privacy, security, education, and data analysis. Explore the tools,
+            try a live demo, or read the source code.
           </p>
         </div>
-
-        <aside class="index-rail" aria-label="Engineering portfolio overview">
-          <p class="index-rail-heading">At a glance</p>
-          <dl>
-            <div>
-              <dt>Focus</dt>
-              <dd>Secure, useful systems</dd>
-            </div>
-            <div>
-              <dt>Methods</dt>
-              <dd>Software, data, and applied AI</dd>
-            </div>
-            <div>
-              <dt>Approach</dt>
-              <dd>Privacy-aware engineering</dd>
-            </div>
-          </dl>
-        </aside>
       </header>
 
+    <div class="project-search" hidden>
+      <input type="search" id="projectSearch" placeholder="Search projects, tools, or languages" aria-label="Search projects" aria-controls="projectGrid">
+      <button type="button" class="button small" id="clearSearch">Clear</button>
+      <select id="projectCategory" aria-label="Filter projects by category" aria-controls="projectGrid"></select>
+      <span id="projectCount" role="status"></span>
+    </div>
     <!-- Filter chips -->
     <div class="filter-bar chips">
       <button class="chip active" data-tag="all">All</button>
@@ -409,32 +396,39 @@
 
         <!-- LIMO -->
         <article class="card" id="limo" data-tags="desktop python ai privacy security tools opensource">
-          <h3>LIMO
-            <a class="repo-link" href="https://github.com/HeyAvijitRoy/limo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://avijitroy.com/limo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
-          <p class="muted">
+          <a href="https://avijitroy.com/limo/" class="project-preview">
+            <img src="../assets/img/limo-library.jpg" alt="Explore LIMO and its Windows photo library">
+          </a>
+          <div class="project-copy">
+            <p class="page-kicker">Featured project</p>
+            <h3>LIMO</h3>
+          <div class="project-actions">
+            <a class="repo-link" aria-label="LIMO source code" href="https://github.com/HeyAvijitRoy/limo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for LIMO</span></a>
+            <a class="repo-link" aria-label="LIMO website" href="https://avijitroy.com/limo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Website<span class="sr-only"> for LIMO</span></a>
+          </div>
+            <p class="muted">
             <strong>Local Intelligent Media Organizer.</strong> A free, open-source (MIT) Windows photo organizer with offline face search. It indexes folders in the background, finds people from a reference photo, learns from your answers and shows which face in a group photo it matched, suggests categories, reviews exact and near-duplicate photos, and shows EXIF data. It reads JPEG, TIFF, iPhone HEIC and camera RAW files. Everything runs on your PC, with no uploads. Latest release: <a href="https://avijitroy.com/limo/release-notes/" target="_blank" rel="noopener noreferrer">1.7.3, December 2026</a>.
-          </p>
-          <ul class="tags">
-            <li class="clickable" data-tag="desktop">Desktop</li>
-            <li class="clickable" data-tag="python">Python</li>
-            <li class="clickable" data-tag="ai">AI</li>
-            <li class="clickable" data-tag="privacy">Privacy</li>
-            <li class="clickable" data-tag="opensource">Open-source</li>
-          </ul>
+            </p>
+            <ul class="tags">
+              <li class="clickable" data-tag="desktop">Desktop</li>
+              <li class="clickable" data-tag="python">Python</li>
+              <li class="clickable" data-tag="ai">AI</li>
+              <li class="clickable" data-tag="privacy">Privacy</li>
+              <li class="clickable" data-tag="opensource">Open-source</li>
+            </ul>
+          </div>
         </article>
 
         <!-- OneClickQR -->
         <article class="card" id="oneclickqr" data-tags="tools javascript privacy pwa opensource productivity">
-          <h3>OneClickQR
-            <a class="repo-link" href="https://github.com/heyavijitroy/OneClickQR" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a class="repo-link" href="https://www.oneclickqr.com/" target="_blank" rel="noopener noreferrer">
-              <i class="fa-solid fa-up-right-from-square"></i>
-            </a>
-          </h3>
+          <a class="project-preview" href="https://www.oneclickqr.com/" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/img/oneclickqr-preview.png" alt="QR code generator with a multicolor preview" width="605" height="380" loading="lazy">
+          </a>
+          <h3>OneClickQR</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/OneClickQR" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-github"></i> Source<span class="sr-only"> for OneClickQR</span></a>
+            <a class="repo-link" href="https://www.oneclickqr.com/" target="_blank" rel="noopener noreferrer"> <i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for OneClickQR</span></a>
+          </div>
           <p class="muted">
             <strong>Privacy-First QR Generator.</strong> A fully client-side QR generation platform supporting URLs, Wi-Fi, vCards, and campaign tracking. Designed for high-resolution PNG and SVG output with customizable styling, logo overlays, and UTM parameter generation — all without transmitting user data to external servers.
           </p>
@@ -449,10 +443,14 @@
 
         <!-- HashNow -->
         <article class="card" id="hashnow" data-tags="tools security javascript privacy opensource">
-          <h3>HashNow
-            <a class="repo-link" href="https://github.com/heyavijitroy/HashNow" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://avijitroy.com/HashNow/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <a class="project-preview" href="https://avijitroy.com/HashNow/" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/img/hashnow-preview.png" alt="File verification and hash comparison interface" width="605" height="380" loading="lazy">
+          </a>
+          <h3>HashNow</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/HashNow" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for HashNow</span></a>
+            <a class="repo-link" href="https://avijitroy.com/HashNow/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for HashNow</span></a>
+          </div>
           <p class="muted">
             <strong>Zero-Trust File Verifier.</strong> Browser-based tool that computes file hashes (MD5, SHA-256) locally, so files are never uploaded to a server.
           </p>
@@ -466,10 +464,14 @@
 
         <!-- JomiMapo -->
         <article class="card" id="jomimapo" data-tags="pwa mapping offline javascript bangladesh converter opensource">
-          <h3>JomiMapo
-            <a class="repo-link" href="https://github.com/heyavijitroy/JomiMapo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://avijitroy.com/JomiMapo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <a class="project-preview" href="https://avijitroy.com/JomiMapo/" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/img/jomimapo-preview.png" alt="Bangladesh land measurement converter" width="605" height="380" loading="lazy">
+          </a>
+          <h3>JomiMapo</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/JomiMapo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for JomiMapo</span></a>
+            <a class="repo-link" href="https://avijitroy.com/JomiMapo/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for JomiMapo</span></a>
+          </div>
           <p class="muted">
             <strong>Regional Unit Conversion PWA.</strong> A progressive web app addressing the fragmentation of regional land measurement units in South Asia. Standardizes legacy units to modern digital surveying equivalents.
           </p>
@@ -483,10 +485,11 @@
 
         <!-- PersonalDebtTracker -->
         <article class="card" id="personal-debt-tracker" data-tags="pwa finance flutter firebase firestore mobile">
-          <h3>PersonalDebtTracker
-            <a class="repo-link" href="https://github.com/heyavijitroy/PersonalDebtTracker" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://heyavijitroy.github.io/PersonalDebtTracker/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <h3>PersonalDebtTracker</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/PersonalDebtTracker" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for PersonalDebtTracker</span></a>
+            <a class="repo-link" href="https://heyavijitroy.github.io/PersonalDebtTracker/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for PersonalDebtTracker</span></a>
+          </div>
           <p class="muted">
             <strong>Privacy-Centric Planner PWA.</strong> A progressive web app designed for debt visualization. Uses Firebase/Firestore to provide secure projections and zero-knowledge budgeting without harvesting user data.
           </p>
@@ -501,10 +504,11 @@
 
         <!-- ChatifyNode -->
         <article class="card" id="chatifynode" data-tags="realtime chat nodejs express socketio messaging opensource">
-          <h3>ChatifyNode
-            <a class="repo-link" href="https://github.com/heyavijitroy/ChatifyNode" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://www.avijitroy.net/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <h3>ChatifyNode</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/ChatifyNode" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for ChatifyNode</span></a>
+            <a class="repo-link" href="https://www.avijitroy.net/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for ChatifyNode</span></a>
+          </div>
           <p class="muted">
             <strong>Real-Time Messaging Backend.</strong> A messaging backend built with Node.js, Express, and Socket.IO, organized in clean-architecture layers for real-time event delivery.
           </p>
@@ -518,10 +522,11 @@
 
         <!-- Exam Timer -->
         <article class="card" id="exam-timer" data-tags="education tools timer javascript productivity opensource">
-          <h3>Exam Timer
-            <a class="repo-link" href="https://github.com/HeyAvijitRoy/exam-timer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            <a class="repo-link" href="https://avijitroy.com/exam-timer/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <h3>Exam Timer</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/HeyAvijitRoy/exam-timer" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for Exam Timer</span></a>
+            <a class="repo-link" href="https://avijitroy.com/exam-timer/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for Exam Timer</span></a>
+          </div>
           <p class="muted">
             <strong>Cognitive-Load Focused Proctoring Tool.</strong> A high-visibility exam time management interface designed for lecture halls. Built with a dark-mode UI to reduce eye strain and customizable warning thresholds.
           </p>
@@ -535,9 +540,10 @@
 
         <!-- NY DMV Guide for Bengali Learners -->
         <article class="card" id="ny-dmv-bengali-guide" data-tags="education tools">
-          <h3>NY DMV Guide for Bengali Learners
-            <a class="repo-link" href="https://avijitroy.com/ny-dmv-bengali-guide/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i></a>
-          </h3>
+          <h3>NY DMV Guide for Bengali Learners</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://avijitroy.com/ny-dmv-bengali-guide/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square"></i> Open<span class="sr-only"> for NY DMV Guide for Bengali Learners</span></a>
+          </div>
           <p class="muted">
             <strong>Bengali-Language DMV Prep Guide.</strong> Explains DMV terms, road signs, and examiner commands to help Bengali-speaking learners prepare for the NY learner permit and road test.
           </p>
@@ -569,9 +575,10 @@
 
         <!-- Django Secure Single-Session Auth -->
         <article class="card" id="django-secure" data-tags="security django authentication python opensource">
-          <h3>Django Auth System
-            <a class="repo-link" href="https://github.com/HeyAvijitRoy/DjangoSecureSingleSessionAuth" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-          </h3>
+          <h3>Django Auth System</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/HeyAvijitRoy/DjangoSecureSingleSessionAuth" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for Django Auth System</span></a>
+          </div>
           <p class="muted">
             <strong>Enterprise-Grade Session Enforcement.</strong> Django-based authentication system enforcing strict single-session policies, using GeoIP logging to flag suspicious login attempts in real-time. Ideal for secure testing environments.
           </p>
@@ -585,9 +592,10 @@
 
         <!-- Excelsior -->
         <article class="card" id="excelsior" data-tags="dotnet csharp winforms entity-framework sql data data-quality tools">
-          <h3>Excelsior
-            <a class="repo-link" href="https://github.com/heyavijitroy/Excelsior" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-          </h3>
+          <h3>Excelsior</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/Excelsior" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for Excelsior</span></a>
+          </div>
           <p class="muted">
             <strong>Automated ETL Data Tool.</strong> A desktop (.NET WinForms) solution for high-volume student record matching and discrepancy resolution, vastly streamlining the ETL pipeline over manual reviews.
           </p>
@@ -602,9 +610,10 @@
 
         <!-- ArticleExtractor -->
         <article class="card" id="article-extractor" data-tags="python newspaper3k beautifulsoup requests nlp research data">
-          <h3>ArticleExtractor
-            <a class="repo-link" href="https://github.com/heyavijitroy/ArticleExtractor" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-          </h3>
+          <h3>ArticleExtractor</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/ArticleExtractor" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for ArticleExtractor</span></a>
+          </div>
           <p class="muted">
             <strong>News Article Extraction Pipeline.</strong> A Python pipeline (newspaper3k, BeautifulSoup) that separates article text from page markup and produces clean datasets for NLP research and sentiment analysis.
           </p>
@@ -618,9 +627,10 @@
 
         <!-- dotnet-dailytips -->
         <article class="card" id="dotnet-dailytips" data-tags="dotnet csharp aspnet-core entity-framework tips patterns opensource">
-          <h3>dotnet-dailytips
-            <a class="repo-link" href="https://github.com/heyavijitroy/dotnet-dailytips" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-          </h3>
+          <h3>dotnet-dailytips</h3>
+          <div class="project-actions">
+            <a class="repo-link" href="https://github.com/heyavijitroy/dotnet-dailytips" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source<span class="sr-only"> for dotnet-dailytips</span></a>
+          </div>
           <p class="muted">
             <strong>.NET Practice Reference.</strong> A curated collection of .NET patterns, including asynchronous workflows, Entity Framework query optimization, and API design.
           </p>

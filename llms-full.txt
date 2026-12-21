@@ -370,7 +370,7 @@ The project measures latency, memory behavior, UI responsiveness, offline replay
 
 ### LIMO (Local Intelligent Media Organizer)
 
-LIMO is a free, open-source (MIT) photo organizer and offline face-search application for 64-bit Windows, built and maintained by Avijit Roy. Version 1.7.0 was released on December 19, 2026, with a Windows installer, a standalone executable, and signed in-app updates.
+LIMO is a free, open-source (MIT) photo organizer and offline face-search application for 64-bit Windows, built and maintained by Avijit Roy. Version 1.7.3 was released on December 20, 2026, with a Windows installer, a standalone executable, and signed in-app updates.
 
 Main capabilities:
 
@@ -386,7 +386,7 @@ Main capabilities:
 - Saved people, side-by-side comparison, favorites, and review of exact and visually similar duplicates
 - EXIF details such as capture date, camera, lens, and exposure
 
-All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
+All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Since version 1.7.3, resetting the library index also erases the deleted face data from the database file. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
 
 ### Bengali Programming Assistance and Low-Resource AI Systems
 

@@ -138,35 +138,49 @@
       <link itemprop="mainEntity" href="https://avijitroy.com/#person" />
       <header class="index-hero">
         <div class="index-hero-copy">
+          <p class="page-kicker">Professional record &middot; 2017&ndash;present</p>
           <h1>Experience</h1>
           <p class="lead-editorial">
             My work spans university data operations, computer science teaching, applied AI research, and secure software
             development. Across these roles, I build auditable data workflows, privacy-aware systems, and practical learning
-            environments. The record below focuses on responsibilities, methods, and outcomes.
+            environments.
           </p>
+          <div class="cta">
+            <a class="button primary" href="../assets/CV-Avijit-Roy.pdf" download="CV-Avijit-Roy.pdf">Download CV (PDF)</a>
+          </div>
         </div>
-
-        <aside class="index-rail" aria-label="Professional experience overview">
-          <p class="index-rail-heading">At a glance</p>
-          <dl>
-            <div>
-              <dt>Span</dt>
-              <dd>2017—Present</dd>
-            </div>
-            <div>
-              <dt>Practice</dt>
-              <dd>Research, education, data, and engineering</dd>
-            </div>
-            <div>
-              <dt>Context</dt>
-              <dd><a class="institution-link" href="https://www.cuny.edu/" target="_blank" rel="noopener noreferrer">CUNY&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>; <a class="institution-link" href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer">John Jay College of Criminal Justice, CUNY&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>; <a class="institution-link" href="https://www.stjohns.edu/" target="_blank" rel="noopener noreferrer">St. John's University&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></dd>
-            </div>
-          </dl>
-        </aside>
       </header>
   
+      <nav class="portfolio-links appointments" aria-label="Current employment">
+        <a href="#role-substitute-lecturer">
+          <img class="role-logo" src="../assets/img/JJC_Logo_WHT.png" alt="">
+          <span>John Jay College</span><strong>Substitute Lecturer</strong>Computer science
+        </a>
+        <a href="#role-adjunct-assistant-professor">
+          <img class="role-logo" src="../assets/img/SJU_Logo_Dark.png" alt="">
+          <span>St. John's University</span><strong>Adjunct Assistant Professor</strong>Cybersecurity &amp; cyber forensics
+        </a>
+        <a href="#role-data-analyst">
+          <img class="role-logo role-logo-cuny" src="../assets/img/CUNY_Logo_with%20Name_Right_Blue_RGB.png" alt="">
+          <span>CUNY Central Office</span><strong>Data Analyst</strong>International student data
+        </a>
+      </nav>
+      <nav class="page-section-nav" aria-label="Experience page sections">
+        <span class="page-section-nav-label">On this page</span>
+        <button class="page-section-menu-toggle" type="button" aria-expanded="false" aria-controls="page-section-menu-links">
+          <span class="page-section-menu-label">Jump to section</span>
+          <span class="page-section-menu-current">Research Appointments</span>
+        </button>
+        <div class="page-section-nav-links" id="page-section-menu-links">
+          <a href="#research-appointments">Research Appointments</a>
+          <a href="#employment-history-heading">Employment History</a>
+          <a href="#earlier-experience">Earlier Roles</a>
+          <a href="#certifications">Certifications</a>
+        </div>
+      </nav>
+
       <!-- Research Appointments -->
-      <section id="research-appointments" class="experience-record-section"
+      <section id="research-appointments" class="section-block experience-record-section"
         aria-labelledby="research-appointments-heading">
         <h2 id="research-appointments-heading">Research Appointments</h2>
         <div class="card experience-appointments">
@@ -195,8 +209,8 @@
             <p class="experience-appointment-meta"><a class="institution-link" href="https://www.xras.org/public/requests/268808-ACCESS-CIS260616" target="_blank" rel="noopener noreferrer">NSF-supported ACCESS allocation&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a> &middot; <a class="institution-link" href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer">John Jay College of Criminal Justice, CUNY&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></p>
             <p>
               Lead an NSF ACCESS Explore allocation supporting dataset development and parameter-efficient
-              fine-tuning for low-resource Bengali programming assistance, backed by 120,000 Jetstream2 GPU and 50,000
-              large-memory service units plus 30,000 ACCESS credits (valued by ACCESS at $31,305). The work has produced a
+              fine-tuning for low-resource Bengali programming assistance, backed by 166,664 Jetstream2 GPU service units
+              and 500 NCSA Delta GPU hours (valued by ACCESS at $35,929.69). The work has produced a
               validated 10,000-record Bengali programming-assistance dataset for Deshi Mentor and more than 8,000
               multilingual adversarial test cases, supported by staged, versioned LoRA and QLoRA training and evaluation
               workflows. Related outputs include the Tokenization Equity Audit (TEA) benchmark, presented at LM4UC,
@@ -242,9 +256,10 @@
       </section>
 
       <!-- Employment History -->
-      <section class="experience-record-section" aria-labelledby="employment-history-heading">
+      <section class="section-block experience-record-section" aria-labelledby="employment-history-heading">
         <h2 id="employment-history-heading">Employment History</h2>
-        <div class="experience-list">
+        <button id="roleDetailsToggle" type="button" hidden aria-expanded="true" aria-controls="employment-roles">Hide responsibility lists</button>
+        <div class="experience-list" id="employment-roles">
         <!-- Adjunct Assistant Professor -->
         <section id="role-adjunct-assistant-professor" class="card editorial-block" itemscope itemtype="https://schema.org/EmployeeRole" itemid="https://avijitroy.com/experience/#role-adjunct-assistant-professor">
           <h3 itemprop="roleName">Adjunct Assistant Professor <span class="sem">(Sep 2026 &ndash; Present)</span></h3>
@@ -455,7 +470,7 @@
       </section>
 
       <!-- Earlier Technical Leadership and Teaching -->
-      <section id="earlier-experience" class="experience-record-section"
+      <section id="earlier-experience" class="section-block experience-record-section"
         aria-labelledby="earlier-experience-heading">
         <h2 id="earlier-experience-heading">Earlier Technical Leadership &amp; Teaching</h2>
         <div class="card experience-appointments experience-earlier">
@@ -515,7 +530,7 @@
       </section>
 
       <!-- Professional Certifications and Training -->
-      <section id="certifications" class="experience-record-section" aria-labelledby="certifications-heading">
+      <section id="certifications" class="section-block experience-record-section" aria-labelledby="certifications-heading">
         <h2 id="certifications-heading">Professional Certifications &amp; Training</h2>
         <article id="google-cybersecurity-certificate" class="card editorial-block">
           <h3>Google Cybersecurity Professional Certificate V2</h3>

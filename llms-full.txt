@@ -616,7 +616,7 @@ Avijit Roy serves as Principal Investigator on a National Artificial Intelligenc
 
 Avijit Roy serves as Principal Investigator on an NSF ACCESS computational allocation (CIS260616, April 2026-April 2027) titled "Dataset Development and Fine-Tuning of Language Models for Low-Resource Bengali Programming Assistance." Allocation request: https://www.xras.org/public/requests/268808-ACCESS-CIS260616
 
-The allocation includes 120,000 SUs on Indiana Jetstream2 GPU, 50,000 SUs on Jetstream2 Large Memory, and 30,000 ACCESS Credits (ACCESS estimates the computing resources at $31,305), supporting dataset refinement, parameter-efficient fine-tuning (LoRA/QLoRA), model evaluation, reproducible benchmarking, secure deployment analysis, and privacy-preserving system design.
+The allocation includes 166,664 service units on Indiana Jetstream2 GPU and 500 GPU hours on NCSA Delta (ACCESS estimates the computing resources at $35,929.69), supporting dataset refinement, parameter-efficient fine-tuning (LoRA/QLoRA), model evaluation, reproducible benchmarking, secure deployment analysis, and privacy-preserving system design.
 
 His completed RF CUNY research appointments include AI Research Assistant assigned to John Jay College of Criminal Justice, CUNY (June-August 2025), and Research Assistant assigned to The Graduate Center, CUNY (August 2026), supporting ACTFL-aligned Spanish assessment research, prototype development, evaluation, and platform deployment.
 

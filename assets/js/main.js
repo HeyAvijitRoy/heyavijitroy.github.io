@@ -102,6 +102,8 @@
   // Project filters (manual cards only)
   const search = document.getElementById("projectSearch");
   const clearBtn = document.getElementById("clearSearch");
+  const projectCount = document.getElementById("projectCount");
+  const category = document.getElementById("projectCategory");
   const chips = document.querySelectorAll(".chip");
   const cards = () => Array.from(document.querySelectorAll("#projectGrid .card"));
 
@@ -109,16 +111,34 @@
     const q = (search?.value || "").toLowerCase().trim();
     const activeChip = document.querySelector(".chip.active");
     const tag = activeChip ? activeChip.getAttribute("data-tag").toLowerCase() : "all";
+    if (category) category.value = tag;
 
+    let count = 0;
     cards().forEach((el) => {
-      const name = (el.querySelector("h3")?.textContent || "").toLowerCase();
+      const content = el.textContent.toLowerCase().replace(/\s+/g, " ");
       const tags = (el.getAttribute("data-tags") || "").toLowerCase();
-      const tagOk = tag === "all" || tags.includes(tag);
-      const textOk = !q || name.includes(q) || tags.includes(q);
-      el.style.display = tagOk && textOk ? "block" : "none";
+      const tagOk = tag === "all" || tags.split(/\s+/).includes(tag);
+      const textOk = !q || content.includes(q) || tags.includes(q);
+      el.hidden = !(tagOk && textOk);
+      if (!el.hidden) count++;
     });
+    if (projectCount) {
+      projectCount.textContent = count ? count + (count === 1 ? " project" : " projects") : "No matches. Try another filter.";
+    }
   }
 
+  if (category) {
+    chips.forEach((chip) => {
+      const label = chip.dataset.tag === "all" ? "All categories" : chip.textContent.trim();
+      category.add(new Option(label, chip.dataset.tag));
+    });
+    category.addEventListener("change", () => chips[category.selectedIndex].click());
+  }
+
+  if (search && projectCount) {
+    search.closest(".project-search").hidden = false;
+    applyFilter();
+  }
   search?.addEventListener("input", applyFilter);
   clearBtn?.addEventListener("click", () => {
     search.value = "";
@@ -179,6 +199,52 @@
   // initial wire
   wireInlineTags();
 
+  const roleToggle = document.getElementById("roleDetailsToggle");
+  const employment = document.getElementById("employment-roles");
+  if (roleToggle && employment) {
+    roleToggle.hidden = false;
+    roleToggle.addEventListener("click", () => {
+      const compact = employment.classList.toggle("is-compact");
+      roleToggle.setAttribute("aria-expanded", String(!compact));
+      roleToggle.textContent = compact ? "Show responsibility lists" : "Hide responsibility lists";
+    });
+  }
+
+  // Only the visual copy changes. The accessible text always holds the award total.
+  function animateAllocations() {
+    const band = document.querySelector(".compute-band");
+    if (!band || !("IntersectionObserver" in window)) return;
+    const format = new Intl.NumberFormat("en-US");
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      band.querySelectorAll("[data-count-ms]").forEach((number) => {
+        const finalText = number.textContent;
+        const total = Number(finalText.replaceAll(",", ""));
+        const accessible = document.createElement("span");
+        accessible.className = "sr-only";
+        accessible.textContent = finalText;
+        const animated = document.createElement("span");
+        animated.setAttribute("aria-hidden", "true");
+        number.replaceChildren(accessible, animated);
+        const duration = Number(number.dataset.countMs);
+        const start = performance.now();
+        function render(now) {
+          const progress = Math.max(0, Math.min(1, (now - start) / duration));
+          const eased = 1 - (1 - progress) ** 3;
+          if (progress === 1) {
+            number.textContent = finalText;
+            return;
+          }
+          animated.textContent = format.format(Math.round(total * eased));
+          requestAnimationFrame(render);
+        }
+        requestAnimationFrame(render);
+      });
+    }, { threshold: 0.15 });
+    observer.observe(band);
+  }
+
   // Editorial motion and long-form reading feedback
   function initReadingExperience() {
     const body = document.body;
@@ -211,13 +277,14 @@
     updateScrollState();
 
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    // Long employment records should be readable immediately, including on anchor jumps.
+    if (reduceMotion || body.classList.contains("page-experience")) return;
+    animateAllocations();
 
     const revealSelectors = [
       ".hero-content",
       ".avatar-wrapper",
       ".index-hero-copy",
-      ".index-rail",
       ".identity-snapshot",
       ".section-block > h2",
       ".section-block > .muted:first-of-type",
@@ -227,7 +294,6 @@
       ".page-research #publications .card-list > .card",
       ".page-projects #projectGrid > .card",
       ".page-teaching .course-card",
-      ".experience-list > .card",
       ".page-book .book-hero-cover",
       ".page-book .overview-item",
       ".page-book #author > .card",
@@ -296,35 +362,122 @@
     });
   }
 
-  function initResearchSectionNav() {
-    const sectionNav = document.querySelector(".research-section-nav");
+  function initDoiCopy() {
+    if (!navigator.clipboard?.writeText) return;
+    document.querySelectorAll(".arxiv-doi").forEach((row) => {
+      const identifier = row.querySelector("code");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.title = "Copy DOI";
+      button.setAttribute("aria-label", "Copy DOI " + identifier.textContent);
+      const status = document.createElement("span");
+      status.setAttribute("role", "status");
+      button.append(row.querySelector(".doi-content"));
+      row.append(button, status);
+      let timer;
+      button.addEventListener("click", async () => {
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(identifier.textContent);
+          status.textContent = "Copied";
+        } catch {
+          window.getSelection()?.selectAllChildren(identifier);
+          status.textContent = "Copy the selected DOI manually.";
+        }
+        timer = setTimeout(() => { status.textContent = ""; }, 3000);
+      });
+    });
+  }
+
+  function initTeachingHistory() {
+    const summary = document.querySelector(".teaching-load-summary");
+    if (!summary) return;
+
+    // Calendar buckets for the portfolio, independent of the visitor's time zone.
+    const today = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", year: "numeric", month: "numeric"
+    }).formatToParts(new Date());
+    const part = type => Number(today.find(item => item.type === type).value);
+    const current = part("year") * 2 + Number(part("month") >= 8);
+    const totals = new Map();
+    document.querySelectorAll(".teaching-institution-group").forEach(group => {
+      const list = group.querySelector(".teaching-load-list");
+      let history = group.querySelector(".teaching-history");
+      const cards = [...group.querySelectorAll(".teaching-load[data-term]")];
+      cards.sort((a, b) => a.dataset.term.localeCompare(b.dataset.term));
+      cards.forEach(card => {
+        const [year, month] = card.dataset.term.split("-").map(Number);
+        const term = year * 2 + Number(month >= 8);
+        const offset = term - current;
+        const status = offset < -1 ? "Completed" : offset === -1 ? "Previous" :
+          offset === 0 ? "Current" : "Scheduled";
+        card.querySelector("small").textContent = status;
+        card.classList.toggle("is-current", offset === 0);
+        card.classList.toggle("is-previous", offset === -1);
+        if (offset < -1) {
+          if (!history) {
+            history = document.createElement("details");
+            history.className = "teaching-history";
+            history.innerHTML = '<summary>Earlier semesters</summary><div class="teaching-load-list"></div>';
+            list.after(history);
+          }
+          history.querySelector(".teaching-load-list").prepend(card);
+        } else {
+          list.append(card);
+        }
+        const count = Number(card.querySelector(".teaching-load-total strong").textContent);
+        totals.set(term, (totals.get(term) || 0) + count);
+      });
+      const previous = list.querySelector(".is-previous");
+      if (previous) list.append(previous);
+      if (history && !history.querySelector(".teaching-load")) history.remove();
+      if (!list.children.length) list.remove();
+    });
+
+    const terms = [...totals.keys()].sort((a, b) => a - b);
+    const shown = [...terms.filter(term => term >= current),
+      ...terms.filter(term => term < current).reverse()].slice(0, 2);
+    summary.replaceChildren("Across both institutions, ");
+    shown.forEach((term, i) => {
+      const label = document.createElement("strong");
+      const name = (term % 2 ? "Fall " : "Spring ") + Math.floor(term / 2);
+      const count = totals.get(term);
+      label.textContent = count + (count === 1 ? " section" : " sections") + " in " + name;
+      if (i) summary.append(term < current ? " and previously " : " and ");
+      summary.append(term > current ? (i ? "am scheduled to teach " : "I am scheduled to teach ") :
+        term === current ? "I teach " : (i ? "taught " : "I taught "));
+      summary.append(label);
+    });
+    summary.append(".");
+  }
+
+  function initPageSectionNav() {
+    const sectionNav = document.querySelector(".page-section-nav");
     if (!sectionNav) return;
 
-    const mobileMenu = document.querySelector(".research-section-menu");
-    const mobileMenuToggle = mobileMenu?.querySelector(".research-section-menu-toggle");
-    const mobileMenuLinks = mobileMenu?.querySelector(".research-section-menu-links");
-    const currentLabel = mobileMenu?.querySelector(".research-section-menu-current");
-    const desktopLinks = Array.from(sectionNav.querySelectorAll('a[href^="#"]'));
-    const allLinks = Array.from(document.querySelectorAll(
-      '.research-section-nav a[href^="#"], .research-section-menu a[href^="#"]'
-    ));
-    const entries = desktopLinks
+    const mobileMenuToggle = sectionNav.querySelector(".page-section-menu-toggle");
+    const currentLabel = sectionNav.querySelector(".page-section-menu-current");
+    const linksScroller = sectionNav.querySelector(".page-section-nav-links");
+    const allLinks = Array.from(sectionNav.querySelectorAll('a[href^="#"]'));
+    const entries = allLinks
       .map((link) => {
         const id = link.getAttribute("href")?.slice(1);
         return id ? { link, section: document.getElementById(id) } : null;
       })
       .filter((entry) => entry?.section);
 
-    if (!entries.length) return;
-
-    const linksScroller = sectionNav.querySelector(".research-section-nav-links");
+    if (!entries.length || !mobileMenuToggle || !linksScroller) return;
+    sectionNav.classList.add("is-ready");
     let activeId = "";
     let ticking = false;
+    let navigationTimer;
 
     function setMobileMenuOpen(isOpen) {
-      if (!mobileMenuToggle || !mobileMenuLinks) return;
       mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
-      mobileMenuLinks.hidden = !isOpen;
+      if (isOpen) {
+        const selected = linksScroller.querySelector('[aria-current]');
+        linksScroller.scrollTop = selected ? selected.offsetTop - linksScroller.clientHeight / 2 : 0;
+      }
     }
 
     function setActive(id) {
@@ -343,30 +496,46 @@
       const activeEntry = entries.find(({ section }) => section.id === id);
       if (currentLabel && activeEntry) currentLabel.textContent = activeEntry.link.textContent.trim();
 
-      if (linksScroller && linksScroller.clientWidth > 0 && activeEntry) {
+      if (!mobileMenuToggle.offsetWidth && activeEntry) {
         const { link } = activeEntry;
         const targetLeft = link.offsetLeft - ((linksScroller.clientWidth - link.clientWidth) / 2);
-        linksScroller.scrollTo({ left: Math.max(targetLeft, 0), behavior: "smooth" });
+        linksScroller.scrollTo({ left: Math.max(targetLeft, 0) });
       }
     }
 
     function updateActiveSection() {
-      const stickyOffset = window.innerWidth > 900 ? 142 : 96;
+      ticking = false;
+      if (navigationTimer) return;
+      // Use the browser's anchor position, allowing for fractional pixel rounding.
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(entries[0].section).scrollMarginTop) || 0;
+      const stickyOffset = padding + margin + 1;
       let current = entries[0];
 
       entries.forEach((entry) => {
         if (entry.section.getBoundingClientRect().top <= stickyOffset) current = entry;
       });
 
-      setActive(current.section.id);
-      ticking = false;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setActive(atEnd ? entries[entries.length - 1].section.id : current.section.id);
+    }
+
+    // Keep the clicked link active until smooth scrolling settles or is interrupted.
+    function resumeAfterScroll() {
+      clearTimeout(navigationTimer);
+      navigationTimer = setTimeout(() => {
+        navigationTimer = undefined;
+        updateActiveSection();
+      }, 150);
     }
 
     allLinks.forEach((link) => {
-      link.addEventListener("click", () => {
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        resumeAfterScroll();
         const id = link.getAttribute("href")?.slice(1);
         if (id) setActive(id);
-        if (mobileMenu?.contains(link)) setMobileMenuOpen(false);
+        setMobileMenuOpen(false);
       });
     });
 
@@ -377,7 +546,7 @@
 
     document.addEventListener("click", (event) => {
       const isOpen = mobileMenuToggle?.getAttribute("aria-expanded") === "true";
-      if (isOpen && !mobileMenu?.contains(event.target)) setMobileMenuOpen(false);
+      if (isOpen && !sectionNav.contains(event.target)) setMobileMenuOpen(false);
     });
 
     document.addEventListener("keydown", (event) => {
@@ -388,12 +557,23 @@
     });
 
     window.addEventListener("scroll", () => {
+      if (navigationTimer) {
+        resumeAfterScroll();
+        return;
+      }
       if (ticking) return;
       ticking = true;
       window.requestAnimationFrame(updateActiveSection);
     }, { passive: true });
 
-    window.addEventListener("resize", updateActiveSection, { passive: true });
+    sectionNav.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !sectionNav.contains(event.relatedTarget)) setMobileMenuOpen(false);
+    });
+    window.addEventListener("resize", () => {
+      if (!mobileMenuToggle.offsetWidth) setMobileMenuOpen(false);
+      activeId = "";
+      updateActiveSection();
+    }, { passive: true });
     updateActiveSection();
   }
 
@@ -624,7 +804,9 @@
   // Initialize
   initReadingExperience();
   initBackToTop();
-  initResearchSectionNav();
+  initTeachingHistory();
+  initPageSectionNav();
+  initDoiCopy();
   initCourseSectionNav();
   initCourseTimelineTitles();
   initBusinessCardDownload();

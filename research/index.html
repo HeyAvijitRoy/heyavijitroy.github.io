@@ -924,7 +924,7 @@
             "name": "National Science Foundation — ACCESS (Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support)",
             "url": "https://access-ci.org/"
           },
-          "description": "Explore ACCESS allocation awarded through NSF ACCESS, providing GPU and large-memory computing for reproducible machine-learning research on low-resource Bengali programming assistance. Valid from April 2026 to April 2027. Includes 120,000 SUs on Indiana Jetstream2 GPU, 50,000 SUs on Jetstream2 Large Memory, and 30,000 ACCESS Credits (ACCESS-estimated value: $31,305).",
+          "description": "Explore ACCESS allocation awarded through NSF ACCESS, providing GPU computing for reproducible machine-learning research on low-resource Bengali programming assistance. Valid from April 2026 to April 2027. Includes 166,664 service units on Indiana Jetstream2 GPU and 500 GPU hours on NCSA Delta (ACCESS-estimated value: $35,929.69).",
           "fundedItem": [
             { "@id": "https://avijitroy.com/#person" },
             {
@@ -972,27 +972,20 @@
   <!-- MAIN -->
   <main class="section">
     <div class="container">
+      <p class="page-kicker">Cybersecurity &amp; multilingual AI</p>
       <h1>Research</h1>
-      <div class="hero" style="padding: var(--space-2) 0 var(--space-3) 0; margin-bottom: 0.5rem;">
+      <div class="research-intro">
         <div class="hero-content">
-          <p class="lead" style="max-width: none; font-size: 1.15rem; line-height: 1.8;">
-            My research combines cybersecurity, applied machine learning, and privacy-preserving systems. I build and
-            evaluate systems for propaganda detection, secure intelligence workflows, language proficiency assessment,
-            and underrepresented-language computing.
-          </p>
-          <p class="lead" style="max-width: none; font-size: 1.15rem; line-height: 1.8;">
-            Across these projects, I emphasize reproducible experiments, explicit security assumptions, and the
-            constraints that shape real-world deployment.
-          </p>
-
-          <div class="research-profiles" aria-label="CV and research profiles">
-            <div class="research-profiles-row">
-              <span class="research-profiles-label">Curriculum vitae</span>
-              <ul class="research-profiles-links">
-                <li><a class="is-primary" href="../assets/CV-Avijit-Roy.pdf" download="CV-Avijit-Roy.pdf"><i
-                      class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a></li>
-              </ul>
-            </div>
+          <p class="lead-editorial">I study how language, privacy, and security affect the reliability of AI systems.
+            My work spans multilingual evaluation, propaganda detection, digital forensics, and secure data systems.</p>
+          <div class="cta">
+            <a class="button primary" href="../assets/CV-Avijit-Roy.pdf" download="CV-Avijit-Roy.pdf">Download CV (PDF)</a>
+            <a class="button" href="#publications">Publications</a>
+            <a class="button" href="#support">Research funding</a>
+          </div>
+          <details class="scholar-links">
+            <summary>Scholarly profiles, papers &amp; code</summary>
+            <div class="research-profiles">
             <div class="research-profiles-row">
               <span class="research-profiles-label">Author IDs</span>
               <ul class="research-profiles-links">
@@ -1023,21 +1016,37 @@
                       class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
               </ul>
             </div>
-          </div>
+            </div>
+          </details>
         </div>
-
-        <div class="avatar-wrapper" style="transform: scale(0.85); justify-self: center; align-self: start; margin-top: 0.5rem;">
-          <div class="avatar-backdrop"></div>
-          <div class="avatar">
-            <img src="../assets/img/avatar.jpg" alt="Avijit Roy standing on a rocky overlook above a forest in autumn.">
-          </div>
-        </div>
+        <a class="research-chart" href="#tea-lm4uc-ijcai2026">
+          <figure>
+            <img src="assets/publication-previews/tea-tokenization-results.png" width="2000" height="1200"
+              alt="TEA benchmark comparing six languages across three tokenizers">
+            <figcaption>TEA Benchmark &middot; Tokenization costs by language &rarr;</figcaption>
+          </figure>
+        </a>
       </div>
 
-      <!-- Navigation CTA Strip -->
-      <nav class="research-section-nav" aria-label="Research page sections">
-        <span class="research-section-nav-label">On this page</span>
-        <div class="research-section-nav-links">
+      <nav class="portfolio-links" aria-label="Featured research">
+        <a href="#beyond-omission-preprint">
+          <span>Preprint</span><strong>Beyond Omission</strong>How complete are AI answers in Bengali and English?
+        </a>
+        <a href="tea-benchmark/">
+          <span>LM4UC Workshop at IJCAI 2026</span><strong>TEA Benchmark</strong>Oral presentation and poster in Bremen, Germany
+        </a>
+        <a href="#thesis">
+          <span>Master's thesis</span><strong>Perceptual hashing</strong>How robust are image fingerprints to adversarial changes?
+        </a>
+      </nav>
+
+      <nav class="page-section-nav" aria-label="Research page sections">
+        <span class="page-section-nav-label">On this page</span>
+        <button class="page-section-menu-toggle" type="button" aria-expanded="false" aria-controls="research-section-menu-links">
+          <span class="page-section-menu-label">Jump to section</span>
+          <span class="page-section-menu-current">Overview</span>
+        </button>
+        <div class="page-section-nav-links" id="research-section-menu-links">
           <a href="#overview">Overview</a>
           <a href="#publications">Publications</a>
           <a href="#thesis">Master's Thesis</a>
@@ -1045,36 +1054,19 @@
           <a href="#presentations">Presentations</a>
           <a href="#credentials">Training &amp; Peer Review</a>
           <a href="#patents">Patents</a>
-          <a href="#support">Research Support</a>
+          <a href="#support">Funding &amp; Allocations</a>
           <a href="#projects">Projects</a>
           <a href="#archival">Archival</a>
           <a href="#honors">Honors &amp; Awards</a>
         </div>
       </nav>
 
-      <div class="research-section-menu">
-        <button class="research-section-menu-toggle" type="button" aria-expanded="false"
-          aria-controls="research-section-menu-links">
-          <span class="research-section-menu-label">Jump to section</span>
-          <span class="research-section-menu-current">Overview</span>
-        </button>
-        <nav class="research-section-menu-links" id="research-section-menu-links"
-          aria-label="Research page sections on mobile" hidden>
-          <a href="#overview">Overview</a>
-          <a href="#publications">Publications</a>
-          <a href="#thesis">Master's Thesis</a>
-          <a href="#books">Books</a>
-          <a href="#presentations">Presentations</a>
-          <a href="#credentials">Training &amp; Peer Review</a>
-          <a href="#patents">Patents</a>
-          <a href="#support">Research Support</a>
-          <a href="#projects">Projects</a>
-          <a href="#archival">Archival</a>
-          <a href="#honors">Honors &amp; Awards</a>
-        </nav>
-      </div>
-
       <!-- Identity Snapshot -->
+      <section id="overview" class="section-block">
+        <h2>Research Overview</h2>
+        <p class="muted">I build and evaluate systems for propaganda detection, secure intelligence workflows,
+          language proficiency assessment, and computing in underrepresented languages. Across these projects,
+          I emphasize reproducible experiments, explicit security assumptions, and the constraints of real-world deployment.</p>
       <section class="identity-snapshot" aria-label="Identity Snapshot">
         <div class="identity-snapshot-grid">
           <article class="identity-card">
@@ -1102,31 +1094,17 @@
           </article>
         </div>
 
-        <div class="glance-bar" style="grid-template-columns: 1fr; margin-top: 1.5rem;">
-          <div class="glance-item">
-            <span class="glance-label"><i class="fa-solid fa-building-columns"></i> Institutional Affiliations</span>
-            <div class="glance-value inst-affiliations"
-              style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 1.15rem;">
-              <a href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer"
-                style="color: var(--text); border-bottom: 1px solid color-mix(in oklab, var(--text) 20%, transparent); transition: border-color 0.2s;">John
-                Jay College of Criminal Justice, CUNY</a>
-              <span class="inst-affil-sep" style="opacity: 0.4; font-size: 0.9em; margin: 0 4px;">|</span>
-              <a href="https://www.cuny.edu/" target="_blank" rel="noopener noreferrer"
-                style="color: var(--text); border-bottom: 1px solid color-mix(in oklab, var(--text) 20%, transparent); transition: border-color 0.2s;">The
-                City University of New York</a>
-              <span class="inst-affil-sep" style="opacity: 0.4; font-size: 0.9em; margin: 0 4px;">|</span>
-              <a href="https://www.rfcuny.org/" target="_blank" rel="noopener noreferrer"
-                style="color: var(--text); border-bottom: 1px solid color-mix(in oklab, var(--text) 20%, transparent); transition: border-color 0.2s;">Research
-                Foundation of CUNY</a>
-            </div>
+        <div class="research-details">
+          <h3 class="glance-label"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Institutional Affiliations</h3>
+          <div class="glance-value inst-affiliations affiliation-links">
+            <a href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer">John Jay College of Criminal Justice, CUNY</a>
+            <span class="inst-affil-sep" aria-hidden="true">|</span>
+            <a href="https://www.cuny.edu/" target="_blank" rel="noopener noreferrer">The City University of New York</a>
+            <span class="inst-affil-sep" aria-hidden="true">|</span>
+            <a href="https://www.rfcuny.org/" target="_blank" rel="noopener noreferrer">Research Foundation of CUNY</a>
           </div>
-        </div>
-      </section>
 
-      <!-- Overview -->
-      <section id="overview" class="section-block" style="margin-top: 32px;">
-        <h2>Research Overview</h2>
-        <div class="card overview-card">
+          <h3 class="glance-label"><i class="fa-solid fa-flask" aria-hidden="true"></i> Research Interests</h3>
           <div class="overview-grid">
             <div class="overview-item">
               <span class="overview-icon"><i class="fa-solid fa-microchip"></i></span>
@@ -1149,8 +1127,13 @@
               <span class="overview-text">Public-interest intelligence systems for social harm detection and
                 analysis</span>
             </div>
+            <div class="overview-item">
+              <span class="overview-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+              <span class="overview-text">Reproducible AI research and scalable model evaluation</span>
+            </div>
           </div>
         </div>
+      </section>
       </section>
 
       <!-- Publications -->
@@ -1171,8 +1154,8 @@
                 <figcaption><span>Figure 2 &middot; Critical coverage</span> English, Bengali, and code-switching by model, with 95% confidence intervals (137 tasks).</figcaption>
               </figure>
               <div class="publication-copy">
-                <span class="badge">Preprint &middot; arXiv &middot; Multilingual LLM evaluation</span>
-                <h3 id="beyond-omission-title" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+                <span class="badge preprint">Preprint &middot; arXiv &middot; Multilingual LLM evaluation</span>
+                <h3 id="beyond-omission-title" class="record-title">
                   Beyond Omission: Measuring Critical-Information Fulfillment of Large Language Models in Bengali and English
                 </h3>
                 <p class="muted">Avijit Roy</p>
@@ -1196,17 +1179,19 @@
                   critical-unit agreement thresholds, but fell short on Bengali RIU agreement and unsupported-content
                   checks. Data, rubrics, responses, scores, and code are openly released.
                 </p>
-                <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+                <div class="card-resources">
+                  <div>
+                    <i class="fa-solid fa-file-lines"></i>
                     <span class="muted"><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2611.29299" target="_blank" rel="noopener noreferrer">arXiv:2611.29299 [cs.CL, cs.AI, cs.CY]</a></span>
                   </div>
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-link" style="color: var(--brand); width: 16px; text-align: center;"></i>
-                    <span class="muted"><strong>DOI:</strong> <a href="https://doi.org/10.48550/arXiv.2611.29299" target="_blank" rel="noopener noreferrer">10.48550/arXiv.2611.29299</a></span>
+                  <div class="arxiv-doi">
+                    <span class="doi-content">
+                      <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                      <span><strong>DOI:</strong> <code>10.48550/arXiv.2611.29299</code></span>
+                    </span>
                   </div>
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-database" style="color: var(--brand); width: 16px; text-align: center;"></i>
+                  <div>
+                    <i class="fa-solid fa-database"></i>
                     <span class="muted"><strong>Data &amp; Code:</strong> <a href="https://github.com/HeyAvijitRoy/multilingual-trustworthiness-study" target="_blank" rel="noopener noreferrer">Multilingual Trustworthiness Study (github.com)</a></span>
                   </div>
                 </div>
@@ -1228,7 +1213,7 @@
               </figure>
               <div class="publication-copy">
             <span class="badge">Published on arXiv &middot; Presented orally and as a poster &middot; Peer-reviewed IJCAI 2026 workshop paper</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+            <h3 class="record-title">
               Measuring the Tokenization Premium: A Cost Audit for Underserved Language Communities
             </h3>
 
@@ -1252,21 +1237,21 @@
               2.37&times; despite using Latin script, showing that tokenization inequity is not reducible to script family alone.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>arXiv Paper:</strong>
                   <a href="https://arxiv.org/abs/2608.09046" target="_blank" rel="noopener noreferrer">arXiv:2608.09046 [cs.CL, cs.CY]</a>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-link" style="color: var(--brand); width: 16px; text-align: center;"></i>
-                <span class="muted"><strong>DOI:</strong>
-                  <a href="https://doi.org/10.48550/arXiv.2608.09046" target="_blank" rel="noopener noreferrer">10.48550/arXiv.2608.09046</a>
+              <div class="arxiv-doi">
+                <span class="doi-content">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  <span><strong>DOI:</strong> <code>10.48550/arXiv.2608.09046</code></span>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-database" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-database"></i>
                 <span class="muted"><strong>Research Artifact:</strong>
                   <a href="https://github.com/HeyAvijitRoy/tea-benchmark" target="_blank" rel="noopener noreferrer">TEA Benchmark Repository (github.com)</a>
                 </span>
@@ -1285,7 +1270,7 @@
           <!-- Wiley Applied Research / EV Inverter Control -->
           <article class="card editorial-block amber">
             <span class="badge">Published journal article &middot; Peer-reviewed &middot; Wiley Applied Research</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+            <h3 class="record-title">
               AI-Driven and Cyber-Secure Embedded Inverter Control for Energy Optimization in Electric Vehicles
             </h3>
 
@@ -1318,15 +1303,15 @@
               <time datetime="2026-07-10">July 10, 2026</time>
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Published Paper:</strong>
                   <a href="https://doi.org/10.1002/appl.70128" target="_blank" rel="noopener noreferrer">10.1002/appl.70128</a>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Journal Website:</strong>
                   <a href="https://onlinelibrary.wiley.com/journal/27024288" target="_blank" rel="noopener noreferrer">Applied Research &mdash; Wiley (onlinelibrary.wiley.com)</a>
                 </span>
@@ -1337,7 +1322,7 @@
           <!-- IEEE TIC 2026 / Malware Image Classification -->
           <article class="card editorial-block amber" id="tic2026" aria-labelledby="tic2026-title">
             <span class="badge">Published conference paper &middot; IEEE Xplore &middot; TIC 2026</span>
-            <h3 id="tic2026-title" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+            <h3 id="tic2026-title" class="record-title">
               Deep Learning Based Malware Image Classification Using Binary Image Representation for Secure Management
               Information Systems
             </h3>
@@ -1371,25 +1356,25 @@
               pp. 1&ndash;6
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Published Paper:</strong>
                   <a href="https://doi.org/10.1109/TIC68483.2026.11702958" target="_blank" rel="noopener noreferrer">10.1109/TIC68483.2026.11702958</a>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-book" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-book"></i>
                 <span class="muted"><strong>IEEE Xplore:</strong>
                   <a href="https://ieeexplore.ieee.org/document/11702958" target="_blank" rel="noopener noreferrer">Document 11702958 (ieeexplore.ieee.org)</a>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-barcode" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-barcode"></i>
                 <span class="muted"><strong>ISBN:</strong> 979-8-3315-7792-6</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Conference Website:</strong> <a href="https://ticresearch.com/tic2026" target="_blank" rel="noopener noreferrer">TIC 2026 (ticresearch.com)</a></span>
               </div>
             </div>
@@ -1410,8 +1395,8 @@
                 <figcaption><span>Published paper</span> First page, FLAIRS-39 proceedings. Click to preview.</figcaption>
               </figure>
               <div class="publication-copy">
-            <span class="badge">Full paper &middot; Peer-reviewed &middot; FLAIRS-39</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">Propasafe-Hybrid:
+            <span class="badge">Published conference paper &middot; Peer-reviewed full paper &middot; FLAIRS-39 (2026)</span>
+            <h3 class="record-title">Propasafe-Hybrid:
               A Text-Based Hybrid Propaganda Detection Tool</h3>
             <p class="muted">Thomas Kimmeth, Avijit Roy, Vivek Sharma</p>
             <p class="muted" style="margin-top: 12px;">
@@ -1432,17 +1417,17 @@
               Vol. 39 No. 1 (2026): Proceedings of the 39th Florida Artificial Intelligence Research Society Conference
               (FLAIRS-39), Special Track on Applied Natural Language Processing, Marco Island, FL
             </p>
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Published Paper:</strong> <a href="https://doi.org/10.32473/flairs.39.1.141595" target="_blank" rel="noopener noreferrer">10.32473/flairs.39.1.141595</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-building-columns" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-building-columns"></i>
                 <span class="muted"><strong>CUNY Academic Works:</strong> <a href="https://academicworks.cuny.edu/jj_pubs/622/" target="_blank" rel="noopener noreferrer">Institutional Record (academicworks.cuny.edu)</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-book" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-book"></i>
                 <span class="muted"><strong>Conference Proceedings:</strong> <a href="https://journals.flvc.org/FLAIRS/issue/view/6565" target="_blank" rel="noopener noreferrer">FLAIRS-39, Volume 39, Issue 1 (journals.flvc.org)</a></span>
               </div>
             </div>
@@ -1470,8 +1455,8 @@
                 <figcaption><span>Conference poster</span> ILA 2026 visual research artifact</figcaption>
               </figure>
               <div class="publication-copy">
-            <span class="badge">Preprint &middot; arXiv &middot; Conference poster &middot; ILA 2026</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+            <span class="badge preprint">Preprint &middot; arXiv &middot; Conference poster &middot; ILA 2026</span>
+            <h3 class="record-title">
               Structural Silence: When AI Infrastructure Fails Speakers of Underrepresented Languages —
               A Case Study in Bengali, the Digital Divide, and the Hidden Cost of English-Centric Design
             </h3>
@@ -1489,21 +1474,23 @@
               perspective on equitable AI development.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2608.12278" target="_blank" rel="noopener noreferrer">arXiv:2608.12278 [cs.CL, cs.AI, cs.CY]</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-link" style="color: var(--brand); width: 16px; text-align: center;"></i>
-                <span class="muted"><strong>arXiv DOI:</strong> <a href="https://doi.org/10.48550/arXiv.2608.12278" target="_blank" rel="noopener noreferrer">10.48550/arXiv.2608.12278</a></span>
+              <div class="arxiv-doi">
+                <span class="doi-content">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  <span><strong>DOI:</strong> <code>10.48550/arXiv.2608.12278</code></span>
+                </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Earlier Version (SSRN, April 2026):</strong> <a href="https://doi.org/10.2139/ssrn.6522858" target="_blank" rel="noopener noreferrer">10.2139/ssrn.6522858</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-building-columns" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-building-columns"></i>
                 <span class="muted"><strong>CUNY Academic Works:</strong> <a href="https://academicworks.cuny.edu/jj_pubs/620/" target="_blank" rel="noopener noreferrer">Institutional Record (academicworks.cuny.edu)</a></span>
               </div>
             </div>
@@ -1520,7 +1507,7 @@
           <!-- ICICC -->
           <article class="card editorial-block amber" id="icicc2026" aria-labelledby="icicc2026-title">
             <span class="badge">Published conference paper &middot; Best Paper Award &middot; Springer LNNS &middot; ICICC 2026</span>
-            <h3 id="icicc2026-title" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">
+            <h3 id="icicc2026-title" class="record-title">
               Privacy-Preserving
               MIS Using Blockchain, Federated Learning and Zero-Trust Models</h3>
             <p class="muted">Avijit Roy, Emran Hossain, Hemayet Uddin Himel, Hasan Imam, Ruhul Amin Md Rashed, Harleen
@@ -1543,9 +1530,9 @@
               and Systems, Vol. 2037, Springer, Cham &middot; First published online
               <time datetime="2026-08-02">August 2, 2026</time> &middot; pp. 210&ndash;223
             </p>
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Published Paper:</strong>
                   <a href="https://doi.org/10.1007/978-3-032-30008-9_16" target="_blank" rel="noopener noreferrer">10.1007/978-3-032-30008-9_16</a>
                 </span>
@@ -1561,14 +1548,14 @@
                 final published version linked above. Use is subject to
                 <a href="https://www.springernature.com/gp/open-research/policies/accepted-manuscript-terms" target="_blank" rel="noopener noreferrer">Springer Nature's accepted manuscript terms</a>.
               </p>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-quote-right" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-quote-right"></i>
                 <span class="muted"><strong>Citation Tool:</strong>
                   <a href="https://link.springer.com/chapter/10.1007/978-3-032-30008-9_16#citeas" target="_blank" rel="noopener noreferrer">Springer Citation Tool (link.springer.com)</a>
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-barcode" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-barcode"></i>
                 <span class="muted"><strong>ISBNs:</strong> Print 978-3-032-30007-2 &middot; Online 978-3-032-30008-9</span>
               </div>
               <div style="display: flex; align-items: flex-start; gap: 8px;">
@@ -1580,8 +1567,8 @@
                   (link.springer.com)
                 </span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Conference Website:</strong> <a href="https://icicc-conf.com/icicc26" target="_blank" rel="noopener noreferrer">ICICC 2026 (icicc-conf.com)</a></span>
               </div>
             </div>
@@ -1595,7 +1582,7 @@
 
       <article class="card editorial-block amber">
         <span class="badge">Claude Hawley Medal &middot; Best master's thesis &middot; 2026</span>
-        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; margin-top: 12px;">
+        <h3 class="record-title">
           Adversarial Robustness of Perceptual Hashing Systems: A Unified Security Evaluation Framework
         </h3>
         <p class="muted">Avijit Roy</p>
@@ -1626,17 +1613,17 @@
           <em>Awarded the <a href="#honors">Claude Hawley Medal</a> during the 2026 graduation hooding ceremony — presented for the best master's thesis and/or scholastic distinction in the graduate program.</em>
           <em> Also presented at the <a href="#gsrs-thesis-presentation">Graduate Student Research Symposium</a> — John Jay Research &amp; Creativity Expo, May 4, 2026.</em>
         </p>
-        <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-graduation-cap" style="color: var(--brand); width: 16px; text-align: center;"></i>
+        <div class="card-resources">
+          <div>
+            <i class="fa-solid fa-graduation-cap"></i>
             <span class="muted"><strong>ProQuest Record:</strong> <a href="https://www.proquest.com/docview/3348071637" target="_blank" rel="noopener noreferrer">Dissertation Record (proquest.com)</a></span>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-building-columns" style="color: var(--brand); width: 16px; text-align: center;"></i>
+          <div>
+            <i class="fa-solid fa-building-columns"></i>
             <span class="muted"><strong>CUNY Academic Works:</strong> <a href="https://academicworks.cuny.edu/jj_etds/396/" target="_blank" rel="noopener noreferrer">Institutional Record (academicworks.cuny.edu)</a></span>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <i class="fa-solid fa-barcode" style="color: var(--brand); width: 16px; text-align: center;"></i>
+          <div>
+            <i class="fa-solid fa-barcode"></i>
             <span class="muted"><strong>ISBN:</strong> 9798247950264</span>
           </div>
         </div>
@@ -1646,10 +1633,10 @@
     <!-- Books -->
     <section id="books" class="section-block">
       <h2>Books</h2>
-      <article class="card editorial-block purple" style="display: flex; flex-direction: row; gap: 20px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 240px;">
+      <article class="editorial-card book-entry">
+        <div>
           <span class="badge">Kindle Edition &middot; Amazon</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-top: 12px; margin-bottom: 8px;">
+          <h3>
             Cybersecurity Fundamentals: A Practical Guide for Everyone
           </h3>
           <p class="muted">Avijit Roy</p>
@@ -1658,20 +1645,13 @@
             guidance on passwords, phishing, scams, identity theft, data backup, AI-driven threats, and consumer
             data-privacy rights &mdash; written for readers with no technical background.
           </p>
-          <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-book" style="color: var(--brand); width: 16px; text-align: center;"></i>
-              <span class="muted"><strong>Book Page:</strong> <a href="../books/cybersecurity-fundamentals/">Cybersecurity Fundamentals Book Details</a></span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-cart-shopping" style="color: var(--brand); width: 16px; text-align: center;"></i>
-              <span class="muted"><strong>Purchase:</strong> <a href="https://www.amazon.com/dp/B0H461R83M" target="_blank" rel="noopener noreferrer">Amazon Kindle Edition (amazon.com)</a></span>
-            </div>
+          <div class="cta">
+            <a class="button small" href="../books/cybersecurity-fundamentals/">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button small" href="https://www.amazon.com/dp/B0H461R83M" target="_blank" rel="noopener noreferrer">Amazon Kindle Edition <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           </div>
         </div>
         <img src="../books/cybersecurity-fundamentals/assets/cover.jpg"
-          alt="Cover of Cybersecurity Fundamentals: A Practical Guide for Everyone, by Avijit Roy"
-          style="width: 110px; border-radius: var(--radius-1); box-shadow: var(--shadow); flex-shrink: 0;">
+          alt="Cover of Cybersecurity Fundamentals: A Practical Guide for Everyone, by Avijit Roy">
       </article>
     </section>
 
@@ -1681,7 +1661,7 @@
         <div class="card-list presentation-card-grid">
           <!-- LM4UC @ IJCAI 2026 Oral Presentation | TEA Benchmark -->
           <article id="tea-lm4uc-ijcai2026-presentation" class="card editorial-block blue">
-            <span class="badge">Oral presentation &middot; LM4UC @ IJCAI 2026</span>
+            <span class="badge">Oral presentation &amp; poster &middot; LM4UC Workshop at IJCAI 2026</span>
             <h3 style="margin-bottom:8px; margin-top:12px;">
               LM4UC @ IJCAI 2026 &mdash; Measuring the Tokenization Premium
             </h3>
@@ -1706,21 +1686,21 @@
               part of multilingual model evaluation.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-link" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-link"></i>
                 <span class="muted"><strong>Presentation Slides:</strong> <a href="https://doi.org/10.13140/RG.2.2.29980.65926" target="_blank" rel="noopener noreferrer">10.13140/RG.2.2.29980.65926</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-image" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-image"></i>
                 <span class="muted"><strong>Poster DOI:</strong> <a href="https://doi.org/10.13140/RG.2.2.25750.31049" target="_blank" rel="noopener noreferrer">10.13140/RG.2.2.25750.31049</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-map" style="color: var(--brand); width: 16px; text-align: center;"></i>
-                <span class="muted"><strong>Interactive Poster:</strong> <a href="tea-benchmark/">TEA Benchmark Interactive Poster</a></span>
+              <div>
+                <i class="fa-solid fa-map"></i>
+                <span class="muted"><a href="tea-benchmark/">Explore the TEA paper, oral presentation, poster, and benchmark</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Workshop Website:</strong> <a href="https://lm4uc.github.io/" target="_blank" rel="noopener noreferrer">lm4uc.github.io</a></span>
               </div>
             </div>
@@ -1760,13 +1740,13 @@
               text.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-display" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-display"></i>
                 <span class="muted"><strong>Presentation Slides:</strong> <a href="https://doi.org/10.5281/zenodo.20276709" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20276709</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Conference Website:</strong> <a href="https://www.flairs-39.info/" target="_blank" rel="noopener noreferrer">FLAIRS-39 (flairs-39.info)</a></span>
               </div>
             </div>
@@ -1810,9 +1790,9 @@
               technique classification in news media.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-file-lines" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-file-lines"></i>
                 <span class="muted"><strong>Published Paper:</strong> <a href="https://doi.org/10.32473/flairs.39.1.141758" target="_blank" rel="noopener noreferrer">10.32473/flairs.39.1.141758</a></span>
               </div>
             </div>
@@ -1834,13 +1814,13 @@
               and verification pipelines.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-display" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-display"></i>
                 <span class="muted"><strong>Presentation Slides:</strong> <a href="https://doi.org/10.5281/zenodo.20513631" target="_blank" rel="noopener noreferrer">10.5281/zenodo.20513631</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-scroll" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-scroll"></i>
                 <span class="muted"><strong>Thesis:</strong> <a href="#thesis">Adversarial Robustness of Perceptual Hashing Systems: A Unified Security Evaluation Framework</a></span>
               </div>
             </div>
@@ -1868,17 +1848,17 @@
               sentence-level propaganda analysis.
             </p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-display" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-display"></i>
                 <span class="muted"><strong>Presentation Slides:</strong> <a href="https://doi.org/10.5281/zenodo.19991615" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19991615</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-building-columns" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-building-columns"></i>
                 <span class="muted"><strong>CUNY Academic Works:</strong> <a href="https://academicworks.cuny.edu/jj_pubs/621/" target="_blank" rel="noopener noreferrer">Institutional Record (academicworks.cuny.edu)</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Conference Website:</strong> <a href="https://ilaword.org/conference/2026" target="_blank" rel="noopener noreferrer">ILA 2026 (ilaword.org)</a></span>
               </div>
             </div>
@@ -1892,7 +1872,7 @@
 
           <!-- ILA 2026 Poster Presentation -->
           <article id="structural-silence-ila2026-poster" class="card editorial-block slate">
-            <span class="badge">Poster presentation &middot; ILA 2026</span>
+            <span class="badge poster">Poster presentation &middot; ILA 2026</span>
             <h3 style="margin-bottom:8px; margin-top:12px;">ILA 2026 &mdash; Structural Silence</h3>
             <p class="muted" style="margin-bottom:4px;"><strong>Authors:</strong> Avijit Roy, Proma Roy</p>
             <p class="muted"><strong>April 30&ndash;May 2, 2026 &mdash; New York City, New York</strong></p>
@@ -1901,17 +1881,17 @@
               costs of
               English-centric design.</p>
 
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-image" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-image"></i>
                 <span class="muted"><strong>Poster DOI:</strong> <a href="https://doi.org/10.5281/zenodo.19991979" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19991979</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-map" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-map"></i>
                 <span class="muted"><strong>Interactive Poster:</strong> <a href="structural-silence-poster/">Structural Silence Interactive Poster</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-globe" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-globe"></i>
                 <span class="muted"><strong>Conference Website:</strong> <a href="https://ilaword.org/conference/2026" target="_blank" rel="noopener noreferrer">ILA 2026 (ilaword.org)</a></span>
               </div>
             </div>
@@ -1930,7 +1910,7 @@
         <h2>Professional Certifications, Training &amp; Peer Review</h2>
         <article class="card editorial-block green">
           <span class="badge">Certificate of completion &middot; Peer review</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; margin-top: 12px;">
+          <h3 class="record-title">
             Certified Peer Reviewer Course
           </h3>
           <p class="muted">
@@ -1946,7 +1926,7 @@
         <!-- Peer review service -->
         <article class="card editorial-block green">
           <span class="badge">Peer review service</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; margin-top: 12px;">
+          <h3 class="record-title">
             Reviewer, <a href="https://acmtrustunijudge.github.io/" target="_blank" rel="noopener noreferrer">UniJudge Workshop</a> @ <a href="https://eigtrust.acm.org/trust2027/" target="_blank" rel="noopener noreferrer">ACM TRUST 2027</a>
           </h3>
           <p class="muted">
@@ -1955,7 +1935,7 @@
         </article>
         <article class="card editorial-block green">
           <span class="badge">Peer review service</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; margin-top: 12px;">
+          <h3 class="record-title">
             Reviewer, <a href="https://link.springer.com/journal/10796" target="_blank" rel="noopener noreferrer">Information Systems Frontiers</a> (Springer)
           </h3>
           <p class="muted">
@@ -1981,7 +1961,7 @@
 
         <article class="card editorial-block amber">
         <span class="badge">Patent pending &middot; USPTO 2026</span>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; margin-top: 12px;">
+          <h3 class="record-title">
             Staged Client-Side Phishing Risk Assessment Architecture Using Locally Executed ONNX Transformer Inference
             Within an Email Client Runtime</h3>
           <p class="muted">
@@ -2018,12 +1998,18 @@
 
       <!-- Research Support -->
       <section id="support" class="section-block">
-        <h2>Research Support</h2>
+        <h2>Research Funding &amp; Computational Allocations</h2>
+        <nav class="record-nav" aria-label="Research funding and allocations">
+          <a href="#nairr-260688">NAIRR Pilot &middot; SDSC Expanse</a>
+          <a href="#nsf-access-cis260616">NSF ACCESS &middot; Jetstream2 and Delta</a>
+          <a href="#lapel-ai-strand">CUNY AI Innovation Fund &middot; LaPEL</a>
+          <a href="../experience/#research-appointments">Research appointments</a>
+        </nav>
         <div class="card-list">
           <!-- NAIRR Pilot -->
           <article id="nairr-260688" class="card editorial-block slate">
-            <span class="badge">Awarded &middot; December 2026</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">NAIRR Pilot Start-Up Allocation
+            <p class="award-value"><strong>2,000 GPU hours</strong> SDSC Expanse &middot; Awarded December 2026</p>
+            <h3>NAIRR Pilot Start-Up Allocation
               (NAIRR260688)</h3>
             <p class="muted"><strong>Principal Investigator &middot; December 2026&ndash;March 2027</strong></p>
             <p class="muted" style="margin-top: 12px;">
@@ -2035,30 +2021,31 @@
             </p>
             <p class="muted">
               <strong>Infrastructure: </strong>
-              2,000 GPU hours on the SDSC Expanse AI Resource (San Diego Supercomputer Center)
+              SDSC Expanse AI Resource (San Diego Supercomputer Center)
             </p>
             <p class="muted">
               <strong>Project: </strong>
               <em>Trustworthy Multilingual Language Models: Answer Quality, Evaluation Reliability, and Robustness in Bengali and Other Underserved Languages</em>
             </p>
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-list" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-list"></i>
                 <span class="muted"><strong>Project Listing:</strong> <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260688" target="_blank" rel="noopener noreferrer">NAIRR Pilot Awarded Projects (nairrpilot.org)</a></span>
               </div>
             </div>
           </article>
           <!-- NSF ACCESS -->
-          <article class="card editorial-block slate">
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">NSF ACCESS Computational Allocation
+          <article id="nsf-access-cis260616" class="card editorial-block slate">
+            <p class="award-value"><strong>$35,929.69</strong> ACCESS estimate of computing resource value</p>
+            <h3>NSF ACCESS Computational Allocation
               (CIS260616)</h3>
             <p class="muted"><strong>Principal Investigator &middot; April 2026&ndash;April 2027</strong></p>
             <p class="muted" style="margin-top: 12px;">
-              Explore ACCESS allocation awarded through NSF ACCESS (Advanced Cyberinfrastructure Coordination Ecosystem: Services &amp; Support), providing GPU and large-memory computing for reproducible machine-learning research on low-resource Bengali programming assistance.
+              Explore ACCESS allocation awarded through NSF ACCESS (Advanced Cyberinfrastructure Coordination Ecosystem: Services &amp; Support), providing GPU computing for reproducible machine-learning research on low-resource Bengali programming assistance.
             </p>
             <p class="muted">
               <strong>Infrastructure: </strong>
-              120,000 SUs on Indiana Jetstream2 GPU · 50,000 SUs on Jetstream2 Large Memory · 30,000 ACCESS Credits (ACCESS-estimated value of the computing resources: $31,305)
+              166,664 service units on Indiana Jetstream2 GPU and 500 GPU hours on NCSA Delta
             </p>
             <p class="muted">
               <strong>Project: </strong>
@@ -2068,20 +2055,20 @@
               structured multi-stage evaluation targeting beginner-friendly Bengali programming education in
               low-connectivity environments.
             </p>
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-server" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-solid fa-server"></i>
                 <span class="muted"><strong>ACCESS Allocation:</strong> <a href="https://www.xras.org/public/requests/268808-ACCESS-CIS260616" target="_blank" rel="noopener noreferrer">Allocation CIS260616 (xras.org)</a></span>
               </div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-list" style="color: var(--brand); width: 16px; text-align: center;"></i>
+              <div>
+                <i class="fa-solid fa-list"></i>
                 <span class="muted"><strong>Project Listing:</strong> <a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS260616" target="_blank" rel="noopener noreferrer">ACCESS Current Projects (allocations.access-ci.org)</a></span>
               </div>
             </div>
           </article>
           <!-- RF CUNY -->
           <article class="card editorial-block slate">
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">RF CUNY Graduate Research Support
+            <h3>RF CUNY Graduate Research Support
             </h3>
             <p class="muted"><strong>June 2025&ndash;August 2025</strong></p>
             <p class="muted" style="margin-top: 12px;">
@@ -2091,9 +2078,10 @@
           </article>
           <!-- CUNY AI Innovation Fund -->
           <article id="lapel-ai-strand" class="card editorial-block slate">
-            <span class="badge">Awarded &middot; November 2026</span>
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">CUNY AI Innovation Fund &mdash; LaPEL AI
+            <p class="award-value"><strong>$25,000</strong> Project funding &middot; Awarded November 2026</p>
+            <h3>CUNY AI Innovation Fund &mdash; LaPEL AI
               Strand</h3>
+            <p class="muted"><strong>Developer &middot; John Jay College</strong></p>
             <p class="muted" style="margin-top: 12px;">
               Awarded support to validate and deploy an AI-assisted Spanish placement platform at John Jay College. The project
               continues the AI strand of LaPEL (Language Placement for Equitable Learning), a U.S. Department of
@@ -2103,11 +2091,9 @@
               and run a full placement cycle.
             </p>
             <p class="muted">
-              <strong>Role: </strong>Developer<br>
-              <strong>PI: </strong>Cristina Lozano-Argüelles, Ph.D. (Modern
+              <strong>Principal Investigator: </strong>Cristina Lozano-Argüelles, Ph.D. (Modern
               Languages and Literatures, John Jay College) &middot; <strong>Co-director: </strong>Alberta Gatti (ILETC,
-              CUNY Graduate Center)<br>
-              <strong>Award amount: </strong>$25,000
+              CUNY Graduate Center)
             </p>
           </article>
         </div>
@@ -2147,9 +2133,9 @@
               for local file integrity verification. The tool supports digital forensics and evidence validation
               workflows
               by enabling client-side hash computation without file upload.</p>
-            <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-brands fa-github" style="color: var(--brand); width: 16px; text-align: center;"></i>
+            <div class="card-resources">
+              <div>
+                <i class="fa-brands fa-github"></i>
                 <span class="muted"><strong>Source Code:</strong> <a href="https://github.com/heyavijitroy/HashNow" target="_blank" rel="noopener noreferrer">HashNow Repository (github.com)</a></span>
               </div>
             </div>
@@ -2166,7 +2152,7 @@
             (CUNY) and has since been publicly archived on Zenodo with a citable DOI. It is included here for
             transparency and research continuity, not as a peer-reviewed publication.
           </p>
-          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px;">Exploring Machine
+          <h3 class="record-title">Exploring Machine
             Learning Techniques for Cyber Threat Intelligence Analysis <span class="muted"
               style="font-size: 0.9em; font-family:var(--font-default);">(Archival Report)</span></h3>
           <p class="muted">Avijit Roy</p>
@@ -2195,9 +2181,9 @@
             research in AI-driven threat analysis and digital forensics.
           </p>
 
-          <div class="card-resources" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <i class="fa-solid fa-file-invoice" style="color: var(--brand); width: 16px; text-align: center;"></i>
+          <div class="card-resources">
+            <div>
+              <i class="fa-solid fa-file-invoice"></i>
               <span class="muted"><strong>Archived Report:</strong> <a href="https://doi.org/10.5281/zenodo.19056775" target="_blank" rel="noopener noreferrer">10.5281/zenodo.19056775</a></span>
             </div>
           </div>
@@ -2214,7 +2200,7 @@
           <article class="card editorial-block amber">
           <span class="badge">Commencement academic award &middot; Graduate thesis distinction</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Claude Hawley Medal (2026) &mdash; John Jay College of Criminal Justice
             </h3>
 
@@ -2233,7 +2219,7 @@
           <article class="card editorial-block amber">
           <span class="badge">Commencement service award</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Graduate Achievement Award (2026) &mdash; John Jay College of Criminal Justice
             </h3>
             <p class="muted">
@@ -2250,7 +2236,7 @@
           <article class="card editorial-block amber">
           <span class="badge">International Best Paper Award &middot; ICICC 2026</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Best Paper Award (ICICC 2026)
             </h3>
 
@@ -2270,7 +2256,7 @@
           <article class="card editorial-block slate">
           <span class="badge">Academic scholarship and leadership</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Student Council Scholarship Recipient (2025&ndash;2026)
             </h3>
 
@@ -2290,7 +2276,7 @@
           <article class="card editorial-block slate">
           <span class="badge">Academic and service distinction</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Leonard E. Reisman Medal (2021) &mdash; John Jay College of Criminal Justice
             </h3>
 
@@ -2309,7 +2295,7 @@
           <article class="card editorial-block slate">
           <span class="badge">Press &middot; Institutional feature</span>
 
-            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.3rem;">
+            <h3>
               Featured by John Jay College (2026)
             </h3>
 

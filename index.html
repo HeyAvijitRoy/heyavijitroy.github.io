@@ -61,9 +61,7 @@
   <link rel="mask-icon" href="assets/favicons/safari-pinned-tab.svg" color="#0a66c2">
   <meta name="theme-color" content="#0a66c2">
 
-  <link rel="preload" as="image" href="assets/img/og-image.jpg" imagesrcset="assets/img/og-image.jpg 1x">
-  <link rel="preload" as="image" href="assets/img/avijit-roy-holding-camera.jpg"
-    imagesrcset="assets/img/avijit-roy-holding-camera.jpg 1x">
+  <link rel="preload" as="image" href="assets/img/Avijit-Roy-Key-West.jpg">
 
   <!-- Premium Styles -->
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -324,57 +322,96 @@
           <p class="page-kicker">Researcher · Software Engineer · Educator</p>
           <h1>Avijit <span>Roy</span></h1>
           <p class="lead">
-            I build and study secure, privacy-aware AI systems, drawing on cybersecurity,
-            digital forensics, data infrastructure, and human-centered computing. I also evaluate how
-            reliably language models serve speakers of Bengali and other underserved languages.
-
-            As an educator, researcher, and data analyst, I focus on translating complex technical ideas
-            into practical systems, applied research, and real-world learning experiences.
+            I build privacy-aware software and study how well AI serves speakers of Bengali and other underserved languages.
+            I teach computer science at John Jay College and graduate courses in cybersecurity and cyber forensics at St. John's University.
           </p>
           <div class="cta hero-actions">
-            <a class="button primary" href="research">Research Output <i class="fa-solid fa-arrow-right"></i></a>
-            <a class="button" href="projects">Engineering Portfolio</a>
-            <a class="button" href="assets/CV-Avijit-Roy.pdf" download="CV-Avijit-Roy.pdf">Download CV (PDF) <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+            <a class="button primary" href="research">Research <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button" href="projects">Projects</a>
+            <a class="button" href="teaching/">Teaching</a>
+            <a class="button" aria-label="Download CV (PDF)" href="assets/CV-Avijit-Roy.pdf" download="CV-Avijit-Roy.pdf">CV (PDF) <i class="fa-solid fa-download" aria-hidden="true"></i></a>
           </div>
         </div>
         <div class="avatar-wrapper">
           <div class="avatar-backdrop"></div>
           <div class="avatar">
             <img src="assets/img/Avijit-Roy-Key-West.jpg" alt="Avijit Roy smiling with arms outstretched on a beach in Key West, wearing a straw fedora hat, blue floral shirt, and sunglasses with the ocean in the background."
-              title="Avijit Roy — Key West" width="250" height="250" loading="lazy" decoding="async">
+              title="Avijit Roy — Key West" width="250" height="250" fetchpriority="high" decoding="async">
           </div>
         </div>
       </section>
 
-      <!-- METRICS BAR -->
-      <div class="glance-bar">
-        <div class="glance-item">
-          <span class="glance-label"><i class="fa-solid fa-building-columns"></i> Affiliation</span>
-          <span class="glance-value affiliation-links">
-            <a href="https://www.cuny.edu/" target="_blank" rel="noopener noreferrer">The City University of New York (CUNY)&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a><br>
-            <a href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer">John Jay College of Criminal Justice&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a><br>
-            <a href="https://www.rfcuny.org/" target="_blank" rel="noopener noreferrer">Research Foundation of CUNY (RFCUNY)&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a><br>
-            <a href="https://www.stjohns.edu/" target="_blank" rel="noopener noreferrer">St. John's University&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>
-          </span>
+      <section class="compute-band" aria-label="Research computing allocations as principal investigator">
+        <div>
+          <strong>2</strong>
+          <span>Research allocations as PI</span>
+          <small><a href="research/#nairr-260688">NAIRR Pilot</a> &amp; <a href="research/#nsf-access-cis260616">NSF ACCESS</a></small>
         </div>
-        <div class="glance-item">
-          <span class="glance-label"><i class="fa-solid fa-code-branch"></i> Core Capabilities</span>
-          <span class="glance-value">Applied AI, Privacy-Preserving Systems, Secure Software Engineering, Data
-            Infrastructure</span>
+        <div>
+          <strong data-count-ms="1200">2,500</strong>
+          <span>GPU hours awarded</span>
+          <small>2,000 Expanse &middot; 500 Delta</small>
         </div>
-        <div class="glance-item">
-          <span class="glance-label"><i class="fa-solid fa-shield-halved"></i> Active Domains</span>
-          <span class="glance-value">Cybersecurity, Applied AI, Multilingual NLP &amp; Digital Forensics</span>
+        <div>
+          <strong data-count-ms="1500">166,664</strong>
+          <span>GPU service units awarded</span>
+          <small>Indiana Jetstream2 &middot; NSF ACCESS</small>
         </div>
+        <div>
+          <strong>$<span data-count-ms="1500">35,930</span></strong>
+          <span>Estimated computing value</span>
+          <small><a href="research/#nsf-access-cis260616">NSF ACCESS allocation</a></small>
+        </div>
+      </section>
+
+      <section class="selected-work" aria-labelledby="selected-title">
+        <h2 id="selected-title">Selected work</h2>
+        <div class="work-grid">
+          <a href="research/tea-benchmark/">
+            <div class="work-art language-art" aria-hidden="true">
+              <span lang="bn">বাংলা</span><span>English</span>
+            </div>
+            <span class="work-kind">Research &middot; LM4UC Workshop at IJCAI 2026</span>
+            <h3>TEA Benchmark</h3>
+            <p>We compared how three AI tokenizers process the same Python debugging tasks across six languages.</p>
+            <p class="work-venue">Oral presentation &amp; poster &middot; Bremen, Germany</p>
+          </a>
+          <a href="projects/#limo">
+            <div class="work-art library-art">
+              <img src="assets/img/limo-library.jpg" alt="LIMO photo library on Windows">
+            </div>
+            <span class="work-kind">Engineering &middot; Open source</span>
+            <h3>LIMO</h3>
+            <p>Find faces and review duplicate photos in your Windows library. Your photos stay on your computer.</p>
+          </a>
+          <a href="books/cybersecurity-fundamentals/">
+            <div class="work-art book-art">
+              <img src="books/cybersecurity-fundamentals/assets/cover.jpg" alt="Cybersecurity Fundamentals book cover">
+            </div>
+            <span class="work-kind">Education &middot; Book</span>
+            <h3>Cybersecurity Fundamentals</h3>
+            <p>A practical guide to spotting scams, protecting your identity, and staying safe online.</p>
+          </a>
+        </div>
+      </section>
+
+      <div class="home-affiliations">
+        <h2 class="glance-label"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Institutional Affiliations</h2>
+        <ul class="glance-value affiliation-links">
+          <li><a href="https://www.cuny.edu/" target="_blank" rel="noopener noreferrer">The City University of New York (CUNY)&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.jjay.cuny.edu/" target="_blank" rel="noopener noreferrer">John Jay College of Criminal Justice&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.rfcuny.org/" target="_blank" rel="noopener noreferrer">Research Foundation of CUNY&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.stjohns.edu/" target="_blank" rel="noopener noreferrer">St. John's University&nbsp;<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
       </div>
 
       <!-- IN THE NEWS -->
       <section class="section-block">
         <h2>In the News</h2>
-        <div class="editorial-list">
+        <div class="editorial-list home-news">
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Institutional Feature &middot; John Jay College</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">
+            <h3>
               <a href="https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai"
                 target="_blank" rel="noopener noreferrer">Avijit Roy &rsquo;21, &rsquo;25, &rsquo;26: Computer Scientist
                 Protecting People in the Age of AI</a>
@@ -383,13 +420,13 @@
               John Jay College featured my journey as a computer scientist, AI and cybersecurity researcher,
               educator, and CUNY data professional working to protect people in the age of AI.
             </p>
-            <a class="button small" style="margin-top: 10px;"
+            <a class="button small"
               href="https://www.jjay.cuny.edu/news-events/news/avijit-roy-21-25-26-computer-scientist-protecting-people-age-ai"
               target="_blank" rel="noopener noreferrer">Read the Feature <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           </div>
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Newsletter Feature &middot; CUNY Office of Graduate Studies</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">
+            <h3>
               Faculty Spotlight: From International Student to John Jay Faculty
             </h3>
             <p class="muted">
@@ -409,12 +446,10 @@
 
       <!-- ABOUT -->
       <section class="section-block">
-        <h2>Professional Thesis</h2>
+        <h2>About Me</h2>
         <p>
-          I am originally from Bangladesh and now based in New York City. My work brings together
-          <strong>cybersecurity, digital forensics, artificial intelligence, and applied data systems</strong>.
-          Across these areas, I am most interested in building technology that solves real problems without losing
-          sight of privacy, security, and the people using it.
+          I am originally from Bangladesh and now live in New York City. My work connects the systems I build,
+          the questions I investigate, and the problems my students tackle in class.
         </p>
         <p>
           I currently serve as a full-time <strong>Substitute Lecturer</strong> in Computer Science at John Jay College
@@ -425,8 +460,7 @@
           multi-campus data.
         </p>
         <p>
-          My research focuses on the ways AI and security systems can fail under adversarial, linguistic, and
-          privacy-related constraints, and how those systems can be made more robust and trustworthy. My master's
+          My master's
           thesis examined the adversarial robustness of perceptual hashing systems. I am also continuing research in
           multilingual LLM trustworthiness and low-resource language infrastructure, supported by
           <a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS260616" target="_blank"
@@ -534,39 +568,36 @@
         <h2>Books</h2>
         <p class="muted" style="margin-bottom: 24px;">Long-form guides for general readers and students alike.</p>
 
-        <div class="editorial-card" style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: var(--space-4);">
-          <div style="flex: 1; min-width: 220px;">
+        <div class="editorial-card book-entry">
+          <div>
             <span class="badge">Kindle Edition</span>
-            <h3 style="font-size: 1.3rem; margin: 8px 0;"><i class="fa-solid fa-book"></i> Cybersecurity
+            <h3>Cybersecurity
               Fundamentals: A Practical Guide for Everyone</h3>
             <p class="muted">A jargon-free guide to online safety, scams, and identity protection for everyday
               readers &mdash; available now on Amazon Kindle.</p>
-            <a class="button small" href="books/cybersecurity-fundamentals/" style="margin-top: 16px;">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button small" href="books/cybersecurity-fundamentals/">Learn More <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <img src="books/cybersecurity-fundamentals/assets/cover.jpg"
-            alt="Cover of Cybersecurity Fundamentals: A Practical Guide for Everyone, by Avijit Roy"
-            style="width: 72px; border-radius: var(--radius-1); box-shadow: var(--shadow); flex-shrink: 0;">
+            alt="Cover of Cybersecurity Fundamentals: A Practical Guide for Everyone, by Avijit Roy">
         </div>
 
-        <div class="editorial-card" style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
-          <div style="flex: 1; min-width: 220px;">
+        <div class="editorial-card book-entry">
+          <div>
             <span class="badge">Free ebook</span>
-            <h3 style="font-size: 1.3rem; margin: 8px 0;"><i class="fa-solid fa-book"></i> Saving Your Work Like a
+            <h3>Saving Your Work Like a
               Pro: Git &amp; GitHub for C++ Students</h3>
             <p class="muted">A print-ready, 17-chapter guide to version control for first-semester C++
               students.</p>
-            <a class="button small" href="docs/git-version-control/" style="margin-top: 16px;">Read the Ebook <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="button small" href="docs/git-version-control/">Read the Ebook <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <img src="docs/git-version-control/assets/ebook-cover-letter.jpg"
-            alt="Cover of Saving Your Work Like a Pro: Git & GitHub for C++ Students, by Avijit Roy"
-            style="width: 72px; border-radius: var(--radius-1); box-shadow: var(--shadow); flex-shrink: 0;">
+            alt="Cover of Saving Your Work Like a Pro: Git & GitHub for C++ Students, by Avijit Roy">
         </div>
       </section>
 
       <!-- FOCUS AREAS 2x2 GRID -->
       <section class="section-block">
         <h2>Focus Areas</h2>
-        <p class="muted">Areas where my teaching, research, and engineering overlap.</p>
         <div class="grid-2x2">
           <article class="card">
             <h3><i class="fa-solid fa-microchip"></i> Privacy-Preserving AI</h3>
@@ -600,55 +631,58 @@
 
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">NAIRR Pilot &middot; Principal Investigator &middot; 2026</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Trustworthy Multilingual Language Models</h3>
+            <h3>Trustworthy Multilingual Language Models</h3>
             <p class="muted">Measuring answer quality, evaluation reliability, and robustness of LLMs in Bengali and
               other underserved languages, building on the <em>Beyond Omission</em> preprint and the TEA Benchmark.
               Supported by 2,000 GPU hours on SDSC Expanse through the NAIRR Pilot.</p>
-            <a class="button small" style="margin-top: 10px;" href="research#nairr-260688">View Project</a>
+            <a class="button small" href="research#nairr-260688">View Project</a>
           </div>
 
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Published by Wiley &middot; Applied Research &middot; 2026</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">AI-Driven and Cyber-Secure Embedded Inverter Control for
+            <h3>AI-Driven and Cyber-Secure Embedded Inverter Control for
               Energy Optimization in Electric Vehicles</h3>
             <p class="muted">A deep-reinforcement-learning inverter control framework with an embedded intrusion
               detection system, validated on WLTP and UDDS driving cycles and published in Wiley's
               <em>Applied Research</em>.</p>
-            <a class="button small" style="margin-top: 10px;" href="https://doi.org/10.1002/appl.70128" target="_blank" rel="noopener noreferrer">View Published Paper</a>
+            <a class="button small" href="https://doi.org/10.1002/appl.70128" target="_blank" rel="noopener noreferrer">View Published Paper</a>
           </div>
 
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Published by Springer &middot; Best Paper Award &middot; ICICC 2026</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Privacy-Preserving MIS Architectures</h3>
+            <h3>Privacy-Preserving MIS Architectures</h3>
             <p class="muted">Integrating blockchain validation, federated learning, and zero-trust models to enable
               secure distributed data collaboration while minimizing centralized exposure.</p>
-            <a class="button small" style="margin-top: 10px;" href="https://doi.org/10.1007/978-3-032-30008-9_16" target="_blank" rel="noopener noreferrer">View Published Paper</a>
+            <a class="button small" href="https://doi.org/10.1007/978-3-032-30008-9_16" target="_blank" rel="noopener noreferrer">View Published Paper</a>
           </div>
 
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Published by IEEE &middot; TIC 2026</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Deep Learning Malware Image Classification</h3>
+            <h3>Deep Learning Malware Image Classification</h3>
             <p class="muted">Converting malware binaries into grayscale images and comparing six CNN architectures on a
               rebalanced dataset of malware families, with ResNet50 reaching approximately 0.95 accuracy.</p>
-            <a class="button small" style="margin-top: 10px;" href="https://doi.org/10.1109/TIC68483.2026.11702958" target="_blank" rel="noopener noreferrer">View Published Paper</a>
+            <a class="button small" href="https://doi.org/10.1109/TIC68483.2026.11702958" target="_blank" rel="noopener noreferrer">View Published Paper</a>
           </div>
 
           <div class="editorial-card">
-            <span class="badge" style="margin-bottom: 6px;">FLAIRS-39 Oral Presentation</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Propasafe-Hybrid</h3>
+            <span class="badge" style="margin-bottom: 6px;">Published conference paper &middot; Oral presentation &middot; FLAIRS-39 (2026)</span>
+            <h3>Propasafe-Hybrid</h3>
             <p class="muted">
               A hybrid propaganda detection system combining local BERT-based sentence classification,
               selective LLM explainability, and cost-aware filtering for practical media analysis workflows.
             </p>
-            <a class="button small" style="margin-top: 10px;" href="research#presentations">View Presentation</a>
+            <div class="cta">
+              <a class="button small" href="research/#flairs39">View Paper</a>
+              <a class="button small" href="research/#propasafe-flairs39-slides">View Presentation</a>
+            </div>
           </div>
 
           <div class="editorial-card">
             <span class="badge" style="margin-bottom: 6px;">Patent Pending</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Client-Side Phishing Risk Assessment</h3>
+            <h3>Client-Side Phishing Risk Assessment</h3>
             <p class="muted">A staged phishing detection architecture that runs ONNX transformer models inside the
               email client, so message content never leaves the device.</p>
-            <a class="button small" style="margin-top: 10px;" href="research#patents">View Patent Details</a>
+            <a class="button small" href="research#patents">View Patent Details</a>
           </div>
 
         </div>

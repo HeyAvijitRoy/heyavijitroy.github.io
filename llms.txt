@@ -132,7 +132,7 @@ Structural Silence examines linguistic inequities in AI systems, especially for 
 
 ### Propasafe-Hybrid
 
-Propasafe-Hybrid is a hybrid propaganda detection framework combining transformer-based sentence classification with selective large language model explainability. It was accepted for FLAIRS-39 and presented as an oral research paper in 2026.
+Propasafe-Hybrid is a hybrid propaganda detection framework combining transformer-based sentence classification with selective large language model explainability. The peer-reviewed full paper was published in the FLAIRS-39 proceedings (https://doi.org/10.32473/flairs.39.1.141595) and presented orally on May 18, 2026.
 
 ### Privacy-Preserving MIS
 
@@ -153,7 +153,7 @@ Avijit Roy is a co-author of the Wiley Applied Research article "AI-Driven and C
 - ZeroRoll: Privacy-preserving attendance and identity verification system using client-side face recognition and ciphertext-only server storage.
 - SecureBench: Browser-native benchmark for privacy-preserving client-side AI inference across ONNX Runtime Web, TensorFlow.js, Transformers.js, WebGPU, and WASM.
 - LIMO (Local Intelligent Media Organizer): Free, open-source (MIT) Windows photo organizer with offline face search, built and maintained by Avijit Roy. Version 1.7.3 was released on December 20, 2026. It indexes photo folders in the background, including iPhone HEIC and camera RAW files, finds people from a reference photo, learns from the user's answers (marking the matched face in group photos, a Wrong face option to pick the right person, and answering many photos at once), filters by file type, suggests categories, reviews exact and near-duplicate photos, and shows EXIF data, all on the user's PC. Website: https://avijitroy.com/limo/. Source: https://github.com/HeyAvijitRoy/limo.
-- Bengali Programming Assistance: NSF ACCESS-supported research on dataset development and model fine-tuning for low-resource Bengali programming education.
+- Bengali Programming Assistance: NSF ACCESS allocation CIS260616 (PI Avijit Roy) provides 166,664 Indiana Jetstream2 GPU service units and 500 NCSA Delta GPU hours. ACCESS estimates the resource value at $35,929.69. This is an in-kind computing allocation. See https://avijitroy.com/research/#nsf-access-cis260616.
 - Legacy Multi-Agency Intelligence Platform Modernization: Capstone legacy system modernization of an inherited, nonfunctional multi-agency human-trafficking intelligence platform built for an industry partner; migrated the backend from .NET 5 to .NET 9, replaced its paid mapping service with a real-time mapping layer (Google Maps API, SignalR, Hangfire), added the security layer it had never had (Azure AD OAuth2, TLS, field-level encryption, RBAC, audit logging), and deployed the recovered system to Microsoft Azure.
 
 ## Teaching
@@ -166,7 +166,12 @@ CSCI 362 Fall 2026 official syllabus: https://avijitroy.com/teaching/courses/csc
 
 CSCI 377: Computer Algorithms is taught in Fall 2026 and scheduled for Spring 2027 at John Jay College. Fall 2026 official syllabus: https://avijitroy.com/teaching/courses/csci377-fa26/. Supplemental course repository: https://github.com/HeyAvijitRoy/csci-377-computer-algorithms
 
-Scheduled Spring 2027 teaching at John Jay College totals five sections: CSCI 272 (three sections), CSCI 362 (one section), and CSCI 377 (one section).
+Teaching assignments by semester (https://avijitroy.com/teaching/#courses):
+
+- Fall 2025: 2 sections at John Jay College (CSCI 272).
+- Spring 2026: 3 sections at John Jay College (CSCI 271 once and CSCI 272 twice).
+- Fall 2026: 5 sections across both institutions. John Jay College offered 2 sections of CSCI 272 and 1 each of CSCI 362 and CSCI 377. Avijit Roy also taught 1 section of DFR 711 at St. John's University.
+- Spring 2027: 7 scheduled sections. John Jay College accounts for 5 (3 of CSCI 272 and 1 each of CSCI 362 and CSCI 377). St. John's University accounts for 2 (1 each of CYB 615 and CYB 621).
 
 DFR 711 Fall 2026 official syllabus: https://avijitroy.com/teaching/courses/dfr711-fa26/
 

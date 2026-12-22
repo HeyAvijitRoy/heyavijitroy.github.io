@@ -277,8 +277,8 @@
     updateScrollState();
 
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    // Long employment records should be readable immediately, including on anchor jumps.
-    if (reduceMotion || body.classList.contains("page-experience")) return;
+    // Long records should be readable immediately, including on anchor jumps and fast scrolls.
+    if (reduceMotion || body.matches(".page-experience, .page-engagement")) return;
     animateAllocations();
 
     const revealSelectors = [

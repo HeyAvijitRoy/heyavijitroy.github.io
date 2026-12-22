@@ -5391,7 +5391,7 @@ html[data-theme="dark"] .main-site.page-research #presentations .badge.poster {
 }
 
 html[data-theme="dark"] .appointments .role-logo-cuny {
-  content: url("../img/CUNY_Logo_with%20Name_Right_White_RGB.png");
+  content: url("../img/cuny-logo-white.png");
   background: transparent;
   box-shadow: none;
   margin-left: 0;

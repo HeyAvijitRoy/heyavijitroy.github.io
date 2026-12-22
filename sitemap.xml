@@ -4,13 +4,13 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 	<url>
 		<loc>https://avijitroy.com/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>weekly</changefreq>
 		<priority>1.00</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/research/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>weekly</changefreq>
 		<priority>0.90</priority>
 	</url>
@@ -26,31 +26,31 @@
 	</url>
 	<url>
 		<loc>https://avijitroy.com/research/tea-benchmark/</loc>
-		<lastmod>2026-10-01</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/projects/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.90</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/experience/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.90</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/professional-engagement/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/teaching/</loc>
-		<lastmod>2026-12-20</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>weekly</changefreq>
 		<priority>0.90</priority>
 	</url>
@@ -68,19 +68,19 @@
 	</url>
 	<url>
 		<loc>https://avijitroy.com/teaching/courses/csci362-fa26/</loc>
-		<lastmod>2026-10-05</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.70</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/teaching/courses/csci377-fa26/</loc>
-		<lastmod>2026-10-05</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.70</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/teaching/courses/dfr711-fa26/</loc>
-		<lastmod>2026-10-05</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.70</priority>
 	</url>
@@ -110,43 +110,43 @@
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/responsible-ai-prompting-guide.html</loc>
-		<lastmod>2026-08-11</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/sql-join-explorer.html</loc>
-		<lastmod>2026-10-05</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/mitre-attack/</loc>
-		<lastmod>2026-09-26</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/cpp-vscode-win.html</loc>
-		<lastmod>2026-10-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.60</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/cpp-vscode-mac.html</loc>
-		<lastmod>2026-10-21</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>yearly</changefreq>
 		<priority>0.60</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/git/</loc>
-		<lastmod>2026-10-06</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>
 	<url>
 		<loc>https://avijitroy.com/docs/git-version-control/</loc>
-		<lastmod>2026-08-11</lastmod>
+		<lastmod>2026-12-22</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>0.80</priority>
 	</url>

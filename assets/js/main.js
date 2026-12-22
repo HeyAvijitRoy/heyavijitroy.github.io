@@ -723,7 +723,7 @@
         <button class="button small" type="button" data-figure-preview-close autofocus aria-label="Close figure preview">Close</button>
       </div>
       <p id="figurePreviewCaption" class="muted"></p>
-      <img alt="" />`;
+      <img alt="Figure preview" />`;
     document.body.appendChild(dialog);
     const title = dialog.querySelector("h2");
     const caption = dialog.querySelector("p");

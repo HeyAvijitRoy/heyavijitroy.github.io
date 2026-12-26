@@ -30,6 +30,7 @@ His recent research includes adversarial robustness evaluation of perceptual has
 - AI and cybersecurity researcher involved in CUNY-affiliated research activities
 - Principal Investigator, NSF ACCESS allocation CIS260616 (April 2026-present)
 - Researcher and Allocation Manager, NSF ACCESS allocation CIS260131 (January 2026-present)
+- Co-founder, AvroPi Labs, with Proma Roy (December 2026-present): edtech products and custom tools and software for organizations. https://avropi.com/
 
 #### Data Analyst - CUNY Central Office
 
@@ -318,11 +319,18 @@ An archival undergraduate research report from John Jay College (2021), publicly
 
 This work is an early exploration informing Avijit Roy's current work in AI-driven threat analysis and digital forensics.
 
+### AvroPi Labs
+
+Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which builds edtech products and custom tools and software for organizations. Its first two products are separate products:
+
+- AvroPi Exams (https://exams.avropi.com/): Online exams for colleges, from writing the questions to grading. Teachers follow the exam on a live page while students take it in their browser.
+- AvroPi Attendance (https://attendance.avropi.com/): Attendance for college classes. Teachers record it in the browser, and teachers and departments can see how each class is doing. It does not use face recognition.
+
 ### Current and Ongoing Research Projects
 
 #### ZeroRoll
 
-ZeroRoll is a privacy-preserving attendance and identity verification system designed around client-side face recognition and ciphertext-only server storage.
+ZeroRoll is an earlier research prototype for privacy-preserving attendance and identity verification, designed around client-side face recognition and ciphertext-only server storage.
 
 Key technical ideas include:
 
@@ -333,7 +341,7 @@ Key technical ideas include:
 - FERPA-aligned privacy architecture
 - React, TypeScript, Supabase, and TensorFlow.js implementation
 
-The project explores privacy-preserving AI deployment in educational environments.
+The project explored privacy-preserving AI deployment in educational environments. It is not part of AvroPi Attendance.
 
 #### SecureBench
 
@@ -668,7 +676,7 @@ This document should not be treated as a complete CV. For full publication histo
 - [Home](https://avijitroy.com/): Profile overview, current roles, selected research, and press features.
 - [Research](https://avijitroy.com/research/): Publications, preprints, posters, patents, peer review, and research computing allocations.
 - [Teaching](https://avijitroy.com/teaching/): Courses by semester, official syllabi, and open learning resources.
-- [Projects](https://avijitroy.com/projects/): Software and research projects, including ZeroRoll, SecureBench, and PhishGuard.
+- [Projects](https://avijitroy.com/projects/): Products by AvroPi Labs, and independent software and research projects.
 - [LIMO](https://avijitroy.com/limo/): Free, open-source offline photo organizer with face search for Windows. LIMO has its own file at https://avijitroy.com/limo/llms.txt.
 - [Experience](https://avijitroy.com/experience/): Employment history, education, and professional certifications.
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.

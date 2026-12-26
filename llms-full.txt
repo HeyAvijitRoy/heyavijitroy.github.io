@@ -321,7 +321,7 @@ This work is an early exploration informing Avijit Roy's current work in AI-driv
 
 ### AvroPi Labs
 
-Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which builds edtech products and custom tools and software for organizations. Its first two products are in development and are separate products:
+Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which builds edtech products and custom tools and software for organizations. Its first two products are separate products:
 
 - AvroPi Exams (https://exams.avropi.com/): Online exams for colleges, from writing the questions to grading. Teachers follow the exam on a live page while students take it in their browser.
 - AvroPi Attendance (https://attendance.avropi.com/): Attendance for college classes. Teachers record it in the browser, and teachers and departments can see how each class is doing. It does not use face recognition.

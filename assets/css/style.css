@@ -2050,7 +2050,7 @@ html[data-theme="dark"] .avropi-logo.on-dark {
 }
 
 .main-site .avropi-product-grid h3 {
-  margin: 0;
+  margin: 0 0 8px;
 }
 
 .main-site .avropi-product-grid .repo-link {
@@ -2059,13 +2059,6 @@ html[data-theme="dark"] .avropi-logo.on-dark {
   float: none;
   margin: 12px 0 0;
   color: var(--brand);
-}
-
-.main-site .avropi-product-grid .product-status {
-  margin: 2px 0 10px;
-  color: var(--brand);
-  font-size: 0.9rem;
-  font-weight: 500;
 }
 
 @media (max-width: 720px) {

@@ -29,6 +29,7 @@ His recent work includes adversarial robustness evaluation of perceptual hashing
 - Principal Investigator, NAIRR Pilot Start-Up allocation NAIRR260688, trustworthy multilingual language models in Bengali and other underserved languages (December 2026-present)
 - Principal Investigator, NSF ACCESS allocation CIS260616, Bengali programming assistance (April 2026-present)
 - Researcher and Allocation Manager, NSF ACCESS allocation CIS260131, adversarial attacks on perceptual image hashing (January 2026-present)
+- Co-founder, AvroPi Labs, with Proma Roy (December 2026-present): edtech products and custom tools and software for organizations. https://avropi.com/
 
 ### Selected Completed Academic and Research Roles
 
@@ -122,11 +123,18 @@ Avijit Roy is a co-author of the Wiley Applied Research article "AI-Driven and C
 
 "Deep Learning Based Malware Image Classification Using Binary Image Representation for Secure Management Information Systems" was published by IEEE in the proceedings of the 2026 Technology and Innovation Conference (TIC 2026), Kuala Lumpur, Malaysia, June 5-6, 2026, pp. 1-6. DOI: https://doi.org/10.1109/TIC68483.2026.11702958. Authors: Udoy Sankar Saha, Hasan Imam, Md Mustafizur, Avijit Roy, Abdullah Al Zaiem, Mia Md. Tofayel Gonee Manik. The work converts malware binaries into grayscale images and compares six CNN architectures on a rebalanced dataset of roughly 25-31 malware families; ResNet50 performed best at approximately 0.95 accuracy, precision, recall, and F1-score.
 
+### AvroPi Labs
+
+Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which builds edtech products and custom tools and software for organizations. Its first two products are in development and are separate products:
+
+- AvroPi Exams (https://exams.avropi.com/): Online exams for colleges, from writing the questions to grading. Teachers follow the exam on a live page while students take it in their browser.
+- AvroPi Attendance (https://attendance.avropi.com/): Attendance for college classes. Teachers record it in the browser, and teachers and departments can see how each class is doing. It does not use face recognition.
+
 ### Current and Ongoing Projects
 
 - Trustworthy Multilingual Language Models: NAIRR Pilot Start-Up allocation NAIRR260688 (PI: Avijit Roy), awarded December 8, 2026, providing 2,000 GPU hours on the SDSC Expanse AI Resource through March 7, 2027, for research on answer quality, evaluation reliability, and robustness in Bengali and other underserved languages. Listing: https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260688. Research support: https://avijitroy.com/research/#nairr-260688.
 - LaPEL AI Strand: $25,000 in CUNY AI Innovation Fund support awarded in November 2026 for validation and deployment of an AI-assisted Spanish placement platform at John Jay College. Avijit Roy serves as Developer; PI: Cristina Lozano-Argüelles. Research support: https://avijitroy.com/research/#lapel-ai-strand.
-- ZeroRoll: Privacy-preserving attendance and identity verification system using client-side face recognition and ciphertext-only server storage.
+- ZeroRoll: Earlier research prototype for privacy-preserving attendance and identity verification, using client-side face recognition and ciphertext-only server storage. It is not part of AvroPi Attendance.
 - SecureBench: Browser-native benchmark for privacy-preserving client-side AI inference across ONNX Runtime Web, TensorFlow.js, Transformers.js, WebGPU, and WASM.
 - LIMO (Local Intelligent Media Organizer): Free, open-source (MIT) Windows photo organizer with offline face search, built and maintained by Avijit Roy. Version 1.7.3 was released on December 20, 2026. It indexes photo folders in the background, including iPhone HEIC and camera RAW files, finds people from a reference photo, learns from the user's answers (marking the matched face in group photos, a Wrong face option to pick the right person, and answering many photos at once), filters by file type, suggests categories, reviews exact and near-duplicate photos, and shows EXIF data, all on the user's PC. Website: https://avijitroy.com/limo/. Source: https://github.com/HeyAvijitRoy/limo.
 - Bengali Programming Assistance: NSF ACCESS allocation CIS260616 (PI Avijit Roy) provides 166,664 Indiana Jetstream2 GPU service units and 500 NCSA Delta GPU hours. ACCESS estimates the resource value at $35,929.69. This is an in-kind computing allocation. See https://avijitroy.com/research/#nsf-access-cis260616.
@@ -231,7 +239,7 @@ This document should not be treated as a complete CV. For full context, use: htt
 - [Home](https://avijitroy.com/): Profile overview, current roles, selected research, and press features.
 - [Research](https://avijitroy.com/research/): Publications, preprints, posters, patents, peer review, and research computing allocations.
 - [Teaching](https://avijitroy.com/teaching/): Courses by semester, official syllabi, and open learning resources.
-- [Projects](https://avijitroy.com/projects/): Software and research projects, including ZeroRoll, SecureBench, and PhishGuard.
+- [Projects](https://avijitroy.com/projects/): Products by AvroPi Labs, and independent software and research projects.
 - [LIMO](https://avijitroy.com/limo/): Free, open-source offline photo organizer with face search for Windows. LIMO has its own file at https://avijitroy.com/limo/llms.txt.
 - [Experience](https://avijitroy.com/experience/): Employment history, education, and professional certifications.
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.

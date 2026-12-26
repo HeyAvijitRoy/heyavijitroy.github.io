@@ -50,7 +50,7 @@
       {
         "@type": "CollectionPage",
         "@id": "https://avijitroy.com/projects/#webpage",
-        "dateModified": "2026-12-22T00:00:00-05:00",
+        "dateModified": "2026-12-26T00:00:00-05:00",
         "url": "https://avijitroy.com/projects/",
         "name": "Projects - Avijit Roy",
         "description": "Explore Avijit Roy's software projects, including LIMO for offline photo search, HashNow for file verification, OneClickQR and JomiMapo.",
@@ -90,7 +90,7 @@
         "@id": "https://avijitroy.com/projects/#project-list",
         "name": "Software Projects by Avijit Roy",
         "description": "A collection of software engineering, cybersecurity, and research-driven tools developed by Avijit Roy.",
-        "numberOfItems": 13,
+        "numberOfItems": 15,
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "itemListElement": [
           {
@@ -308,6 +308,50 @@
                 "@id": "https://avijitroy.com/#person"
               }
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "item": {
+              "@type": "WebApplication",
+              "@id": "https://exams.avropi.com/#software",
+              "name": "AvroPi Exams",
+              "url": "https://exams.avropi.com/",
+              "applicationCategory": "EducationalApplication",
+              "description": "Online exams for colleges, from writing the questions to grading. Teachers follow the exam on a live page while students take it in their browser.",
+              "operatingSystem": "Web browser",
+              "creator": {
+                "@id": "https://avijitroy.com/#person"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "@id": "https://avropi.com/#organization",
+                "name": "AvroPi Labs",
+                "url": "https://avropi.com/"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "item": {
+              "@type": "WebApplication",
+              "@id": "https://attendance.avropi.com/#software",
+              "name": "AvroPi Attendance",
+              "url": "https://attendance.avropi.com/",
+              "applicationCategory": "EducationalApplication",
+              "description": "Attendance for college classes. Teachers record it in the browser, and teachers and departments can see how each class is doing.",
+              "operatingSystem": "Web browser",
+              "creator": {
+                "@id": "https://avijitroy.com/#person"
+              },
+              "publisher": {
+                "@type": "Organization",
+                "@id": "https://avropi.com/#organization",
+                "name": "AvroPi Labs",
+                "url": "https://avropi.com/"
+              }
+            }
           }
         ]
       },
@@ -371,6 +415,32 @@
         </div>
       </header>
 
+    <section class="avropi-products" aria-labelledby="avropi-products-title">
+      <h2 id="avropi-products-title">Products by AvroPi Labs</h2>
+      <p><a href="https://avropi.com/" target="_blank" rel="noopener noreferrer">AvroPi Labs</a> is the company I co-founded with Proma Roy. We build edtech products and custom tools and software for organizations.</p>
+      <div class="avropi-product-grid">
+          <article class="card" id="avropi-exams">
+            <img src="../assets/img/avropi/avropi-exams.svg" alt="AvroPi Exams icon" width="56" height="56">
+            <div>
+              <h3>AvroPi Exams</h3>
+              <p class="product-status">In development</p>
+              <p class="muted">Online exams for colleges, from writing the questions to grading. Teachers follow the exam on a live page while students take it in their browser.</p>
+              <a class="repo-link" href="https://exams.avropi.com/" target="_blank" rel="noopener noreferrer">Visit the AvroPi Exams site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="card" id="avropi-attendance">
+            <img src="../assets/img/avropi/avropi-attendance.svg" alt="AvroPi Attendance icon" width="56" height="56">
+            <div>
+              <h3>AvroPi Attendance</h3>
+              <p class="product-status">In development</p>
+              <p class="muted">Attendance for college classes. Teachers record it in the browser, and teachers and departments can see how each class is doing.</p>
+              <a class="repo-link" href="https://attendance.avropi.com/" target="_blank" rel="noopener noreferrer">Visit the AvroPi Attendance site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <h2 class="independent-title">Independent projects</h2>
     <div class="project-search" hidden>
       <input type="search" id="projectSearch" placeholder="Search projects, tools, or languages" aria-label="Search projects" aria-controls="projectGrid">
       <button type="button" class="button small" id="clearSearch">Clear</button>
@@ -658,7 +728,7 @@
 
   <footer class="site-footer">
     <div class="container foot-flex">
-      <p class="muted">© <span id="currentYear"></span> Avijit Roy.</p>
+      <p class="muted">© <span id="currentYear"></span> Avijit Roy. Co-founder of <a href="https://avropi.com/" target="_blank" rel="noopener noreferrer">AvroPi Labs</a>.</p>
       <div class="socials">
         <a href="https://github.com/HeyAvijitRoy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.linkedin.com/in/HeyAvijitRoy/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>

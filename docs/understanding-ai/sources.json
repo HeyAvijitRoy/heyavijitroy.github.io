@@ -1,0 +1,906 @@
+{
+ "transformer": {
+  "authors": "Vaswani et al.",
+  "year": "2017",
+  "title": "Attention Is All You Need",
+  "venue": "NeurIPS 2017; arXiv:1706.03762",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "short": "Attention Is All You Need (Vaswani et al., 2017)",
+  "cite": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I."
+ },
+ "lost": {
+  "authors": "Liu et al.",
+  "year": "2024",
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "venue": "TACL (2024 volume); arXiv:2307.03172",
+  "url": "https://arxiv.org/abs/2307.03172",
+  "short": "Lost in the Middle (Liu et al., 2024)",
+  "cite": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P."
+ },
+ "lora": {
+  "authors": "Hu et al.",
+  "year": "2022",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "venue": "ICLR 2022; arXiv:2106.09685",
+  "url": "https://arxiv.org/abs/2106.09685",
+  "short": "LoRA (Hu et al., 2022)",
+  "cite": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W."
+ },
+ "qlora": {
+  "authors": "Dettmers et al.",
+  "year": "2023",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "venue": "NeurIPS 2023; arXiv:2305.14314",
+  "url": "https://arxiv.org/abs/2305.14314",
+  "short": "QLoRA (Dettmers et al., 2023)",
+  "cite": "Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L."
+ },
+ "dpo": {
+  "authors": "Rafailov et al.",
+  "year": "2023",
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "venue": "NeurIPS 2023; arXiv:2305.18290",
+  "url": "https://arxiv.org/abs/2305.18290",
+  "short": "Direct Preference Optimization (Rafailov et al., 2023)",
+  "cite": "Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., & Finn, C."
+ },
+ "distill": {
+  "authors": "Hinton, Vinyals, Dean",
+  "year": "2015",
+  "title": "Distilling the Knowledge in a Neural Network",
+  "venue": "NIPS 2014 Deep Learning Workshop; arXiv:1503.02531",
+  "url": "https://arxiv.org/abs/1503.02531",
+  "short": "Distilling the Knowledge in a Neural Network (Hinton et al., 2015)",
+  "cite": "Hinton, G., Vinyals, O., & Dean, J."
+ },
+ "moe": {
+  "authors": "Fedus, Zoph, Shazeer",
+  "year": "2022",
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "venue": "JMLR 23 (2022); arXiv:2101.03961",
+  "url": "https://arxiv.org/abs/2101.03961",
+  "short": "Switch Transformers (Fedus et al., 2022)",
+  "cite": "Fedus, W., Zoph, B., & Shazeer, N."
+ },
+ "rag": {
+  "authors": "Lewis et al.",
+  "year": "2020",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "venue": "NeurIPS 2020; arXiv:2005.11401",
+  "url": "https://arxiv.org/abs/2005.11401",
+  "short": "Retrieval-Augmented Generation (Lewis et al., 2020)",
+  "cite": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-t., Rocktäschel, T., Riedel, S., & Kiela, D."
+ },
+ "judge": {
+  "authors": "Zheng et al.",
+  "year": "2023",
+  "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+  "venue": "NeurIPS 2023 Datasets and Benchmarks; arXiv:2306.05685",
+  "url": "https://arxiv.org/abs/2306.05685",
+  "short": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)",
+  "cite": "Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I."
+ },
+ "bpe": {
+  "authors": "Sennrich, Haddow, Birch",
+  "year": "2016",
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "venue": "ACL 2016; arXiv:1508.07909",
+  "url": "https://arxiv.org/abs/1508.07909",
+  "short": "Subword units (BPE) (Sennrich et al., 2016)",
+  "cite": "Sennrich, R., Haddow, B., & Birch, A."
+ },
+ "rope": {
+  "authors": "Su et al.",
+  "year": "2024",
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "venue": "Neurocomputing 568:127063 (2024); arXiv:2104.09864",
+  "url": "https://arxiv.org/abs/2104.09864",
+  "short": "RoFormer (Su et al., 2024)",
+  "cite": "Su, J., Lu, Y., Pan, S., Murtadha, A., Wen, B., & Liu, Y."
+ },
+ "gqa": {
+  "authors": "Ainslie et al.",
+  "year": "2023",
+  "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+  "venue": "EMNLP 2023; arXiv:2305.13245",
+  "url": "https://arxiv.org/abs/2305.13245",
+  "short": "GQA (Ainslie et al., 2023)",
+  "cite": "Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S."
+ },
+ "topp": {
+  "authors": "Holtzman et al.",
+  "year": "2020",
+  "title": "The Curious Case of Neural Text Degeneration",
+  "venue": "ICLR 2020; arXiv:1904.09751",
+  "url": "https://arxiv.org/abs/1904.09751",
+  "short": "The Curious Case of Neural Text Degeneration (Holtzman et al., 2020)",
+  "cite": "Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y."
+ },
+ "topk": {
+  "authors": "Fan, Lewis, Dauphin",
+  "year": "2018",
+  "title": "Hierarchical Neural Story Generation",
+  "venue": "ACL 2018; arXiv:1805.04833",
+  "url": "https://arxiv.org/abs/1805.04833",
+  "short": "Hierarchical Neural Story Generation (Fan et al., 2018)",
+  "cite": "Fan, A., Lewis, M., & Dauphin, Y."
+ },
+ "instructgpt": {
+  "authors": "Ouyang et al.",
+  "year": "2022",
+  "title": "Training language models to follow instructions with human feedback",
+  "venue": "NeurIPS 2022; arXiv:2203.02155",
+  "url": "https://arxiv.org/abs/2203.02155",
+  "short": "Training language models to follow instructions with human feedback (Ouyang et al., 2022)",
+  "cite": "Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C. L., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton, F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P., Leike, J., & Lowe, R."
+ },
+ "ppo": {
+  "authors": "Schulman et al.",
+  "year": "2017",
+  "title": "Proximal Policy Optimization Algorithms",
+  "venue": "arXiv:1707.06347",
+  "url": "https://arxiv.org/abs/1707.06347",
+  "short": "Proximal Policy Optimization Algorithms (Schulman et al., 2017)",
+  "cite": "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O."
+ },
+ "grpo": {
+  "authors": "Shao et al.",
+  "year": "2024",
+  "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+  "venue": "arXiv:2402.03300",
+  "url": "https://arxiv.org/abs/2402.03300",
+  "short": "DeepSeekMath (Shao et al., 2024)",
+  "cite": "Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., & Guo, D."
+ },
+ "r1": {
+  "authors": "DeepSeek-AI",
+  "year": "2025",
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "venue": "Nature 645:633-638 (2025); arXiv:2501.12948",
+  "url": "https://arxiv.org/abs/2501.12948",
+  "short": "DeepSeek-R1 (DeepSeek-AI, 2025)",
+  "cite": "DeepSeek-AI"
+ },
+ "tulu3": {
+  "authors": "Lambert et al.",
+  "year": "2025",
+  "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+  "venue": "COLM 2025; arXiv:2411.15124",
+  "url": "https://arxiv.org/abs/2411.15124",
+  "short": "Tulu 3 (Lambert et al., 2025)",
+  "cite": "Lambert, N., Morrison, J., Pyatkin, V., Huang, S., Ivison, H., Brahman, F., Miranda, L. J. V., Liu, A., Dziri, N., Lyu, S., Gu, Y., Malik, S., Graf, V., Hwang, J. D., Yang, J., Le Bras, R., Tafjord, O., Wilhelm, C., Soldaini, L., … Hajishirzi, H."
+ },
+ "sparsemoe": {
+  "authors": "Shazeer et al.",
+  "year": "2017",
+  "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+  "venue": "ICLR 2017; arXiv:1701.06538",
+  "url": "https://arxiv.org/abs/1701.06538",
+  "short": "Outrageously Large Neural Networks (Shazeer et al., 2017)",
+  "cite": "Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., & Dean, J."
+ },
+ "deepseekv2": {
+  "authors": "DeepSeek-AI",
+  "year": "2024",
+  "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+  "venue": "arXiv:2405.04434",
+  "url": "https://arxiv.org/abs/2405.04434",
+  "short": "DeepSeek-V2 (DeepSeek-AI, 2024)",
+  "cite": "DeepSeek-AI"
+ },
+ "guided": {
+  "authors": "Willard, Louf",
+  "year": "2023",
+  "title": "Efficient Guided Generation for Large Language Models",
+  "venue": "arXiv:2307.09702",
+  "url": "https://arxiv.org/abs/2307.09702",
+  "short": "Efficient Guided Generation for Large Language Models (Willard & Louf, 2023)",
+  "cite": "Willard, B. T., & Louf, R."
+ },
+ "ruler": {
+  "authors": "Hsieh et al.",
+  "year": "2024",
+  "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+  "venue": "COLM 2024; arXiv:2404.06654",
+  "url": "https://arxiv.org/abs/2404.06654",
+  "short": "RULER (Hsieh et al., 2024)",
+  "cite": "Hsieh, C.-P., Sun, S., Kriman, S., Acharya, S., Rekesh, D., Jia, F., Zhang, Y., & Ginsburg, B."
+ },
+ "react": {
+  "authors": "Yao et al.",
+  "year": "2023",
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "venue": "ICLR 2023; arXiv:2210.03629",
+  "url": "https://arxiv.org/abs/2210.03629",
+  "short": "ReAct (Yao et al., 2023)",
+  "cite": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y."
+ },
+ "indirect": {
+  "authors": "Greshake et al.",
+  "year": "2023",
+  "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "venue": "AISec 2023; arXiv:2302.12173",
+  "url": "https://arxiv.org/abs/2302.12173",
+  "short": "Indirect prompt injection (Greshake et al., 2023)",
+  "cite": "Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M."
+ },
+ "agentpatterns": {
+  "authors": "Beurer-Kellner et al.",
+  "year": "2025",
+  "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+  "venue": "arXiv:2506.08837",
+  "url": "https://arxiv.org/abs/2506.08837",
+  "short": "Design Patterns for Securing LLM Agents against Prompt Injections (Beurer-Kellner et al., 2025)",
+  "cite": "Beurer-Kellner, L., Buesser, B., Creţu, A.-M., Debenedetti, E., Dobos, D., Fabian, D., Fischer, M., Froelicher, D., Grosse, K., Naeff, D., Ozoani, E., Paverd, A., Tramèr, F., & Volhejn, V."
+ },
+ "tokenfair": {
+  "authors": "Petrov et al.",
+  "year": "2023",
+  "title": "Language Model Tokenizers Introduce Unfairness Between Languages",
+  "venue": "NeurIPS 2023; arXiv:2305.15425",
+  "url": "https://arxiv.org/abs/2305.15425",
+  "short": "Language Model Tokenizers Introduce Unfairness Between Languages (Petrov et al., 2023)",
+  "cite": "Petrov, A., La Malfa, E., Torr, P. H. S., & Bibi, A."
+ },
+ "sbert": {
+  "authors": "Reimers, Gurevych",
+  "year": "2019",
+  "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  "venue": "EMNLP 2019; arXiv:1908.10084",
+  "url": "https://arxiv.org/abs/1908.10084",
+  "short": "Sentence-BERT (Reimers & Gurevych, 2019)",
+  "cite": "Reimers, N., & Gurevych, I."
+ },
+ "bert": {
+  "authors": "Devlin et al.",
+  "year": "2019",
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "venue": "NAACL 2019; arXiv:1810.04805",
+  "url": "https://arxiv.org/abs/1810.04805",
+  "short": "BERT (Devlin et al., 2019)",
+  "cite": "Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K."
+ },
+ "attnexplain": {
+  "authors": "Jain, Wallace",
+  "year": "2019",
+  "title": "Attention is not Explanation",
+  "venue": "NAACL 2019; arXiv:1902.10186",
+  "url": "https://arxiv.org/abs/1902.10186",
+  "short": "Attention is not Explanation (Jain & Wallace, 2019)",
+  "cite": "Jain, S., & Wallace, B. C."
+ },
+ "testtime": {
+  "authors": "Snell et al.",
+  "year": "2025",
+  "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+  "venue": "ICLR 2025 (title ends: than Scaling Parameters for Reasoning); arXiv:2408.03314",
+  "url": "https://arxiv.org/abs/2408.03314",
+  "short": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters (Snell et al., 2025)",
+  "cite": "Snell, C., Lee, J., Xu, K., & Kumar, A."
+ },
+ "cotfaith": {
+  "authors": "Chen et al.",
+  "year": "2025",
+  "title": "Reasoning Models Don't Always Say What They Think",
+  "venue": "arXiv:2505.05410",
+  "url": "https://arxiv.org/abs/2505.05410",
+  "short": "Reasoning Models Don't Always Say What They Think (Chen et al., 2025)",
+  "cite": "Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., Wagner, M., Roger, F., Mikulik, V., Bowman, S. R., Leike, J., Kaplan, J., & Perez, E."
+ },
+ "vit": {
+  "authors": "Dosovitskiy et al.",
+  "year": "2021",
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "venue": "ICLR 2021; arXiv:2010.11929",
+  "url": "https://arxiv.org/abs/2010.11929",
+  "short": "An Image is Worth 16x16 Words (Dosovitskiy et al., 2021)",
+  "cite": "Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., & Houlsby, N."
+ },
+ "llava": {
+  "authors": "Liu et al.",
+  "year": "2023",
+  "title": "Visual Instruction Tuning",
+  "venue": "NeurIPS 2023; arXiv:2304.08485",
+  "url": "https://arxiv.org/abs/2304.08485",
+  "short": "Visual Instruction Tuning (Liu et al., 2023)",
+  "cite": "Liu, H., Li, C., Wu, Q., & Lee, Y. J."
+ },
+ "quantmulti": {
+  "authors": "Marchisio et al.",
+  "year": "2024",
+  "title": "How Does Quantization Affect Multilingual LLMs?",
+  "venue": "Findings of EMNLP 2024; arXiv:2407.03211",
+  "url": "https://arxiv.org/abs/2407.03211",
+  "short": "How Does Quantization Affect Multilingual LLMs? (Marchisio et al., 2024)",
+  "cite": "Marchisio, K., Dash, S., Chen, H., Aumiller, D., Üstün, A., Hooker, S., & Ruder, S."
+ },
+ "paged": {
+  "authors": "Kwon et al.",
+  "year": "2023",
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "venue": "SOSP 2023; arXiv:2309.06180",
+  "url": "https://arxiv.org/abs/2309.06180",
+  "short": "Efficient Memory Management for Large Language Model Serving with PagedAttention (Kwon et al., 2023)",
+  "cite": "Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., & Stoica, I."
+ },
+ "dpr": {
+  "authors": "Karpukhin et al.",
+  "year": "2020",
+  "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "venue": "EMNLP 2020; arXiv:2004.04906",
+  "url": "https://arxiv.org/abs/2004.04906",
+  "short": "Dense Passage Retrieval for Open-Domain Question Answering (Karpukhin et al., 2020)",
+  "cite": "Karpukhin, V., Oğuz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t."
+ },
+ "rerank": {
+  "authors": "Nogueira, Cho",
+  "year": "2019",
+  "title": "Passage Re-ranking with BERT",
+  "venue": "arXiv:1901.04085",
+  "url": "https://arxiv.org/abs/1901.04085",
+  "short": "Passage Re-ranking with BERT (Nogueira & Cho, 2019)",
+  "cite": "Nogueira, R., & Cho, K."
+ },
+ "judgemulti": {
+  "authors": "Fu, Liu",
+  "year": "2025",
+  "title": "How Reliable is Multilingual LLM-as-a-Judge?",
+  "venue": "Findings of EMNLP 2025; arXiv:2505.12201",
+  "url": "https://arxiv.org/abs/2505.12201",
+  "short": "How Reliable is Multilingual LLM-as-a-Judge? (Fu & Liu, 2025)",
+  "cite": "Fu, X., & Liu, W."
+ },
+ "judgeself": {
+  "authors": "Panickssery, Bowman, Feng",
+  "year": "2024",
+  "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+  "venue": "NeurIPS 2024; arXiv:2404.13076",
+  "url": "https://arxiv.org/abs/2404.13076",
+  "short": "LLM Evaluators Recognize and Favor Their Own Generations (Panickssery et al., 2024)",
+  "cite": "Panickssery, A., Bowman, S. R., & Feng, S."
+ },
+ "hallsurvey": {
+  "authors": "Huang et al.",
+  "year": "2025",
+  "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+  "venue": "ACM TOIS 43(2) (2025); arXiv:2311.05232",
+  "url": "https://arxiv.org/abs/2311.05232",
+  "short": "A Survey on Hallucination in Large Language Models (Huang et al., 2025)",
+  "cite": "Huang, L., Yu, W., Ma, W., Zhong, W., Feng, Z., Wang, H., Chen, Q., Peng, W., Feng, X., Qin, B., & Liu, T."
+ },
+ "whyhall": {
+  "authors": "Kalai et al.",
+  "year": "2025",
+  "title": "Why Language Models Hallucinate",
+  "venue": "arXiv:2509.04664; journal version: Evaluating large language models for accuracy incentivizes hallucinations, Nature 653:1047-1051 (2026)",
+  "url": "https://arxiv.org/abs/2509.04664",
+  "short": "Why Language Models Hallucinate (Kalai et al., 2025)",
+  "cite": "Kalai, A. T., Nachum, O., Vempala, S. S., & Zhang, E."
+ },
+ "seqkd": {
+  "authors": "Kim, Rush",
+  "year": "2016",
+  "title": "Sequence-Level Knowledge Distillation",
+  "venue": "EMNLP 2016; arXiv:1606.07947",
+  "url": "https://arxiv.org/abs/1606.07947",
+  "short": "Sequence-Level Knowledge Distillation (Kim & Rush, 2016)",
+  "cite": "Kim, Y., & Rush, A. M."
+ },
+ "repro": {
+  "authors": "Pineau et al.",
+  "year": "2021",
+  "title": "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)",
+  "venue": "JMLR 22(164):1-20 (2021); arXiv:2003.12206",
+  "url": "https://arxiv.org/abs/2003.12206",
+  "short": "Improving Reproducibility in ML Research (Pineau et al., 2021)",
+  "cite": "Pineau, J., Vincent-Lamarre, P., Sinha, K., Larivière, V., Beygelzimer, A., d'Alché-Buc, F., Fox, E., & Larochelle, H."
+ },
+ "safety": {
+  "authors": "Amodei et al.",
+  "year": "2016",
+  "title": "Concrete Problems in AI Safety",
+  "venue": "arXiv:1606.06565",
+  "url": "https://arxiv.org/abs/1606.06565",
+  "short": "Concrete Problems in AI Safety (Amodei et al., 2016)",
+  "cite": "Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., & Mané, D."
+ },
+ "overopt": {
+  "authors": "Gao, Schulman, Hilton",
+  "year": "2023",
+  "title": "Scaling Laws for Reward Model Overoptimization",
+  "venue": "ICML 2023 (PMLR 202); arXiv:2210.10760",
+  "url": "https://arxiv.org/abs/2210.10760",
+  "short": "Scaling Laws for Reward Model Overoptimization (Gao et al., 2023)",
+  "cite": "Gao, L., Schulman, J., & Hilton, J."
+ },
+ "rlhflength": {
+  "authors": "Singhal et al.",
+  "year": "2024",
+  "title": "A Long Way to Go: Investigating Length Correlations in RLHF",
+  "venue": "COLM 2024; arXiv:2310.03716",
+  "url": "https://arxiv.org/abs/2310.03716",
+  "short": "A Long Way to Go (Singhal et al., 2024)",
+  "cite": "Singhal, P., Goyal, T., Xu, J., & Durrett, G."
+ },
+ "adapters": {
+  "authors": "Houlsby et al.",
+  "year": "2019",
+  "title": "Parameter-Efficient Transfer Learning for NLP",
+  "venue": "ICML 2019 (PMLR 97); arXiv:1902.00751",
+  "url": "https://arxiv.org/abs/1902.00751",
+  "short": "Parameter-Efficient Transfer Learning for NLP (Houlsby et al., 2019)",
+  "cite": "Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., de Laroussilhe, Q., Gesmundo, A., Attariyan, M., & Gelly, S."
+ },
+ "leakage": {
+  "authors": "Kapoor, Narayanan",
+  "year": "2023",
+  "title": "Leakage and the Reproducibility Crisis in ML-based Science",
+  "venue": "Patterns 4(9):100804 (2023); arXiv:2207.07048",
+  "url": "https://arxiv.org/abs/2207.07048",
+  "short": "Leakage and the Reproducibility Crisis in ML-based Science (Kapoor & Narayanan, 2023)",
+  "cite": "Kapoor, S., & Narayanan, A."
+ },
+ "flan": {
+  "authors": "Wei et al.",
+  "year": "2022",
+  "title": "Finetuned Language Models Are Zero-Shot Learners",
+  "venue": "ICLR 2022; arXiv:2109.01652",
+  "url": "https://arxiv.org/abs/2109.01652",
+  "short": "Finetuned Language Models Are Zero-Shot Learners (Wei et al., 2022)",
+  "cite": "Wei, J., Bosma, M., Zhao, V. Y., Guu, K., Yu, A. W., Lester, B., Du, N., Dai, A. M., & Le, Q. V."
+ },
+ "dedup": {
+  "authors": "Lee et al.",
+  "year": "2022",
+  "title": "Deduplicating Training Data Makes Language Models Better",
+  "venue": "ACL 2022; arXiv:2107.06499",
+  "url": "https://arxiv.org/abs/2107.06499",
+  "short": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2022)",
+  "cite": "Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N."
+ },
+ "ml-what": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "What is Machine Learning?",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+  "short": "What is Machine Learning? (Google)"
+ },
+ "ml-activation": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Neural networks: Activation functions",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+  "short": "Neural networks: Activation functions (Google)"
+ },
+ "ml-backprop": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Neural Networks: Training using backpropagation",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+  "short": "Neural Networks: Training using backpropagation (Google)"
+ },
+ "ml-gd": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Linear regression: Gradient descent",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+  "short": "Linear regression: Gradient descent (Google)"
+ },
+ "ml-split": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Datasets: Dividing the original dataset",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+  "short": "Datasets: Dividing the original dataset (Google)"
+ },
+ "ml-overfit": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Overfitting",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+  "short": "Overfitting (Google)"
+ },
+ "ml-embed": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Embeddings",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+  "short": "Embeddings (Google)"
+ },
+ "ml-similarity": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Measuring similarity from embeddings",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity",
+  "short": "Measuring similarity from embeddings (Google)"
+ },
+ "ml-metrics": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Classification: Accuracy, recall, precision, and related metrics",
+  "venue": "Google for Developers",
+  "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+  "short": "Classification (Google)"
+ },
+ "hf-bpe": {
+  "authors": "Hugging Face",
+  "year": "n.d.",
+  "title": "Byte-Pair Encoding tokenization",
+  "venue": "LLM Course",
+  "url": "https://huggingface.co/learn/llm-course/chapter6/5",
+  "short": "Byte-Pair Encoding tokenization (Hugging Face)"
+ },
+ "hf-tok": {
+  "authors": "Hugging Face",
+  "year": "n.d.",
+  "title": "Tokenizers",
+  "venue": "LLM Course",
+  "url": "https://huggingface.co/learn/llm-course/chapter2/4",
+  "short": "Tokenizers (Hugging Face)"
+ },
+ "hf-cache": {
+  "authors": "Hugging Face",
+  "year": "n.d.",
+  "title": "How caching works",
+  "venue": "Transformers documentation",
+  "url": "https://huggingface.co/docs/transformers/cache_explanation",
+  "short": "How caching works (Hugging Face)"
+ },
+ "hf-sft": {
+  "authors": "Hugging Face",
+  "year": "n.d.",
+  "title": "SFT Trainer",
+  "venue": "TRL documentation",
+  "url": "https://huggingface.co/docs/trl/sft_trainer",
+  "short": "SFT Trainer (Hugging Face)"
+ },
+ "dlbook": {
+  "authors": "Goodfellow, Bengio, Courville",
+  "year": "2016",
+  "title": "Deep Learning",
+  "venue": "MIT Press (free online edition)",
+  "url": "https://www.deeplearningbook.org/",
+  "short": "Deep Learning (Goodfellow et al., 2016)",
+  "cite": "Goodfellow, I., Bengio, Y., & Courville, A."
+ },
+ "relu": {
+  "authors": "Glorot, Bordes, Bengio",
+  "year": "2011",
+  "title": "Deep Sparse Rectifier Neural Networks",
+  "venue": "AISTATS 2011, PMLR 15",
+  "url": "https://proceedings.mlr.press/v15/glorot11a.html",
+  "short": "Deep Sparse Rectifier Neural Networks (Glorot et al., 2011)",
+  "cite": "Glorot, X., Bordes, A., & Bengio, Y."
+ },
+ "suttonbarto": {
+  "authors": "Sutton, Barto",
+  "year": "2018",
+  "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+  "venue": "MIT Press",
+  "url": "http://incompleteideas.net/book/the-book-2nd.html",
+  "short": "Reinforcement Learning: An Introduction (2nd ed.) (Sutton & Barto, 2018)",
+  "cite": "Sutton, R. S., & Barto, A. G."
+ },
+ "sklearn-pitfalls": {
+  "authors": "scikit-learn developers",
+  "year": "n.d.",
+  "title": "Common pitfalls and recommended practices",
+  "venue": "scikit-learn documentation",
+  "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+  "short": "Common pitfalls and recommended practices (scikit-learn developers)"
+ },
+ "sentencepiece": {
+  "authors": "Kudo, Richardson",
+  "year": "2018",
+  "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+  "venue": "EMNLP 2018 (System Demonstrations)",
+  "url": "https://aclanthology.org/D18-2012/",
+  "short": "SentencePiece (Kudo & Richardson, 2018)",
+  "cite": "Kudo, T., & Richardson, J."
+ },
+ "uax29": {
+  "authors": "Unicode Consortium",
+  "year": "n.d.",
+  "title": "UAX #29: Unicode Text Segmentation",
+  "venue": "Unicode Standard Annex",
+  "url": "https://www.unicode.org/reports/tr29/",
+  "short": "UAX #29: Unicode Text Segmentation (Unicode Consortium)"
+ },
+ "utf8": {
+  "authors": "Yergeau",
+  "year": "2003",
+  "title": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+  "venue": "IETF STD 63",
+  "url": "https://www.rfc-editor.org/info/rfc3629/",
+  "short": "RFC 3629 (UTF-8) (Yergeau, 2003)"
+ },
+ "json": {
+  "authors": "Bray (ed.)",
+  "year": "2017",
+  "title": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+  "venue": "IETF STD 90",
+  "url": "https://www.rfc-editor.org/info/rfc8259/",
+  "short": "RFC 8259 (JSON) (Bray (ed.), 2017)"
+ },
+ "jsonschema": {
+  "authors": "JSON Schema",
+  "year": "n.d.",
+  "title": "JSON Schema Specification",
+  "venue": "json-schema.org",
+  "url": "https://json-schema.org/specification",
+  "short": "JSON Schema Specification (JSON Schema)"
+ },
+ "structured": {
+  "authors": "OpenAI",
+  "year": "n.d.",
+  "title": "Structured model outputs",
+  "venue": "OpenAI API documentation",
+  "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+  "short": "Structured model outputs (OpenAI)"
+ },
+ "reasoning-docs": {
+  "authors": "OpenAI",
+  "year": "n.d.",
+  "title": "Reasoning models",
+  "venue": "OpenAI API documentation",
+  "url": "https://developers.openai.com/api/docs/guides/reasoning",
+  "short": "Reasoning models (OpenAI)"
+ },
+ "ctx-claude": {
+  "authors": "Anthropic",
+  "year": "n.d.",
+  "title": "Context windows",
+  "venue": "Claude Platform documentation",
+  "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+  "short": "Context windows (Anthropic)"
+ },
+ "ctx-gemini": {
+  "authors": "Google",
+  "year": "n.d.",
+  "title": "Long context",
+  "venue": "Gemini API documentation",
+  "url": "https://aistudio.google.com/docs/long-context",
+  "short": "Long context (Google)"
+ },
+ "mcp": {
+  "authors": "Model Context Protocol project",
+  "year": "2026",
+  "title": "Model Context Protocol Specification (current revision 2026-07-28)",
+  "venue": "modelcontextprotocol.io",
+  "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+  "short": "MCP specification (Model Context Protocol project, 2026)"
+ },
+ "mcp-arch": {
+  "authors": "Model Context Protocol project",
+  "year": "2026",
+  "title": "Architecture (revision 2026-07-28)",
+  "venue": "modelcontextprotocol.io",
+  "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+  "short": "MCP architecture (Model Context Protocol project, 2026)"
+ },
+ "mcp-changes": {
+  "authors": "Model Context Protocol project",
+  "year": "2026",
+  "title": "Key Changes (revision 2026-07-28)",
+  "venue": "modelcontextprotocol.io",
+  "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+  "short": "MCP key changes (Model Context Protocol project, 2026)"
+ },
+ "aaif": {
+  "authors": "Linux Foundation",
+  "year": "2025",
+  "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF)",
+  "venue": "Press release, 9 December 2025",
+  "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+  "short": "Formation of the Agentic AI Foundation (Linux Foundation, 2025)"
+ },
+ "a2a": {
+  "authors": "A2A Project",
+  "year": "n.d.",
+  "title": "Agent2Agent (A2A) Protocol Specification",
+  "venue": "Linux Foundation / AAIF",
+  "url": "https://a2a-protocol.org/latest/specification/",
+  "short": "Agent2Agent (A2A) Protocol Specification (A2A Project)"
+ },
+ "a2a-aaif": {
+  "authors": "Agentic AI Foundation",
+  "year": "2026",
+  "title": "A2A joins AAIF's open agentic stack",
+  "venue": "AAIF blog, 17 August 2026",
+  "url": "https://aaif.io/blog/a2a-joins-aaif",
+  "short": "A2A joins AAIF's open agentic stack (Agentic AI Foundation, 2026)"
+ },
+ "agents-guide": {
+  "authors": "Anthropic",
+  "year": "2024",
+  "title": "Building effective agents",
+  "venue": "Anthropic",
+  "url": "https://www.anthropic.com/research/building-effective-agents",
+  "short": "Building effective agents (Anthropic)"
+ },
+ "context-eng": {
+  "authors": "Anthropic",
+  "year": "2025",
+  "title": "Effective context engineering for AI agents",
+  "venue": "Anthropic",
+  "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+  "short": "Effective context engineering for AI agents (Anthropic)"
+ },
+ "owasp": {
+  "authors": "OWASP GenAI Security Project",
+  "year": "2026",
+  "title": "OWASP GenAI LLM Top 10 2026 (Top 10 for LLM Applications)",
+  "venue": "OWASP, August 2026",
+  "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+  "short": "Top 10 for LLM Applications (OWASP GenAI Security Project, 2026)"
+ },
+ "owasp-agentic": {
+  "authors": "OWASP GenAI Security Project",
+  "year": "2025",
+  "title": "OWASP Top 10 for Agentic Applications 2026",
+  "venue": "OWASP, released December 2025",
+  "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+  "short": "OWASP Top 10 for Agentic Applications 2026 (OWASP GenAI Security Project, 2025)"
+ },
+ "risk": {
+  "authors": "NIST",
+  "year": "2024",
+  "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+  "venue": "NIST, July 2024",
+  "url": "https://doi.org/10.6028/NIST.AI.600-1",
+  "short": "Generative AI Profile (NIST AI 600-1) (NIST, 2024)"
+ },
+ "nist-aml": {
+  "authors": "NIST",
+  "year": "2025",
+  "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations (NIST AI 100-2 E2025)",
+  "venue": "NIST, March 2025",
+  "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+  "short": "Adversarial Machine Learning (NIST AI 100-2) (NIST, 2025)"
+ },
+ "euaiact": {
+  "authors": "European Commission",
+  "year": "2026",
+  "title": "AI Act",
+  "venue": "Shaping Europe's digital future",
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+  "short": "AI Act (European Commission, 2026)"
+ },
+ "euaiact-omnibus": {
+  "authors": "European Union",
+  "year": "2026",
+  "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI, amending the AI Act)",
+  "venue": "Official Journal of the EU, EUR-Lex",
+  "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+  "short": "Regulation (EU) 2026/1744 (2026)"
+ },
+ "neurips-check": {
+  "authors": "NeurIPS",
+  "year": "n.d.",
+  "title": "NeurIPS Paper Checklist Guidelines",
+  "venue": "NeurIPS",
+  "url": "https://neurips.cc/public/guides/PaperChecklist",
+  "short": "NeurIPS Paper Checklist Guidelines (NeurIPS)"
+ },
+ "tiktoken": {
+  "authors": "OpenAI",
+  "year": "n.d.",
+  "title": "tiktoken: a fast BPE tokeniser for use with OpenAI’s models",
+  "venue": "GitHub",
+  "url": "https://github.com/openai/tiktoken",
+  "short": "tiktoken"
+ },
+ "xlmr": {
+  "authors": "Conneau et al.",
+  "year": "2020",
+  "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+  "venue": "ACL 2020; arXiv:1911.02116",
+  "url": "https://arxiv.org/abs/1911.02116",
+  "short": "XLM-RoBERTa (Conneau et al., 2020)",
+  "cite": "Conneau, A., Khandelwal, K., Goyal, N., Chaudhary, V., Wenzek, G., Guzmán, F., Grave, E., Ott, M., Zettlemoyer, L., & Stoyanov, V."
+ },
+ "qwen3": {
+  "authors": "Qwen Team",
+  "year": "2025",
+  "title": "Qwen3 Technical Report",
+  "venue": "arXiv:2505.09388",
+  "url": "https://arxiv.org/abs/2505.09388",
+  "short": "Qwen3 Technical Report (Qwen Team, 2025)",
+  "cite": "Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B., Yu, B., Gao, C., Huang, C., Lv, C., Zheng, C., Liu, D., Zhou, F., Huang, F., Hu, F., Ge, H., Wei, H., Lin, H., Tang, J., … Qiu, Z."
+ },
+ "udhr": {
+  "authors": "Muller (ed.)",
+  "year": "n.d.",
+  "title": "UDHR in XML: translations of the Universal Declaration of Human Rights",
+  "venue": "GitHub",
+  "url": "https://github.com/eric-muller/udhr",
+  "short": "UDHR in XML"
+ },
+ "eo14434": {
+  "authors": "The White House",
+  "year": "2026",
+  "title": "Inaugurating the Era of Super Intelligence",
+  "venue": "Executive Order 14434, 29 September 2026",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/",
+  "short": "Executive Order 14434 (The White House, 2026)"
+ },
+ "nist-rmf-page": {
+  "authors": "NIST",
+  "year": "2026",
+  "title": "SI Risk Management Framework",
+  "venue": "Project page",
+  "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "short": "SI Risk Management Framework (NIST, 2026)"
+ },
+ "bostrom": {
+  "authors": "Bostrom",
+  "year": "1998",
+  "title": "How Long Before Superintelligence?",
+  "venue": "International Journal of Futures Studies, vol. 2",
+  "url": "https://nickbostrom.com/papers/how-long-before-superintelligence/",
+  "short": "How Long Before Superintelligence? (Bostrom, 1998)",
+  "cite": "Bostrom, N."
+ },
+ "attnnotnot": {
+  "authors": "Wiegreffe, Pinter",
+  "year": "2019",
+  "title": "Attention is not not Explanation",
+  "venue": "EMNLP-IJCNLP 2019; arXiv:1908.04626",
+  "url": "https://arxiv.org/abs/1908.04626",
+  "short": "Attention is not not Explanation (Wiegreffe & Pinter, 2019)",
+  "cite": "Wiegreffe, S., & Pinter, Y."
+ },
+ "dlbook-mlp": {
+  "authors": "Goodfellow, Bengio, Courville",
+  "year": "2016",
+  "title": "Deep Learning, Chapter 6: Deep Feedforward Networks",
+  "venue": "MIT Press (free online edition), section 6.5",
+  "url": "https://www.deeplearningbook.org/contents/mlp.html",
+  "short": "Deep Learning, chapter 6 (Goodfellow et al., 2016)",
+  "cite": "Goodfellow, I., Bengio, Y., & Courville, A."
+ },
+ "gendershades": {
+  "authors": "Buolamwini, Gebru",
+  "year": "2018",
+  "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+  "venue": "FAT* 2018, PMLR 81:77-91",
+  "url": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+  "short": "Gender Shades (Buolamwini & Gebru, 2018)",
+  "cite": "Buolamwini, J., & Gebru, T."
+ },
+ "chinchilla": {
+  "authors": "Hoffmann et al.",
+  "year": "2022",
+  "title": "Training Compute-Optimal Large Language Models",
+  "venue": "arXiv:2203.15556",
+  "url": "https://arxiv.org/abs/2203.15556",
+  "short": "Training Compute-Optimal LLMs (Hoffmann et al., 2022)",
+  "cite": "Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., de Las Casas, D., Hendricks, L. A., Welbl, J., Clark, A., Hennigan, T., Noland, E., Millican, K., van den Driessche, G., Damoc, B., Guy, A., Osindero, S., Simonyan, K., Elsen, E., … Sifre, L."
+ },
+ "contamination": {
+  "authors": "Sainz et al.",
+  "year": "2023",
+  "title": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
+  "venue": "arXiv:2310.18018",
+  "url": "https://arxiv.org/abs/2310.18018",
+  "short": "NLP Evaluation in Trouble (Sainz et al., 2023)",
+  "cite": "Sainz, O., Campos, J. A., García-Ferrero, I., Etxaniz, J., de Lacalle, O. L., & Agirre, E."
+ },
+ "kleinberg": {
+  "authors": "Kleinberg, Mullainathan, Raghavan",
+  "year": "2017",
+  "title": "Inherent Trade-Offs in the Fair Determination of Risk Scores",
+  "venue": "ITCS 2017; arXiv:1609.05807",
+  "url": "https://arxiv.org/abs/1609.05807",
+  "short": "Trade-Offs in Fair Risk Scores (Kleinberg et al., 2017)",
+  "cite": "Kleinberg, J., Mullainathan, S., & Raghavan, M."
+ }
+}

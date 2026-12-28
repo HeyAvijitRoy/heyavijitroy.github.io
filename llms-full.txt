@@ -76,7 +76,7 @@ Taught CSCI 271, Introduction to Computing and Programming, and CSCI 272, Object
 - Designed and delivered C++ coursework covering algorithms, control structures, functions, arrays, class design, encapsulation, inheritance, polymorphism, file handling, and multi-file program structure.
 - Organized and led an Object-Oriented Programming Hackathon & CTF focused on debugging, object-oriented reasoning, collaborative problem solving, and applied programming challenges.
 - Integrated Git, GitHub, and Visual Studio Code into course workflows, teaching branching, merge resolution, commit structure, code documentation, and collaborative development practices.
-- Wrote open learning materials, including a 17-chapter Git and GitHub ebook, an interactive source-control guide, C++ setup guides for Windows and macOS, and a guide to using AI responsibly for study.
+- Wrote open learning materials, including Understanding AI (a 25-lesson open textbook with browser labs, https://avijitroy.com/docs/understanding-ai/), a 17-chapter Git and GitHub ebook, an interactive source-control guide, C++ setup guides for Windows and macOS, and a guide to using AI responsibly for study.
 - Developed the full curriculum for CSCI 380, Agentic AI Systems; the course is awaiting enrollment.
 
 #### NLP Research Contributor - Propasafe-Hybrid

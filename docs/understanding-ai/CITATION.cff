@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it as below."
+type: dataset
+title: "Understanding AI: From Fundamentals to Intelligent Systems"
+abstract: "An interactive, self-paced open educational resource on machine learning, language models, AI engineering, security and evaluation."
+version: "1.0"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25727455"
+url: "https://avijitroy.com/docs/understanding-ai/"
+license: CC-BY-4.0
+authors:
+  - family-names: Roy
+    given-names: Avijit
+    orcid: "https://orcid.org/0009-0007-8036-0952"
+keywords:
+  - artificial intelligence
+  - large language models
+  - tokenization
+  - open educational resources
+preferred-citation:
+  type: book
+  title: "Understanding AI: From Fundamentals to Intelligent Systems"
+  authors:
+    - family-names: Roy
+      given-names: Avijit
+      orcid: "https://orcid.org/0009-0007-8036-0952"
+  year: 2026
+  version: "1.0"
+  doi: "10.5281/zenodo.25727455"
+  publisher:
+    name: Zenodo
+  url: "https://avijitroy.com/docs/understanding-ai/"

@@ -902,5 +902,32 @@
   "url": "https://arxiv.org/abs/1609.05807",
   "short": "Trade-Offs in Fair Risk Scores (Kleinberg et al., 2017)",
   "cite": "Kleinberg, J., Mullainathan, S., & Raghavan, M."
+ },
+ "tea": {
+  "authors": "Roy, Roy, Patel",
+  "cite": "Roy, A., Roy, P., & Patel, H.",
+  "year": "2026",
+  "title": "Measuring the Tokenization Premium: A Cost Audit for Underserved Language Communities",
+  "venue": "LM4UC Workshop at IJCAI 2026; arXiv:2608.09046",
+  "url": "https://arxiv.org/abs/2608.09046",
+  "short": "Measuring the Tokenization Premium (Roy et al., 2026)"
+ },
+ "beyondomission": {
+  "authors": "Roy",
+  "cite": "Roy, A.",
+  "year": "2026",
+  "title": "Beyond Omission: Measuring Critical-Information Fulfillment of Large Language Models in Bengali and English",
+  "venue": "Preprint, arXiv:2611.29299",
+  "url": "https://arxiv.org/abs/2611.29299",
+  "short": "Beyond Omission (Roy, 2026)"
+ },
+ "silence": {
+  "authors": "Roy, Roy",
+  "cite": "Roy, A., & Roy, P.",
+  "year": "2026",
+  "title": "Structural Silence: When AI Infrastructure Fails Speakers of Underrepresented Languages",
+  "venue": "Preprint, arXiv:2608.12278",
+  "url": "https://arxiv.org/abs/2608.12278",
+  "short": "Structural Silence (Roy & Roy, 2026)"
  }
 }

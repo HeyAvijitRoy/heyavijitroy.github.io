@@ -1,7 +1,7 @@
 'use strict';
 // Every calculation uses local, illustrative inputs. No model/API or network calls.
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = (n, digits=2) => Number.isFinite(n) ? n.toLocaleString('en-US',{maximumFractionDigits:digits}) : 'Undefined';
+const fmt = (n, digits=2) => Number.isFinite(n) ? Math.abs(n)>=1e12 ? n.toExponential(2) : n.toLocaleString('en-US',{maximumFractionDigits:digits}) : 'Undefined';
 const percent = n => Number.isFinite(n) ? fmt(n*100,2)+'%' : 'Undefined';
 const softmax = scores => {
   const m = Math.max(...scores), weights = scores.map(x => Math.exp(x-m)), sum=weights.reduce((a,b)=>a+b,0);
@@ -10,6 +10,23 @@ const softmax = scores => {
 const stats = rows => '<div class="stats">'+rows.map(([label,value])=>'<div class="stat"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>').join('')+'</div>';
 const bars = rows => '<div class="bars">'+rows.map(([label,amount,display])=>'<div><div class="bar-label"><span>'+esc(label)+'</span><strong>'+esc(display)+'</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width:'+Math.max(0,Math.min(100,amount*100))+'%"></div></div></div>').join('')+'</div>';
 const pieces = list => '<div class="pieces">'+list.map(x=>'<span class="piece">'+esc(x)+'</span>').join('')+'</div>';
+// Small SVG plots. The numbers beside each plot carry the same information as text.
+const svg = (w,h,label,body) => '<svg class="plot" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(label)+'">'+body+'</svg>';
+const path = (points,cls) => '<path class="'+cls+'" d="'+points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('')+'"/>';
+function reluPlot(z){
+  const X=v=>180+v*15, Y=v=>150-v*12, shown=Math.max(-11,Math.min(11,z));
+  return svg(360,175,'ReLU curve with the current weighted sum marked',path([[X(-11.5),Y(0)],[X(11.5),Y(0)]],'ax')+path([[X(0),Y(-1.2)],[X(0),Y(11.5)]],'ax')+path([[X(-11.5),Y(0)],[X(0),Y(0)],[X(11.5),Y(11.5)]],'cv')+'<circle class="now" cx="'+X(shown)+'" cy="'+Y(Math.max(0,shown))+'" r="7"/><text x="350" y="168" text-anchor="end">weighted sum z</text><text x="188" y="18">output</text>');
+}
+function descentPlot(ws){
+  const X=w=>30+(w+1)*37.5, Y=l=>165-l*9, curve=[];
+  for(let w=-1;w<=7;w+=.1)curve.push([X(w),Y((w-3)**2)]);
+  const seen=ws.slice(-12).filter(w=>w>=-1&&w<=7).map(w=>[X(w),Y((w-3)**2)]), last=ws[ws.length-1], inside=last>=-1&&last<=7;
+  return svg(360,190,'Loss curve with recent weights marked',path([[20,165],[345,165]],'ax')+path(curve,'cv')+(seen.length>1?path(seen,'tr'):'')+seen.map(([x,y],i)=>'<circle class="'+(inside&&i===seen.length-1?'now':'pt')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(inside&&i===seen.length-1?7:4)+'"/>').join('')+'<text x="345" y="184" text-anchor="end">weight w (minimum at 3)</text><text x="60" y="16">loss</text>')+(inside?'':'<p><strong>The weight has left the plotted range.</strong></p>');
+}
+function vectorPlot(q,docs){
+  const X=v=>135+v*115, Y=v=>130-v*105, place={'Car maintenance':[11,14,'start'],'Bus schedules':[4,-12,'end'],'Cycling':[0,21,'middle'],'Cooking':[11,4,'start']};
+  return svg(385,260,'Query and document vectors on two feature axes',path([[X(-1.1),Y(0)],[X(1.1),Y(0)]],'ax')+path([[X(0),Y(-1.15)],[X(0),Y(1.15)]],'ax')+docs.map(([n,[x,y]])=>{const [dx,dy,anchor]=place[n];return path([[X(0),Y(0)],[X(x),Y(y)]],'ax')+'<circle class="doc" cx="'+X(x)+'" cy="'+Y(y)+'" r="6"/><text x="'+(X(x)+dx)+'" y="'+(Y(y)+dy)+'" text-anchor="'+anchor+'">'+esc(n)+'</text>';}).join('')+path([[X(0),Y(0)],[X(q[0]),Y(q[1])]],'cv')+'<circle class="now" cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="8"/>')+'<p>The filled dot is your query. Transport runs across and food runs up.</p>';
+}
 const norm = v => Math.hypot(...v);
 const cosine = (a,b) => norm(a)*norm(b) ? a.reduce((s,x,i)=>s+x*b[i],0)/(norm(a)*norm(b)) : NaN;
 const safeNumber = el => {const value=el.valueAsNumber; return Number.isFinite(value)?Math.max(+el.min,Math.min(+el.max,value)):Math.max(0,+el.min);};
@@ -29,7 +46,7 @@ const policies=[
  ['Accessibility','Documented accommodations may permit an extension. Contact the accessibility office for assistance.'],
  ['Lab access','Computer lab access requires a valid student ID. Hours are posted outside the lab.']
 ];
-const tokenize = s => s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+const tokenize = s => s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)||[];
 const ratio=(a,b)=>b?a/b:NaN;
 function evaluation(v){
   const p=ratio(v.tp,v.tp+v.fp),r=ratio(v.tp,v.tp+v.fn),f=ratio(2*v.tp,2*v.tp+v.fp+v.fn);
@@ -44,10 +61,10 @@ function render(lab,state){
  const v=values(lab), kind=lab.dataset.lab, out=lab.querySelector('.lab-result');let html='';
  switch(kind){
  case 'neuron': {
-   const z=2*v.a+3*v.b+v.c;html=stats([['Weighted sum',fmt(z)],['ReLU output',fmt(Math.max(0,z))]])+'<p>z = 2 × '+fmt(v.a)+' + 3 × '+fmt(v.b)+' + '+fmt(v.c)+'</p>';break;
+   const z=2*v.a+3*v.b+v.c;html=stats([['Weighted sum',fmt(z)],['ReLU output',fmt(Math.max(0,z))]])+reluPlot(z)+'<p>z = 2 × '+fmt(v.a)+' + 3 × '+fmt(v.b)+' + '+fmt(v.c)+'</p>';break;
  }
  case 'descent': {
-   const loss=(state.w-3)**2;html=stats([['Step',state.steps],['Weight',fmt(state.w,5)],['Loss',fmt(loss,6)]])+bars(state.history.slice(-7).map((x,i)=>['Step '+(state.steps-Math.min(state.steps,6)+i),x/Math.max(1,...state.history.slice(-7)),fmt(x,5)]))+'<p>Compare the loss across steps. At rates above 1, this particular objective diverges.</p>';break;
+   const loss=(state.w-3)**2;html=stats([['Step',state.steps],['Weight',fmt(state.w,5)],['Loss',fmt(loss,6)]])+descentPlot(state.ws)+bars(state.history.slice(-7).map((x,i)=>['Step '+(state.steps-Math.min(state.steps,6)+i),x/Math.max(1,...state.history.slice(-7)),fmt(x,5)]))+'<p>Compare the loss across steps. For this objective, a rate of exactly 1 oscillates without improving, and rates above 1 diverge.</p>';break;
  }
  case 'tokens': {
    const text=v.text, words=tokenize(text), points=Array.from(text);const graphemes=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text),x=>x.segment):null;
@@ -55,7 +72,7 @@ function render(lab,state){
  }
  case 'similarity': {
    const docs=[['Car maintenance',[1,.02]],['Bus schedules',[.85,.1]],['Cycling',[.65,-.1]],['Cooking',[.04,1]]],rank=docs.map(([n,x])=>[n,cosine([v.x,v.y],x)]).sort((a,b)=>b[1]-a[1]);
-   html=norm([v.x,v.y])?bars(rank.map(([n,s])=>[n,(s+1)/2,fmt(s,3)]))+'<p>Bars map cosine −1…1 to the available width. Vectors are hand-authored for this demonstration.</p>':'<p>The zero vector has no defined cosine similarity.</p>';break;
+   html=norm([v.x,v.y])?vectorPlot([v.x,v.y],docs)+bars(rank.map(([n,s])=>[n,(s+1)/2,fmt(s,3)]))+'<p>Bars map cosine −1…1 to the available width. Vectors are hand-authored for this demonstration.</p>':'<p>The zero vector has no defined cosine similarity.</p>';break;
  }
  case 'attention': {
    const labels=['The','laptop','stopped','because','its','battery','died'],scores=[.1,v.score,.5,.2,1,2,.1],p=softmax(scores.map((x,i)=>v.mask==='causal'&&i>4?-Infinity:x));
@@ -101,41 +118,122 @@ function render(lab,state){
  out.innerHTML=html;
 }
 function initializeLab(lab){
-  const state={w:0,steps:0,history:[9]};
+  const state={w:0,steps:0,history:[9],ws:[0]};
   const redraw=()=>render(lab,state);
   lab.addEventListener('input',()=>{delete state.sample;redraw();});
   lab.addEventListener('click',event=>{
     const btn=event.target.closest('button');if(!btn)return;
     if(btn.dataset.text!==undefined)lab.querySelector('textarea').value=btn.dataset.text;
     const action=btn.dataset.action,v=values(lab);
-    if(action==='reset'){state.w=0;state.steps=0;state.history=[9];}
+    if(action==='reset'){state.w=0;state.steps=0;state.history=[9];state.ws=[0];}
     if(lab.dataset.lab==='descent'&&(action==='step'||action==='run')){
-      const n=action==='run'?6:1;for(let i=0;i<n&&state.steps<100;i++){state.w-=v.rate*2*(state.w-3);state.steps++;state.history.push((state.w-3)**2);}
+      const n=action==='run'?6:1;for(let i=0;i<n&&state.steps<100;i++){state.w-=v.rate*2*(state.w-3);state.steps++;state.history.push((state.w-3)**2);state.ws.push(state.w);}
     }
     if(lab.dataset.lab==='agent'&&action==='step')state.steps=Math.min(state.steps+1,v.budget,4);
     if(action==='sample'){const p=sampleDistribution(v.t,v.k);let r=Math.random();state.sample=p.findIndex(x=>(r-=x)<0);if(state.sample<0)state.sample=v.k-1;}
     redraw();
   });
+  // Show the value that was used when a number is outside the allowed range.
+  lab.addEventListener('change',event=>{const el=event.target;if(el.type!=='number')return;const used=safeNumber(el),label=el.closest('label');let note=label.querySelector('.range-note');
+    if(String(used)!==el.value){el.value=used;if(!note){note=document.createElement('small');note.className='range-note';label.append(note);}note.textContent='Allowed: '+Number(el.min).toLocaleString('en-US')+' to '+Number(el.max).toLocaleString('en-US');redraw();}else if(note)note.remove();});
   redraw();
+  // Announce results once the reader pauses, not on every slider movement.
+  const status=lab.querySelector('.lab-status'),out=lab.querySelector('.lab-result');let timer;
+  const announce=()=>{clearTimeout(timer);timer=setTimeout(()=>{status.textContent=out.innerText.replace(/\s+/g,' ').slice(0,300);},800);};
+  lab.addEventListener('input',announce);lab.addEventListener('click',event=>{if(event.target.closest('button'))announce();});
 }
 function readStorage(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}}
 function writeStorage(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{/* Private browsing may prohibit storage. */}}
+function describeLab(lab){
+  const parts=[...lab.querySelectorAll('[data-key]')].map(el=>{
+    const label=el.closest('label'),name=[...label.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
+    return name+': '+(el.type==='checkbox'?(el.checked?'yes':'no'):el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value);
+  });
+  lab.querySelector('.lab-values').textContent=parts.join('; ');
+}
+function initializeCopy(){
+  document.querySelectorAll('[data-copy]').forEach(b=>{const label=b.textContent;b.addEventListener('click',async()=>{
+    const source=document.getElementById(b.dataset.copy);
+    try{await navigator.clipboard.writeText(source.textContent);b.textContent='Copied';}
+    catch{const range=document.createRange();range.selectNodeContents(source);const s=getSelection();s.removeAllRanges();s.addRange(range);b.textContent='Selected. Press Ctrl+C';}
+    setTimeout(()=>{b.textContent=label;},2500);
+  });});
+}
+function initializePrint(){
+  let closed=[];
+  window.addEventListener('beforeprint',()=>{document.querySelectorAll('.lab').forEach(describeLab);closed=[...document.querySelectorAll('.check:not([open]),.code-example:not([open])')];closed.forEach(d=>d.open=true);});
+  window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
+  document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
+}
+function initializeBook(){
+  document.querySelectorAll('.lab').forEach(describeLab);
+  document.querySelectorAll('.code-example').forEach(d=>d.open=true);
+  const wanted=new URLSearchParams(location.search).get('module');
+  if(!/^[1-6]$/.test(wanted||''))return;
+  document.querySelectorAll('main>:not(#module-'+wanted+')').forEach(x=>x.remove());
+  document.title='Understanding AI, module '+wanted;
+  document.fonts.ready.then(()=>setTimeout(()=>window.print(),300));
+}
+function initializeProgress(base){
+  const key='understanding-ai-progress-v1',links=[...document.querySelectorAll('.toc [data-lesson]')],all=links.map(a=>a.dataset.lesson);
+  const stored=readStorage(key,[]);let done=(Array.isArray(stored)?stored:[]).filter(id=>all.includes(id));
+  const box=document.querySelector('[data-complete]'),start=document.getElementById('start'),first=start&&[start.textContent,start.getAttribute('href')];
+  function show(){
+    document.getElementById('progress').value=done.length;document.getElementById('progress-count').textContent=done.length+' of '+all.length;
+    document.querySelectorAll('[data-lesson]').forEach(a=>a.classList.toggle('done',done.includes(a.dataset.lesson)));
+    if(box)box.checked=done.includes(box.dataset.complete);
+    if(start){const next=links.find(a=>!done.includes(a.dataset.lesson));
+      if(done.length&&next){start.textContent='Continue with '+next.querySelector('span').textContent;start.href=next.getAttribute('href');}
+      else{start.textContent=first[0];start.setAttribute('href',first[1]);}}
+  }
+  if(box)box.addEventListener('change',()=>{done=done.filter(id=>id!==box.dataset.complete);if(box.checked)done.push(box.dataset.complete);writeStorage(key,done);show();});
+  document.getElementById('reset-progress').addEventListener('click',()=>{if(window.confirm('Clear the lessons you marked as finished?')){done=[];writeStorage(key,done);show();}});
+  window.addEventListener('storage',event=>{if(event.key===key){done=readStorage(key,[]);show();}});
+  show();
+}
+const words=s=>s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+function searchGuide(index,query){
+  const asked=words(query).split(' ').filter(Boolean);if(!asked.length)return[];
+  const has=(text,w)=>(' '+text).includes(' '+w);
+  return index.map((entry,i)=>{
+    const title=words(entry.t),text=title+' '+words(entry.x);
+    if(!asked.every(w=>has(text,w)))return null;
+    return {entry,i,score:(asked.every(w=>has(title,w))?4:0)+(title.startsWith(asked.join(' '))?2:0)+((' '+text+' ').includes(' '+asked.join(' ')+' ')?1:0)};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,12).map(x=>x.entry);
+}
+function initializeSearch(base){
+  const input=document.getElementById('search'),list=document.getElementById('results'),toc=document.querySelector('.toc'),status=document.getElementById('search-status');let loading;
+  const load=()=>loading||(loading=new Promise((ok,fail)=>{const s=document.createElement('script');s.src=base+'search-index.js';s.onload=()=>ok(window.GUIDE_INDEX);s.onerror=()=>{loading=undefined;fail();};document.head.append(s);}));
+  input.addEventListener('focus',()=>load().catch(()=>{}));
+  input.addEventListener('input',async()=>{
+    const q=input.value;
+    if(!words(q)){list.hidden=true;toc.hidden=false;status.textContent='';return;}
+    let index;try{index=await load();}catch{status.textContent='Search could not load. Check your connection and try again.';return;}
+    if(q!==input.value)return;
+    const found=searchGuide(index,q);
+    list.innerHTML=found.map(x=>'<li><a href="'+base+x.u+'"><span>'+esc(x.n)+'</span>'+esc(x.t)+'</a></li>').join('');
+    list.hidden=false;toc.hidden=true;
+    status.textContent=found.length?found.length+(found.length===1?' result':' results'):'Nothing found. Try a shorter or different word.';
+  });
+}
+function initializeMenu(){
+  const sidebar=document.getElementById('sidebar'),menu=document.getElementById('menu'),scroller=sidebar.querySelector('nav'),behind=[document.querySelector('.cover'),document.getElementById('main')].filter(Boolean);
+  const toCurrent=()=>{const a=scroller.querySelector('[aria-current]');if(a)scroller.scrollTop+=a.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientHeight/2;};
+  const openMenu=open=>{sidebar.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Contents';behind.forEach(x=>{x.inert=open;});if(open)toCurrent();};
+  menu.addEventListener('click',()=>openMenu(!sidebar.classList.contains('open')));
+  sidebar.addEventListener('click',event=>{if(event.target.closest('a'))openMenu(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('open')){openMenu(false);menu.focus();}});
+  window.matchMedia('(min-width:60.01rem)').addEventListener('change',event=>{if(event.matches)openMenu(false);});
+  toCurrent();
+}
 function init(){
- document.querySelectorAll('[data-lab]').forEach(initializeLab);
- const theme=document.getElementById('theme');let dark=readStorage('understanding-ai-theme',window.matchMedia('(prefers-color-scheme: dark)').matches);
- function setTheme(){document.documentElement.dataset.theme=dark?'dark':'light';theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'Light mode':'Dark mode';}
- setTheme();theme.addEventListener('click',()=>{dark=!dark;setTheme();writeStorage('understanding-ai-theme',dark);});
- document.getElementById('print').addEventListener('click',()=>window.print());
- const checks=[...document.querySelectorAll('[data-complete]')],progress=document.getElementById('progress'),key='understanding-ai-progress-v1',saved=readStorage(key,[]);
- for(const c of checks)c.checked=Array.isArray(saved)&&saved.includes(c.dataset.complete);
- function update(){const ids=checks.filter(c=>c.checked).map(c=>c.dataset.complete);progress.value=ids.length;document.getElementById('progress-count').textContent=ids.length+' of '+checks.length;document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('done',ids.includes(a.hash.slice(1))));writeStorage(key,ids);}
- checks.forEach(c=>c.addEventListener('change',update));update();
- document.getElementById('reset-progress').addEventListener('click',()=>{if(window.confirm('Clear your local lesson completion history?')){checks.forEach(c=>c.checked=false);update();}});
- if(window.matchMedia('(max-width: 850px)').matches)document.querySelector('.toc-group').open=false;
- const search=document.getElementById('search'),links=[...document.querySelectorAll('.toc li')];
- search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();if(q)document.querySelector('.toc-group').open=true;let n=0;for(const item of links){const a=item.querySelector('a'),article=document.getElementById(a.hash.slice(1));const match=!q||article.textContent.toLowerCase().includes(q);item.hidden=!match;if(match)n++;}document.querySelectorAll('.toc details').forEach(d=>{d.hidden=![...d.querySelectorAll('li')].some(li=>!li.hidden);if(q&&!d.hidden)d.open=true;});document.getElementById('search-status').textContent=q?n+' matching lessons':'';});
- // Open answer explanations when printing, restoring their previous state afterward.
- let closed=[];window.addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('.check:not([open])')];closed.forEach(d=>d.open=true);});window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
+  document.querySelectorAll('[data-lab]').forEach(initializeLab);
+  initializeCopy();initializePrint();
+  if(document.body.classList.contains('book')){initializeBook();return;}
+  const base=document.body.dataset.base,theme=document.getElementById('theme');let dark=readStorage('understanding-ai-theme',window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const setTheme=()=>{document.documentElement.dataset.theme=dark?'dark':'light';theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'Light mode':'Dark mode';};
+  setTheme();theme.addEventListener('click',()=>{dark=!dark;setTheme();writeStorage('understanding-ai-theme',dark);});
+  initializeMenu();initializeProgress(base);initializeSearch(base);
 }
 if(typeof document!=='undefined')init();
-if(typeof module!=='undefined')module.exports={softmax,cosine,evaluation,cacheBytes,sampleDistribution};
+if(typeof module!=='undefined')module.exports={softmax,cosine,evaluation,cacheBytes,sampleDistribution,tokenize,searchGuide};

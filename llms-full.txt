@@ -24,7 +24,7 @@ His recent research includes adversarial robustness evaluation of perceptual has
 
 ### Current and Confirmed Roles
 
-- Full-time Substitute Lecturer in Computer Science, Department of Mathematics and Computer Science, John Jay College of Criminal Justice, CUNY (August 2026-present)
+- Full-time Substitute Lecturer in Computer Science, Department of Mathematics and Computer Science, John Jay College of Criminal Justice, CUNY (August 2026-present). In this role, wrote and published the open textbook Understanding AI: From Fundamentals to Intelligent Systems (December 2026, https://doi.org/10.5281/zenodo.25727455)
 - Adjunct Assistant Professor, Division of Computer Science, Mathematics and Science, Lesley H. and William L. Collins College of Professional Studies, St. John's University (September 2026-present; graduate digital forensics)
 - Data Analyst, CUNY Central Office / International Student and Scholar Services (ISSS) (July 2024-present)
 - AI and cybersecurity researcher involved in CUNY-affiliated research activities
@@ -76,7 +76,7 @@ Taught CSCI 271, Introduction to Computing and Programming, and CSCI 272, Object
 - Designed and delivered C++ coursework covering algorithms, control structures, functions, arrays, class design, encapsulation, inheritance, polymorphism, file handling, and multi-file program structure.
 - Organized and led an Object-Oriented Programming Hackathon & CTF focused on debugging, object-oriented reasoning, collaborative problem solving, and applied programming challenges.
 - Integrated Git, GitHub, and Visual Studio Code into course workflows, teaching branching, merge resolution, commit structure, code documentation, and collaborative development practices.
-- Wrote open learning materials, including Understanding AI (a 25-lesson open textbook with browser labs, https://avijitroy.com/docs/understanding-ai/), a 17-chapter Git and GitHub ebook, an interactive source-control guide, C++ setup guides for Windows and macOS, and a guide to using AI responsibly for study.
+- Wrote open learning materials, including a 17-chapter Git and GitHub ebook, an interactive source-control guide, C++ setup guides for Windows and macOS, and a guide to using AI responsibly for study.
 - Developed the full curriculum for CSCI 380, Agentic AI Systems; the course is awaiting enrollment.
 
 #### NLP Research Contributor - Propasafe-Hybrid

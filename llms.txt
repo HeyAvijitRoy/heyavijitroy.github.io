@@ -161,7 +161,7 @@ DFR 711 Fall 2026 official syllabus: https://avijitroy.com/teaching/courses/dfr7
 
 Teaching areas include C++, object-oriented programming, introduction to computing, secure coding practices, memory management, software design, debugging, code documentation, digital forensics, incident response, malware analysis, reverse engineering, threat hunting, AI-assisted software development workflows, and practical cybersecurity awareness.
 
-He publishes free, open learning resources for students, including a Git/GitHub/VS Code interactive guide, a 17-chapter Git ebook, C++ VS Code setup guides for Windows and macOS, a Responsible AI Prompting Guide, and a MITRE ATT&CK Interactive Field Guide (https://avijitroy.com/docs/mitre-attack/). Full list: https://avijitroy.com/teaching/#open-learning-resources
+He publishes free, open learning resources for students, including the open textbook Understanding AI (https://avijitroy.com/docs/understanding-ai/), a Git/GitHub/VS Code interactive guide, a 17-chapter Git ebook, C++ VS Code setup guides for Windows and macOS, a Responsible AI Prompting Guide, and a MITRE ATT&CK Interactive Field Guide (https://avijitroy.com/docs/mitre-attack/). Full list: https://avijitroy.com/teaching/#open-learning-resources
 
 ### Professional Engagement
 
@@ -179,6 +179,7 @@ The page retains a year-grouped timeline that distinguishes active contributions
 
 ### Books
 
+- **Understanding AI: From Fundamentals to Intelligent Systems** (https://avijitroy.com/docs/understanding-ai/) — A free, open textbook by Avijit Roy, version 1.0, published on Zenodo on December 28, 2026 (DOI: https://doi.org/10.5281/zenodo.25727455). 73 pages, 25 lessons, 15 browser labs in the online edition, CC BY 4.0. PDF: https://avijitroy.com/docs/understanding-ai/understanding-ai.pdf
 - **Cybersecurity Fundamentals: A Practical Guide for Everyone** (https://avijitroy.com/books/cybersecurity-fundamentals/) — A general-audience Kindle book by Avijit Roy, available on Amazon (https://www.amazon.com/dp/B0H461R83M). It is a jargon-free guide for everyday internet users covering password security, phishing and scam recognition, identity theft protection, data backup, AI-driven threats, and consumer data-privacy rights. Written for readers with no technical background, including older adults who are frequently targeted by scammers.
 - **Saving Your Work Like a Pro: Git and GitHub for C++ Students** (https://avijitroy.com/docs/git-version-control/) — A free, 17-chapter ebook on Git and GitHub for C++ students. See Open Learning Resources above.
 

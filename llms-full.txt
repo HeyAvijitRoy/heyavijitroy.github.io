@@ -527,6 +527,12 @@ The Professional Engagement page links the following owner-supplied photographs 
 
 ### Books
 
+#### Understanding AI: From Fundamentals to Intelligent Systems
+
+A free, open textbook by Avijit Roy, version 1.0, published on Zenodo on December 28, 2026 (DOI: https://doi.org/10.5281/zenodo.25727455). It is available online at https://avijitroy.com/docs/understanding-ai/ and as a 73-page PDF at https://avijitroy.com/docs/understanding-ai/understanding-ai.pdf, under CC BY 4.0.
+
+The book is written for undergraduates and self-learners. It covers machine learning foundations, how large language models work, fine-tuning, efficient inference, retrieval, tools and agents, and AI security, evaluation, and fairness. It has 25 lessons with everyday analogies, worked examples, figures, self-checks, and 108 references. The online edition adds 15 browser labs.
+
 #### Cybersecurity Fundamentals: A Practical Guide for Everyone
 
 A general-audience nonfiction book by Avijit Roy, published as a Kindle edition on Amazon: https://www.amazon.com/dp/B0H461R83M. Dedicated page: https://avijitroy.com/books/cybersecurity-fundamentals/

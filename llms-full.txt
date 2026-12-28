@@ -682,6 +682,32 @@ This document should not be treated as a complete CV. For full publication histo
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.
 - [Books](https://avijitroy.com/books/cybersecurity-fundamentals/): Cybersecurity Fundamentals: A Practical Guide for Everyone.
 - [MITRE ATT&CK Interactive Field Guide](https://avijitroy.com/docs/mitre-attack/): Free open learning resource for students.
+- [Understanding AI: From Fundamentals to Intelligent Systems](https://avijitroy.com/docs/understanding-ai/): Free open guide to machine learning, language models, AI engineering, security and evaluation, with 25 lessons, 15 browser labs and a PDF book. DOI: 10.5281/zenodo.25727455.
+  - [AI vs Machine Learning vs Deep Learning, Explained](https://avijitroy.com/docs/understanding-ai/ai-vs-machine-learning/)
+  - [Neural Networks Explained: Weights, Bias and ReLU](https://avijitroy.com/docs/understanding-ai/neural-networks/)
+  - [Gradient Descent and Backpropagation, Step by Step](https://avijitroy.com/docs/understanding-ai/gradient-descent/)
+  - [Overfitting and Train, Validation and Test Splits](https://avijitroy.com/docs/understanding-ai/overfitting-and-data-splits/)
+  - [Tokenization in LLMs: How Text Becomes Tokens](https://avijitroy.com/docs/understanding-ai/tokenization/)
+  - [Embeddings and Cosine Similarity, Explained](https://avijitroy.com/docs/understanding-ai/embeddings/)
+  - [Attention and Transformers Explained Simply](https://avijitroy.com/docs/understanding-ai/attention-and-transformers/)
+  - [How LLMs Generate Text: Temperature, Top-k, Top-p](https://avijitroy.com/docs/understanding-ai/next-token-prediction/)
+  - [What Is a Context Window? LLM Limits Explained](https://avijitroy.com/docs/understanding-ai/context-window/)
+  - [Pretraining vs Fine-Tuning: How LLMs Are Trained](https://avijitroy.com/docs/understanding-ai/pretraining-and-fine-tuning/)
+  - [LoRA and QLoRA Explained, with a Parameter Calculator](https://avijitroy.com/docs/understanding-ai/lora-and-qlora/)
+  - [RLHF, DPO and GRPO: How LLMs Learn Preferences](https://avijitroy.com/docs/understanding-ai/rlhf-dpo-and-grpo/)
+  - [Knowledge Distillation: Teacher and Student Models](https://avijitroy.com/docs/understanding-ai/knowledge-distillation/)
+  - [LLM Quantization Explained: 16-bit, 8-bit and 4-bit](https://avijitroy.com/docs/understanding-ai/quantization/)
+  - [KV Cache Explained, with a Memory Calculator](https://avijitroy.com/docs/understanding-ai/kv-cache/)
+  - [Mixture of Experts (MoE) Explained](https://avijitroy.com/docs/understanding-ai/mixture-of-experts/)
+  - [Prompt Engineering and Context Engineering Basics](https://avijitroy.com/docs/understanding-ai/prompt-and-context-engineering/)
+  - [Retrieval-Augmented Generation (RAG) Explained](https://avijitroy.com/docs/understanding-ai/retrieval-augmented-generation/)
+  - [LLM Tool Calling and Function Calling Explained](https://avijitroy.com/docs/understanding-ai/tool-calling/)
+  - [AI Agents, Workflows and MCP Explained](https://avijitroy.com/docs/understanding-ai/ai-agents-and-mcp/)
+  - [AI Hallucinations, Omissions and Grounding](https://avijitroy.com/docs/understanding-ai/ai-hallucinations/)
+  - [Prompt Injection, Data Poisoning and AI Security](https://avijitroy.com/docs/understanding-ai/prompt-injection-and-ai-security/)
+  - [LLM Evaluation: Precision, Recall, F1 and Judges](https://avijitroy.com/docs/understanding-ai/llm-evaluation-and-metrics/)
+  - [AI Bias and Fairness: Why Average Accuracy Misleads](https://avijitroy.com/docs/understanding-ai/bias-and-fairness/)
+  - [Experimental Design and Reproducibility in AI](https://avijitroy.com/docs/understanding-ai/experimental-design/)
 - [Concise LLM context](https://avijitroy.com/llms.txt): Shorter version of this file.
 
 ## Press features

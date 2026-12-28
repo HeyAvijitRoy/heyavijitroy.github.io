@@ -245,6 +245,7 @@ This document should not be treated as a complete CV. For full context, use: htt
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.
 - [Books](https://avijitroy.com/books/cybersecurity-fundamentals/): Cybersecurity Fundamentals: A Practical Guide for Everyone.
 - [MITRE ATT&CK Interactive Field Guide](https://avijitroy.com/docs/mitre-attack/): Free open learning resource for students.
+- [Understanding AI: From Fundamentals to Intelligent Systems](https://avijitroy.com/docs/understanding-ai/): Free open guide to machine learning, language models, AI engineering, security and evaluation, with 25 lessons, 15 browser labs and a PDF book. DOI: 10.5281/zenodo.25727455.
 - [SQL JOIN & Analytical Query Explorer](https://avijitroy.com/docs/sql-join-explorer.html): Interactive teaching tool for SQL joins and analytical queries.
 - [Extended LLM context](https://avijitroy.com/llms-full.txt): Longer version of this file with full role, publication, project, and teaching detail.
 

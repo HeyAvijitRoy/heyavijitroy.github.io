@@ -2284,29 +2284,6 @@ html[data-theme="dark"] .avropi-logo.on-dark {
   font-size: 0.9rem;
 }
 
-.main-site.page-research .scholar-links {
-  margin: 18px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.main-site .scholar-links summary {
-  width: fit-content;
-  gap: 12px;
-  padding: 10px 0;
-  color: var(--brand);
-}
-
-.main-site .scholar-links summary::after {
-  content: "+";
-  font: 1.2rem system-ui;
-}
-
-.main-site .scholar-links[open] summary::after {
-  content: "−";
-}
-
 @media (max-width: 900px) {
   .main-site .research-intro {
     grid-template-columns: minmax(0, 1fr);
@@ -2317,35 +2294,12 @@ html[data-theme="dark"] .avropi-logo.on-dark {
   }
 }
 
-/* Research page profile links (grouped chips) */
-.main-site.page-research .research-profiles {
-  display: grid;
-  gap: 10px;
-  margin: 18px 0 12px;
-}
-
-.main-site.page-research .research-profiles-row {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-}
-
-.main-site.page-research .research-profiles-label {
-  color: var(--muted);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
+/* Research page profile links */
 .main-site.page-research .research-profiles-links {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0;
+  margin: 18px 0 12px;
   padding: 0;
   list-style: none;
 }
@@ -2383,13 +2337,6 @@ html[data-theme="dark"] .avropi-logo.on-dark {
 .main-site.page-research .research-profiles-links a:hover i,
 .main-site.page-research .research-profiles-links a:focus-visible i {
   color: var(--brand);
-}
-
-@media (max-width: 640px) {
-  .main-site.page-research .research-profiles-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
 }
 
 /* Sticky section navigation shared by portfolio indexes. */

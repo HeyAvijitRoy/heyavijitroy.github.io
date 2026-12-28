@@ -386,7 +386,7 @@ def write(path, title, desc, main, graph, site, current='', head='', body_class=
 <meta property="og:image" content="{URL}og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{IMG_ALT}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{URL}og-image.png"><meta name="twitter:image:alt" content="{IMG_ALT}">
 {head}<link rel="icon" href="{up}assets/favicons/favicon.ico?v=20260905" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="{up}assets/favicons/apple-touch-icon.png">
-<link rel="preload" href="{site.base}fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{site.base}style.css"><style>@page{{@bottom-left{{content:"Avijit Roy, Understanding AI{e(footer_name)}"}}@bottom-right{{content:counter(page)}}}}</style><script src="{site.base}labs.js" defer></script>
+<link rel="preload" href="{site.base}fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{site.base}style.css"><style>@page{{@top-left{{content:"{url.removeprefix("https://")}"}}@bottom-left{{content:"Avijit Roy, Understanding AI{e(footer_name)}"}}@bottom-right{{content:counter(page)}}}}</style><script src="{site.base}labs.js" defer></script>
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
 {ANALYTICS}</head>
 <body class="{body_class}" data-base="{site.base}"><a class="skip" href="#main">Skip to content</a>
@@ -469,7 +469,7 @@ graph = [{'@type': ['Book', 'LearningResource'], '@id': URL + '#guide', 'url': U
           'encoding': {'@type': 'MediaObject', 'encodingFormat': 'application/pdf', 'contentUrl': URL + PDF},
           'hasPart': [{'@type': 'LearningResource', 'position': k, 'name': p[1], 'url': f'{URL}{PAGES[p[0]][0]}/', 'description': PAGES[p[0]][2]} for k, (_, _, p) in enumerate(order, 1)],
           'isPartOf': {'@id': 'https://avijitroy.com/#website'}}, breadcrumb(URL)]
-scholar = f'<meta name="citation_title" content="{BOOK}"><meta name="citation_author" content="Roy, Avijit"><meta name="citation_author_orcid" content="{ORCID}"><meta name="citation_publication_date" content="{DATE.replace("-", "/")}"><meta name="citation_publisher" content="Zenodo"><meta name="citation_doi" content="{DOI}"><meta name="citation_public_url" content="{URL}"><meta name="citation_pdf_url" content="{URL}{PDF}"><meta name="citation_language" content="en">\n'
+scholar = f'<meta name="citation_title" content="{BOOK}"><meta name="citation_author" content="Roy, Avijit"><meta name="citation_author_orcid" content="{ORCID}"><meta name="citation_publication_date" content="{DATE.replace("-", "/")}"><meta name="citation_publisher" content="Zenodo"><meta name="citation_doi" content="{DOI}"><meta name="citation_abstract_html_url" content="{URL}"><meta name="citation_pdf_url" content="{URL}{PDF}"><meta name="citation_language" content="en">\n'
 write('', TITLE, DESC, main, graph, hub, '', scholar, 'hub', cover)
 
 # Search index, loaded only when someone searches

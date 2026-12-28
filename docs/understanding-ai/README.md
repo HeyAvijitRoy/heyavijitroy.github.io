@@ -41,4 +41,4 @@ Sources were last checked on December 28, 2026. The parts most likely to change 
 
 ## Cite and reuse
 
-See `CITATION.cff` or "Cite this book" on the front page. Text and figures are CC BY 4.0 (`LICENSE-CONTENT.md`), code is MIT (`LICENSE-CODE.txt`), and the Atkinson Hyperlegible fonts use the SIL Open Font License (`fonts/OFL.txt`). Linked sources keep their own terms. The pages load nothing from other sites, and nothing a learner types is sent anywhere.
+See `CITATION.cff` or "Cite this book" on the front page. Text and figures are CC BY 4.0 (`LICENSE-CONTENT.md`), code is MIT (`LICENSE-CODE.txt`), and the Atkinson Hyperlegible fonts use the SIL Open Font License (`fonts/OFL.txt`). Linked sources keep their own terms. Fonts are served from this folder. Nothing a learner types is sent anywhere.

@@ -217,6 +217,8 @@ BOOK = 'Understanding AI: From Fundamentals to Intelligent Systems'
 ORCID = 'https://orcid.org/0009-0007-8036-0952'
 LICENSE = 'https://creativecommons.org/licenses/by/4.0/'
 CC = f'<a rel="license" href="{LICENSE}">CC BY 4.0</a>'
+# Google Analytics, on the live site only (not in local previews, the book file or the PDF)
+ANALYTICS = '''<script>if(location.hostname==='avijitroy.com'){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-Y4VM6347X4';document.head.append(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y4VM6347X4');}</script>'''
 IMG_ALT = 'Understanding AI: one sentence about how AI works, highlighted in six colors'
 
 order = [(mi, li, p) for mi, _, _, rows in modules for li, p in enumerate(rows, 1)]
@@ -385,7 +387,8 @@ def write(path, title, desc, main, graph, site, current='', head='', body_class=
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{URL}og-image.png"><meta name="twitter:image:alt" content="{IMG_ALT}">
 {head}<link rel="icon" href="{up}assets/favicons/favicon.ico?v=20260905" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="{up}assets/favicons/apple-touch-icon.png">
 <link rel="preload" href="{site.base}fonts/next-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{site.base}style.css"><style>@page{{@bottom-left{{content:"Avijit Roy, Understanding AI{e(footer_name)}"}}@bottom-right{{content:counter(page)}}}}</style><script src="{site.base}labs.js" defer></script>
-<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script></head>
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
+{ANALYTICS}</head>
 <body class="{body_class}" data-base="{site.base}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="{site.base or "./"}">Understanding AI</a><nav aria-label="Site"><a href="{up}">Avijit Roy</a><a href="{up}teaching/">Teaching</a><a href="{site.page("glossary")}">Glossary</a><a href="{site.page("references")}">References</a><a href="{site.base}{PDF}">PDF</a></nav><button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button><button id="theme" type="button" aria-pressed="false">Dark mode</button></header>
 {cover}<div class="layout"><aside class="sidebar" id="sidebar"><nav aria-label="Lessons"><label for="search">Search the guide</label><input id="search" type="search" placeholder="Try “attention”" autocomplete="off"><p id="search-status" role="status"></p><ol id="results" hidden></ol><div class="toc">{toc(site, current)}</div></nav>

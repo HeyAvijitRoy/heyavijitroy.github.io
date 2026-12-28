@@ -1,0 +1,54 @@
+{
+ "text": "Universal Declaration of Human Rights, Articles 1-30",
+ "measured": "2026-12-28",
+ "languages": {
+  "eng": "English",
+  "spa": "Spanish",
+  "hin": "Hindi",
+  "ben": "Bengali"
+ },
+ "utf8_bytes": {
+  "eng": 8286,
+  "spa": 9418,
+  "hin": 22495,
+  "ben": 20763
+ },
+ "tokenizers": [
+  {
+   "label": "OpenAI cl100k_base (older)",
+   "counts": {
+    "eng": 1525,
+    "spa": 2249,
+    "hin": 8350,
+    "ben": 9357
+   }
+  },
+  {
+   "label": "OpenAI o200k_base (newer)",
+   "counts": {
+    "eng": 1524,
+    "spa": 1868,
+    "hin": 2421,
+    "ben": 2598
+   }
+  },
+  {
+   "label": "XLM-RoBERTa",
+   "counts": {
+    "eng": 1723,
+    "spa": 1938,
+    "hin": 2131,
+    "ben": 2369
+   }
+  },
+  {
+   "label": "Qwen3",
+   "counts": {
+    "eng": 1525,
+    "spa": 2211,
+    "hin": 7897,
+    "ben": 8111
+   }
+  }
+ ]
+}

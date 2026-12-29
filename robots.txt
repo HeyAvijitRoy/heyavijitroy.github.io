@@ -23,6 +23,7 @@ Sitemap: https://avijitroy.com/sitemap.xml
 Sitemap: https://avijitroy.com/limo/sitemap.xml
 Sitemap: https://avijitroy.com/HashNow/sitemap.xml
 Sitemap: https://avijitroy.com/JomiMapo/sitemap.xml
+Sitemap: https://avijitroy.com/ny-dmv-bengali-guide/sitemap.xml
 
 # LLM / AI agent context files
 # https://avijitroy.com/llms.txt

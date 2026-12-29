@@ -409,6 +409,10 @@ Website: https://avijitroy.com/JomiMapo/. Measurement guide with sources: https:
 
 OneClickQR is a free, open-source (MIT) QR code generator, built and maintained by Avijit Roy. It makes codes for links, text, email, Wi-Fi, and contact cards in the browser, with custom colors, shapes, and logos, and downloads them as PNG, JPG, or SVG. Website: https://www.oneclickqr.com/. Guides: https://www.oneclickqr.com/wifi-qr-code/, https://www.oneclickqr.com/vcard-qr-code/, and https://www.oneclickqr.com/qr-code-size/. Source: https://github.com/HeyAvijitRoy/OneClickQR.
 
+#### NY DMV Bengali Guide
+
+The NY DMV Bengali Guide is a free study guide by Avijit Roy for Bengali-speaking people who prepare for the New York learner permit test and road test. It explains DMV vocabulary, road signs, New York rules and numbers, examiner commands, and right-of-way in Bengali and simple English, with a mini quiz and common questions answered in Bengali. Its facts were last checked against the DMV website on December 29, 2026. It is not affiliated with, endorsed by, or sponsored by the New York State DMV. Website: https://avijitroy.com/ny-dmv-bengali-guide/. Source: https://github.com/HeyAvijitRoy/ny-dmv-bengali-guide.
+
 #### Bengali Programming Assistance and Low-Resource AI Systems
 
 Avijit Roy's research includes work on Bengali programming support, AI-assisted coding education, and efficient adaptation of language models for low-resource contexts. This is the subject of his NSF ACCESS-funded project (CIS260616), involving iterative dataset refinement, parameter-efficient fine-tuning such as LoRA/QLoRA, and structured multi-stage evaluation targeting beginner-friendly Bengali programming education in low-connectivity environments.
@@ -720,6 +724,7 @@ This document should not be treated as a complete CV. For full publication histo
 - [HashNow](https://avijitroy.com/HashNow/): Free, open-source checksum calculator and verifier that runs in the browser. HashNow has its own file at https://avijitroy.com/HashNow/llms.txt.
 - [Jomi Mapo (জমি মাপ)](https://avijitroy.com/JomiMapo/): Free converter for land measurements in Bangladesh, in Bengali and English. It has its own file at https://avijitroy.com/JomiMapo/llms.txt.
 - [OneClickQR](https://www.oneclickqr.com/): Free QR code generator. It has its own file at https://www.oneclickqr.com/llms.txt.
+- [NY DMV Bengali Guide](https://avijitroy.com/ny-dmv-bengali-guide/): Free guide in Bengali and simple English for the New York learner permit test and road test. Not affiliated with the NY DMV. It has its own file at https://avijitroy.com/ny-dmv-bengali-guide/llms.txt.
 - [Experience](https://avijitroy.com/experience/): Employment history, education, and professional certifications.
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.
 - [Books](https://avijitroy.com/books/cybersecurity-fundamentals/): Cybersecurity Fundamentals: A Practical Guide for Everyone.

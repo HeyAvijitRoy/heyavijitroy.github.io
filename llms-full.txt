@@ -391,6 +391,24 @@ Main capabilities:
 
 Files are hashed on the user's device and are not uploaded. Website: https://avijitroy.com/HashNow/. Guide to verifying checksums on Windows, Mac, and Linux: https://avijitroy.com/HashNow/guide/. Source: https://github.com/HeyAvijitRoy/HashNow.
 
+#### Jomi Mapo (জমি মাপ)
+
+Jomi Mapo is a free, open-source (MIT) web app that converts land measurements used in Bangladesh, built and maintained by Avijit Roy. It is in Bengali and English.
+
+Main capabilities:
+
+- 22 units, including bigha, katha, chotak, decimal, kani, gonda, kora, kranti, til, acre, hectare, and square feet
+- Local sizes of a kani (40, 120, or 160 decimals), bigha, and pakhi, which differ between districts
+- Area from length and width
+- Bengali and English digits
+- Work offline after the first visit
+
+Website: https://avijitroy.com/JomiMapo/. Measurement guide with sources: https://avijitroy.com/JomiMapo/en/guide/. Source: https://github.com/HeyAvijitRoy/JomiMapo.
+
+#### OneClickQR
+
+OneClickQR is a free, open-source (MIT) QR code generator, built and maintained by Avijit Roy. It makes codes for links, text, email, Wi-Fi, and contact cards in the browser, with custom colors, shapes, and logos, and downloads them as PNG, JPG, or SVG. Website: https://www.oneclickqr.com/. Guides: https://www.oneclickqr.com/wifi-qr-code/, https://www.oneclickqr.com/vcard-qr-code/, and https://www.oneclickqr.com/qr-code-size/. Source: https://github.com/HeyAvijitRoy/OneClickQR.
+
 #### Bengali Programming Assistance and Low-Resource AI Systems
 
 Avijit Roy's research includes work on Bengali programming support, AI-assisted coding education, and efficient adaptation of language models for low-resource contexts. This is the subject of his NSF ACCESS-funded project (CIS260616), involving iterative dataset refinement, parameter-efficient fine-tuning such as LoRA/QLoRA, and structured multi-stage evaluation targeting beginner-friendly Bengali programming education in low-connectivity environments.
@@ -700,6 +718,8 @@ This document should not be treated as a complete CV. For full publication histo
 - [Projects](https://avijitroy.com/projects/): Products by AvroPi Labs, and independent software and research projects.
 - [LIMO](https://avijitroy.com/limo/): Free, open-source offline photo organizer with face search for Windows. LIMO has its own file at https://avijitroy.com/limo/llms.txt.
 - [HashNow](https://avijitroy.com/HashNow/): Free, open-source checksum calculator and verifier that runs in the browser. HashNow has its own file at https://avijitroy.com/HashNow/llms.txt.
+- [Jomi Mapo (জমি মাপ)](https://avijitroy.com/JomiMapo/): Free converter for land measurements in Bangladesh, in Bengali and English. It has its own file at https://avijitroy.com/JomiMapo/llms.txt.
+- [OneClickQR](https://www.oneclickqr.com/): Free QR code generator. It has its own file at https://www.oneclickqr.com/llms.txt.
 - [Experience](https://avijitroy.com/experience/): Employment history, education, and professional certifications.
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.
 - [Books](https://avijitroy.com/books/cybersecurity-fundamentals/): Cybersecurity Fundamentals: A Practical Guide for Everyone.

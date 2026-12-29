@@ -376,6 +376,21 @@ Main capabilities:
 
 All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Since version 1.7.3, resetting the library index also erases the deleted face data from the database file. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
 
+#### HashNow
+
+HashNow is a free, open-source (MIT) web app that calculates and verifies file checksums in the browser, built and maintained by Avijit Roy.
+
+Main capabilities:
+
+- SHA-256, SHA-512, SHA-1, and MD5 hashes of files and text
+- Compare a file with a published hash, with the algorithm detected from the hash and the differing parts marked
+- Check many files at once against a checksum file such as SHA256SUMS, or save one
+- Share links that open with the expected hash filled in
+- Read files in small parts, so files larger than 2 GB work
+- Work offline after the first visit
+
+Files are hashed on the user's device and are not uploaded. Website: https://avijitroy.com/HashNow/. Guide to verifying checksums on Windows, Mac, and Linux: https://avijitroy.com/HashNow/guide/. Source: https://github.com/HeyAvijitRoy/HashNow.
+
 #### Bengali Programming Assistance and Low-Resource AI Systems
 
 Avijit Roy's research includes work on Bengali programming support, AI-assisted coding education, and efficient adaptation of language models for low-resource contexts. This is the subject of his NSF ACCESS-funded project (CIS260616), involving iterative dataset refinement, parameter-efficient fine-tuning such as LoRA/QLoRA, and structured multi-stage evaluation targeting beginner-friendly Bengali programming education in low-connectivity environments.
@@ -684,6 +699,7 @@ This document should not be treated as a complete CV. For full publication histo
 - [Teaching](https://avijitroy.com/teaching/): Courses by semester, official syllabi, and open learning resources.
 - [Projects](https://avijitroy.com/projects/): Products by AvroPi Labs, and independent software and research projects.
 - [LIMO](https://avijitroy.com/limo/): Free, open-source offline photo organizer with face search for Windows. LIMO has its own file at https://avijitroy.com/limo/llms.txt.
+- [HashNow](https://avijitroy.com/HashNow/): Free, open-source checksum calculator and verifier that runs in the browser. HashNow has its own file at https://avijitroy.com/HashNow/llms.txt.
 - [Experience](https://avijitroy.com/experience/): Employment history, education, and professional certifications.
 - [Professional Engagement](https://avijitroy.com/professional-engagement/): Invited speaking, facilitation, hackathon judging, community leadership, and delegations.
 - [Books](https://avijitroy.com/books/cybersecurity-fundamentals/): Cybersecurity Fundamentals: A Practical Guide for Everyone.

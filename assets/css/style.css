@@ -2031,6 +2031,32 @@ html[data-theme="dark"] .avropi-logo.on-dark {
   display: block;
 }
 
+/* Brand guide: the logo with the name is never shown under 32px high. */
+.footer-logo-link {
+  display: inline-block;
+  /* Centers the capitals of the 16px footer text on the 32px logo. */
+  vertical-align: -10.4px;
+}
+
+.main-site .foot-flex > p {
+  margin: 0;
+}
+
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
+.footer-logo.on-dark,
+html[data-theme="dark"] .footer-logo.on-light {
+  display: none;
+}
+
+html[data-theme="dark"] .footer-logo.on-dark {
+  display: block;
+}
+
 .avropi-products {
   margin-bottom: 48px;
 }
@@ -2061,9 +2087,42 @@ html[data-theme="dark"] .avropi-logo.on-dark {
   color: var(--brand);
 }
 
+.oss-contributions {
+  margin-top: 48px;
+}
+
+.oss-contribution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: 20px;
+}
+
+.oss-contribution-grid .card {
+  margin: 0;
+}
+
+.main-site .oss-contribution-grid h3 {
+  margin: 0 0 8px;
+}
+
+.oss-contribution-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+
+.main-site .oss-contribution-links .repo-link {
+  float: none;
+  margin: 0;
+  color: var(--brand);
+}
+
 @media (max-width: 720px) {
   .avropi-band,
-  .avropi-product-grid {
+  .avropi-product-grid,
+  .oss-contribution-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -140,6 +140,11 @@ Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which bui
 - Bengali Programming Assistance: NSF ACCESS allocation CIS260616 (PI Avijit Roy) provides 166,664 Indiana Jetstream2 GPU service units and 500 NCSA Delta GPU hours. ACCESS estimates the resource value at $35,929.69. This is an in-kind computing allocation. See https://avijitroy.com/research/#nsf-access-cis260616.
 - Legacy Multi-Agency Intelligence Platform Modernization: Capstone legacy system modernization of an inherited, nonfunctional multi-agency human-trafficking intelligence platform built for an industry partner; migrated the backend from .NET 5 to .NET 9, replaced its paid mapping service with a real-time mapping layer (Google Maps API, SignalR, Hangfire), added the security layer it had never had (Azure AD OAuth2, TLS, field-level encryption, RBAC, audit logging), and deployed the recovered system to Microsoft Azure.
 
+### Open-Source Contributions
+
+- Hayabusa (Yamato Security): Avijit Roy contributed recovery of leftover Windows event log records from chunk slack space to hayabusa-evtx, the tool's Rust EVTX parser. Released in Hayabusa v4.7.0 on December 29, 2026. He is a contributor, not a maintainer. Pull request: https://github.com/Yamato-Security/hayabusa-evtx/pull/108. Release notes: https://github.com/Yamato-Security/hayabusa/releases/tag/v4.7.0.
+- Awesome Bangla NLP Papers: Fixed title matching for papers with Bengali titles and added ORCID-based separation of researchers who share a name, December 2026. Pull requests: https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/pull/7 and https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/pull/8.
+
 ### Teaching
 
 Avijit Roy serves as a full-time Substitute Lecturer in the Department of Mathematics and Computer Science at John Jay College of Criminal Justice, CUNY, teaching undergraduate computer science. He is also an Adjunct Assistant Professor in the Division of Computer Science, Mathematics and Science, Lesley H. and William L. Collins College of Professional Studies, St. John's University, teaching graduate digital forensics. Courses include CSCI 271 (Introduction to Computing and Programming), CSCI 272 (Object-Oriented Programming in C++), CSCI 362 (Databases and Data Mining), CSCI 377 (Computer Algorithms), and DFR 711 (Cyber Forensics & Malware Analysis). He also developed curriculum for CSCI 380 (Agentic AI Systems). He will lead a faculty workshop, "From Classroom to Workplace: Rethinking Career Readiness in the AI Era," at John Jay College Faculty Development Day on January 27, 2027: https://avijitroy.com/professional-engagement/#fdd-2027
@@ -261,6 +266,7 @@ This document should not be treated as a complete CV. For full context, use: htt
 - [Google Scholar](https://scholar.google.com/citations?user=mCpLl1EAAAAJ): Publications and citations.
 - [Semantic Scholar](https://www.semanticscholar.org/author/Avijit-Roy/2154709503): Author profile.
 - [OpenAlex](https://openalex.org/authors/A5129508484): Author profile.
+- [Awesome Bangla NLP](https://awesomebanglanlp.org/author/avijit-roy.html): Author profile listing Bangla NLP papers.
 - [OpenReview](https://openreview.net/profile?id=~Avijit_Roy1): Researcher profile.
 - [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10952068): Preprints.
 - [ResearchGate](https://www.researchgate.net/profile/Avijit-Roy-12): Papers, posters, and slides.

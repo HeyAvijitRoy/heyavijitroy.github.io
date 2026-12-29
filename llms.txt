@@ -260,6 +260,7 @@ This document should not be treated as a complete CV. For full context, use: htt
 - [ORCID](https://orcid.org/0009-0007-8036-0952): Authoritative persistent identifier, 0009-0007-8036-0952.
 - [Google Scholar](https://scholar.google.com/citations?user=mCpLl1EAAAAJ): Publications and citations.
 - [Semantic Scholar](https://www.semanticscholar.org/author/Avijit-Roy/2154709503): Author profile.
+- [OpenAlex](https://openalex.org/authors/A5129508484): Author profile.
 - [OpenReview](https://openreview.net/profile?id=~Avijit_Roy1): Researcher profile.
 - [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10952068): Preprints.
 - [ResearchGate](https://www.researchgate.net/profile/Avijit-Roy-12): Papers, posters, and slides.

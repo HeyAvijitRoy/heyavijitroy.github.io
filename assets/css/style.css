@@ -1989,6 +1989,26 @@ html[data-theme="dark"] body.main-site {
   }
 }
 
+/* ExitNYC: home page feature */
+.app-feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  margin: 0 0 48px;
+}
+
+.app-feature .project-preview {
+  border: 1px solid var(--border);
+}
+
+.app-feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 /* AvroPi Labs: home page band and products on the projects page */
 .avropi-band {
   display: grid;
@@ -3498,6 +3518,35 @@ html[data-theme="dark"] .main-site.page-teaching #courses summary:focus-visible 
 
 .main-site.page-projects #projectGrid .card:hover {
   border-top-color: var(--brand);
+}
+
+/* Keep tags right under the description instead of at the card bottom */
+.main-site.page-projects #projectGrid .card > p {
+  flex-grow: 0;
+  margin-bottom: 0;
+}
+
+.main-site.page-projects #projectGrid .card > .tags {
+  margin-top: 14px;
+}
+
+.main-site .project-more {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.main-site .project-more summary {
+  padding: 4px 0;
+  color: var(--brand);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-site .project-more p {
+  margin: 6px 0 0;
 }
 
 .main-site .repo-link {
@@ -5508,7 +5557,7 @@ html[data-theme="dark"] .appointments .role-logo-cuny {
   font-weight: 600;
 }
 
-.main-site.page-projects #projectGrid .card:not(#limo) .project-preview {
+.main-site.page-projects #projectGrid .card:not(#limo, #exitnyc) .project-preview {
   margin-bottom: 18px;
   border: 1px solid var(--border);
 }
@@ -5703,7 +5752,7 @@ html[data-theme="dark"] .appointments .role-logo-cuny {
   display: none;
 }
 
-.main-site.page-projects #projectGrid #limo:not([hidden]) {
+.main-site.page-projects #projectGrid :is(#limo, #exitnyc):not([hidden]) {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -5714,7 +5763,7 @@ html[data-theme="dark"] .appointments .role-logo-cuny {
   background: var(--surface-raised);
 }
 
-.main-site #limo h3 {
+.main-site :is(#limo, #exitnyc) h3 {
   font-size: 2.2rem;
 }
 
@@ -5793,7 +5842,8 @@ html[data-theme="dark"] .appointments .role-logo-cuny {
 
 @media (max-width: 900px) {
   .main-site .index-hero:has(> .index-hero-photo),
-  .main-site.page-projects #projectGrid #limo:not([hidden]) {
+  .main-site.page-projects #projectGrid :is(#limo, #exitnyc):not([hidden]),
+  .app-feature {
     grid-template-columns: minmax(0, 1fr);
   }
 

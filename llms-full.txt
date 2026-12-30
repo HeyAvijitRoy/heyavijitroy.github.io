@@ -374,7 +374,22 @@ Main capabilities:
 - Saved people, side-by-side comparison, favorites, and review of exact and visually similar duplicates
 - EXIF details such as capture date, camera, lens, and exposure
 
-All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Since version 1.7.3, resetting the library index also erases the deleted face data from the database file. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
+All indexing, face comparison, and metadata reading happen on the user's PC; photos are not uploaded. Since version 1.7.3, resetting the library index also erases the deleted face data from the database file. Install with the Windows Package Manager: `winget install AvijitRoy.LIMO`. Website: https://avijitroy.com/limo/. User guide: https://avijitroy.com/limo/guide/. Source: https://github.com/HeyAvijitRoy/limo.
+
+#### ExitNYC
+
+ExitNYC is a free New York City subway web app by Avijit Roy, published by AvroPi Labs. It shows which street exit is closest to where a rider is going.
+
+Main capabilities:
+
+- Closest street exit to an address, place, or corner, across 448 stations
+- Live train times, live bus times, and MTA service changes
+- Trip planner that shows where to change trains
+- Subway map with live trains that can be saved for offline use
+- Elevator and escalator outages, step-free access, and planned weekend and overnight work
+- Station search and exits that work without a signal; no account
+
+It is built with React Native (Expo), TypeScript, and Cloudflare Workers, using open data from the MTA, New York City, and OpenStreetMap. Distances to exits are straight lines, not walking routes. ExitNYC is independent and not affiliated with or endorsed by the MTA. Website: https://exitnyc.app/. What's new: https://exitnyc.app/features.
 
 #### HashNow
 
@@ -721,6 +736,7 @@ This document should not be treated as a complete CV. For full publication histo
 - [Teaching](https://avijitroy.com/teaching/): Courses by semester, official syllabi, and open learning resources.
 - [Projects](https://avijitroy.com/projects/): Products by AvroPi Labs, and independent software and research projects.
 - [LIMO](https://avijitroy.com/limo/): Free, open-source offline photo organizer with face search for Windows. LIMO has its own file at https://avijitroy.com/limo/llms.txt.
+- [ExitNYC](https://exitnyc.app/): Free NYC subway exit finder with live train times, a trip planner and an offline map. Not affiliated with the MTA. It has its own file at https://exitnyc.app/llms.txt.
 - [HashNow](https://avijitroy.com/HashNow/): Free, open-source checksum calculator and verifier that runs in the browser. HashNow has its own file at https://avijitroy.com/HashNow/llms.txt.
 - [Jomi Mapo (জমি মাপ)](https://avijitroy.com/JomiMapo/): Free converter for land measurements in Bangladesh, in Bengali and English. It has its own file at https://avijitroy.com/JomiMapo/llms.txt.
 - [OneClickQR](https://www.oneclickqr.com/): Free QR code generator. It has its own file at https://www.oneclickqr.com/llms.txt.

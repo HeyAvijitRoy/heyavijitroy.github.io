@@ -399,7 +399,7 @@
             "item": {
               "@type": "SoftwareSourceCode",
               "name": "hayabusa-evtx",
-              "description": "The Rust EVTX parser used by Yamato Security's Hayabusa. Avijit Roy contributed recovery of leftover Windows event log records from chunk slack space, released in Hayabusa v4.7.0.",
+              "description": "The Rust EVTX parser used by Yamato Security's Hayabusa. Avijit Roy contributed recovery of leftover Windows event log records from chunk slack space, released in Hayabusa v4.7.0, and recovery of records from chunks whose headers were reset or cleared, merged in December 2026.",
               "url": "https://github.com/Yamato-Security/hayabusa-evtx",
               "codeRepository": "https://github.com/Yamato-Security/hayabusa-evtx",
               "programmingLanguage": "Rust",
@@ -828,9 +828,10 @@
       <div class="oss-contribution-grid">
         <article class="card" id="hayabusa-contribution">
           <h3>Hayabusa (Yamato Security)</h3>
-          <p class="muted">Hayabusa is a forensics timeline and threat-hunting tool for Windows event logs. I contributed recovery of leftover event log records from chunk slack space to its Rust EVTX parser. Released in Hayabusa v4.7.0, December 2026.</p>
+          <p class="muted">Hayabusa is a forensics timeline and threat-hunting tool for Windows event logs. I contributed recovery of leftover event log records from chunk slack space to its Rust EVTX parser, released in Hayabusa v4.7.0, December 2026. A second contribution, merged the same month, recovers records from chunks whose headers were reset or cleared.</p>
           <div class="oss-contribution-links">
             <a class="repo-link" href="https://github.com/Yamato-Security/hayabusa-evtx/pull/108" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Pull request #108<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="repo-link" href="https://github.com/Yamato-Security/hayabusa-evtx/pull/112" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Pull request #112<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="repo-link" href="https://github.com/Yamato-Security/hayabusa/releases/tag/v4.7.0" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> v4.7.0 release notes<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>

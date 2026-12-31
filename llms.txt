@@ -147,7 +147,7 @@ Avijit Roy and Proma Roy co-founded AvroPi Labs (https://avropi.com/), which bui
 
 ### Open-Source Contributions
 
-- Hayabusa (Yamato Security): Avijit Roy contributed recovery of leftover Windows event log records from chunk slack space to hayabusa-evtx, the tool's Rust EVTX parser. Released in Hayabusa v4.7.0 on December 29, 2026. He is a contributor, not a maintainer. Pull request: https://github.com/Yamato-Security/hayabusa-evtx/pull/108. Release notes: https://github.com/Yamato-Security/hayabusa/releases/tag/v4.7.0.
+- Hayabusa (Yamato Security): Avijit Roy contributed recovery of leftover Windows event log records from chunk slack space to hayabusa-evtx, the tool's Rust EVTX parser. Released in Hayabusa v4.7.0 on December 29, 2026. A second contribution, merged into hayabusa-evtx on December 30, 2026, recovers records from chunks whose headers were reset or cleared. He is a contributor, not a maintainer. Pull requests: https://github.com/Yamato-Security/hayabusa-evtx/pull/108 and https://github.com/Yamato-Security/hayabusa-evtx/pull/112. Release notes: https://github.com/Yamato-Security/hayabusa/releases/tag/v4.7.0.
 - Awesome Bangla NLP Papers: Fixed title matching for papers with Bengali titles and added ORCID-based separation of researchers who share a name, December 2026. Pull requests: https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/pull/7 and https://github.com/sakhadib/Awesome-Bangla-NLP-Papers/pull/8.
 
 ### Teaching

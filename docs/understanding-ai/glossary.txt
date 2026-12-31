@@ -1,19 +1,28 @@
+Activation function|neurons|The last step of a neuron, which lets a network follow patterns that are not straight lines. ReLU is a common one.
 Agent|agents|A system in which a model chooses its next action from a goal and what it has observed so far.
 Attention|attention|A calculation that lets each token draw information from other tokens, weighted by relevance.
 Backpropagation|training|The method used to compute how a small change in each weight would change the loss.
-Bias|fairness|A systematic error that affects some people or cases more than others.
+Batch|training|A small group of examples used for one update of the weights.
+Bias (in a neuron)|neurons|A learned number that a neuron adds to its weighted sum.
+Bias (in a system)|fairness|A systematic error that affects some people or cases more than others.
 Causal mask|attention|A rule that stops a token from using tokens that come after it.
+Chain rule|training|The rule that slopes multiply along a path. Backpropagation uses it.
+Conditional probability|probability|How likely something is, given something you already know.
 Context window|context|The maximum number of tokens a model can process at once.
 Cosine similarity|embeddings|A score from −1 to 1 for how closely two vectors point in the same direction.
 Data leakage|generalization|When information that would not be available in real use influences training or evaluation.
 Distillation|distillation|Training one model to imitate the useful behavior of another.
+Dot product|vectors|Multiply the numbers in matching places of two vectors, then add the results.
 DPO|preferences|Direct preference optimization. Training directly on pairs of better and worse answers.
 Embedding|embeddings|A list of numbers that represents an item so that related items can be compared.
+Epoch|training|One full pass through the training examples.
 Fairness|fairness|How the benefits and errors of a system are shared across groups of people.
 Fine-tuning|pretraining|Further training of an existing model on examples of a particular task.
 Generalization|generalization|How well a model performs on examples it has not seen.
+Gradient|slope|The list of slopes of a function, one for each input.
 Gradient descent|training|Repeatedly moving weights a small step in the direction that lowers the loss.
 Hallucination|hallucinations|Generated content that is false or not supported by the relevant evidence.
+Hyperparameter|generalization|A setting that you choose rather than one the model learns, such as the learning rate.
 Inference|ai-ml|Using a trained model to produce an output.
 KV cache|kv-cache|Stored keys and values from earlier tokens, kept so they are not computed again.
 Learning rate|training|The number that sets how large each weight update is.
@@ -21,20 +30,28 @@ LLM|ai-ml|Large language model. A model trained on large amounts of text to proc
 Logits|generation|The raw scores a model gives each possible next token before they become probabilities.
 LoRA|lora|Low-rank adaptation. Training two small matrices instead of a full weight matrix.
 Loss|training|A number that measures how far predictions are from their targets.
+Matrix|vectors|A table of numbers with rows and columns.
 MCP|agents|Model Context Protocol. An open protocol for connecting AI applications to tools and data.
 Mixture of experts|moe|A layer with several subnetworks in which only a few are used for each token.
 Overfitting|generalization|Fitting the training data so closely that performance on new data suffers.
 Parameter|neurons|A number inside the model that is learned during training. Weights and biases are parameters.
 Precision|evaluation|Of the cases a system marked positive, the fraction that really are.
+Probability distribution|probability|All the possible outcomes with their probabilities, which add up to 1.
 Prompt injection|security|Untrusted text that tries to redirect what a model does.
 Quantization|quantization|Storing numbers with fewer bits to save memory.
 RAG|rag|Retrieval-augmented generation. Finding relevant passages and giving them to the model with the question.
 Reasoning model|generation|A model trained to generate intermediate steps before its final answer.
 Recall|evaluation|Of the cases that really are positive, the fraction the system found.
 RLHF|preferences|Reinforcement learning from human feedback. Training with rewards learned from human preferences.
+Slope|slope|How much an output changes for a small change in the input.
 Softmax|generation|A formula that turns a list of scores into probabilities that add up to 1.
 Super Intelligence (SI)|ai-ml|The name that a September 2026 executive order told US federal agencies to use in place of “Artificial Intelligence”. It is not the same as “superintelligence” in research, which means a hypothetical system far beyond human ability.
+Supervised learning|ai-ml|Learning from examples that come with the right answer.
 Temperature|generation|A setting that makes the choice of next token more predictable or more varied.
 Token|tokenization|A unit of text in a model’s vocabulary, such as a word, part of a word or a byte.
 Tool calling|tools|A model’s structured request for the application to run a function on its behalf.
 Transformer|attention|The neural network design, built around attention, used by most current language models.
+Underfitting|generalization|Doing poorly even on the training examples.
+Unsupervised learning|ai-ml|Finding structure in examples that have no labels.
+Vector|vectors|A list of numbers in a fixed order.
+Weight|neurons|A learned number that sets how much an input counts.

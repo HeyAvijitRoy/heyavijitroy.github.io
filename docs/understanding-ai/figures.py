@@ -69,6 +69,24 @@ def loss_chart():
     return svg(360, 212, 'Loss after each update for two learning rates', body)
 
 
+def backprop_chart():
+    """Two weights in a row: values go right along the top, slopes come back along the bottom."""
+    box = lambda x, a, b, c='sh': f'<rect class="{c}" x="{x}" y="62" width="62" height="46" rx="5"/>' + text(x + 31, 81, a, 'middle') + text(x + 31, 99, b, 'middle')
+    def arrow(x1, x2, y, cls='ar'):
+        d = 1 if x2 > x1 else -1
+        return (f'<path class="tr" style="stroke-dasharray:none" d="M{x1} {y}L{x2 - 7 * d} {y}"/>' if d > 0 else f'<path class="wn" d="M{x1} {y}L{x2 - 7 * d} {y}"/>') + f'<path class="{"arh" if d > 0 else "wnp"}" d="M{x2} {y}L{x2 - 9 * d} {y - 5}L{x2 - 9 * d} {y + 5}z"/>'
+    X = [6, 142, 278, 414]
+    body = box(X[0], 'input', 'x = 2') + box(X[1], 'hidden', 'h = 1') + box(X[2], 'output', 'y = 3', 'shm') + box(X[3], 'loss', '4')
+    for i, s in enumerate(['× w₁ = 0.5', '× w₂ = 3', 'target 5']):
+        body += arrow(X[i] + 66, X[i + 1] - 4, 85) + text((X[i] + X[i + 1] + 62) / 2, 50, s, 'middle')
+    body += text(6, 18, 'Forward: values')
+    for a, b, s in ((445, 309, ''), (309, 173, '')):
+        body += arrow(a - 4, b + 4, 132)
+    body += arrow(169, 110, 132)
+    body += text(309, 156, 'slope −4', 'middle', 'wnt') + text(173, 156, 'slope −12', 'middle', 'wnt') + text(241, 182, 'w₂: −4 × h = −4', 'middle', 'wnt') + text(92, 182, 'w₁: −12 × x = −24', 'middle', 'wnt') + text(476, 200, 'Backward: slopes', 'end', 'wnt')
+    return svg(482, 206, 'Two-layer example. Forward: x is 2, h is 1, y is 3, loss is 4. Backward: the slope at y is minus 4, at h minus 12, for w2 minus 4 and for w1 minus 24.', body)
+
+
 def fit_chart():
     tr = [(40 + i * 3, 25 + 130 * (1 - exp(-i / 22))) for i in range(101)]
     va = [(40 + i * 3, 25 + 105 * (1 - exp(-i / 18)) - max(0, i - 42) ** 2 * .017) for i in range(101)]
@@ -119,7 +137,8 @@ FIGURES = {
                'Each field sits inside the one around it. A language model is AI, but most kinds of AI are not language models.', False)],
     'neurons': [('<div class="neuron-figure"><div><span class="node">x₁ = 2</span><span class="node">x₂ = 3</span><span class="node">bias</span></div><div class="connectors"><span>× 0.5 →</span><span>× −0.2 →</span><span>+ 0.1 →</span></div><div class="node">Σ = 0.5</div><span aria-hidden="true">→</span><div class="node emphasis">ReLU = 0.5</div></div>',
                  'One neuron, worked through: 2 × 0.5 + 3 × −0.2 + 0.1 = 0.5. ReLU leaves positive numbers unchanged, so the output is 0.5.', False)],
-    'training': [(loss_chart(), 'The same problem with two learning rates, both starting at a loss of 9. After five updates the loss is about 0.009 at rate 0.25 and about 55.7 at rate 1.1.', False)],
+    'training': [(loss_chart(), 'The same problem with two learning rates, both starting at a loss of 9. After five updates the loss is about 0.009 at rate 0.25 and about 55.7 at rate 1.1.', False),
+                 (backprop_chart(), 'Backpropagation through two layers. Read the top row from left to right, then the bottom row from right to left. Each slope is the one before it, multiplied by the number on the other side of the multiplication.', True)],
     'generalization': [(fit_chart(), 'An illustrative sketch, not measured data. Training loss keeps falling, but validation loss turns upward once the model starts to overfit. Early stopping saves the version of the model at the dashed line, where validation loss is lowest.', False)],
     'tokenization': [
         (token_row('Teaching AI!', [('Teaching', 121858), (' AI', 20837), ('!', 0)]) + token_row('আমি ভালো আছি (Bengali for “I am well”)', [('আমি', 154271), (' ভালো', 82366), (' আ', 4000), ('ছি', 103019)], True),

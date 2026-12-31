@@ -929,5 +929,38 @@
   "venue": "Preprint, arXiv:2608.12278",
   "url": "https://arxiv.org/abs/2608.12278",
   "short": "Structural Silence (Roy & Roy, 2026)"
+ },
+ "mml": {
+  "authors": "Deisenroth, Faisal, Ong",
+  "year": "2020",
+  "title": "Mathematics for Machine Learning",
+  "venue": "Cambridge University Press (free online edition)",
+  "url": "https://mml-book.github.io/",
+  "short": "Mathematics for Machine Learning (Deisenroth et al., 2020)",
+  "cite": "Deisenroth, M. P., Faisal, A. A., & Ong, C. S."
+ },
+ "openstax-derivative": {
+  "authors": "OpenStax",
+  "year": "n.d.",
+  "title": "Calculus Volume 1, Section 3.1: Defining the Derivative",
+  "venue": "OpenStax",
+  "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+  "short": "Defining the Derivative (OpenStax Calculus)"
+ },
+ "openstax-probability": {
+  "authors": "OpenStax",
+  "year": "n.d.",
+  "title": "Introductory Statistics, Section 3.1: Terminology",
+  "venue": "OpenStax",
+  "url": "https://openstax.org/books/introductory-statistics/pages/3-1-terminology",
+  "short": "Probability terminology (OpenStax Statistics)"
+ },
+ "pytutorial": {
+  "authors": "Python Software Foundation",
+  "year": "n.d.",
+  "title": "An Informal Introduction to Python",
+  "venue": "The Python Tutorial",
+  "url": "https://docs.python.org/3/tutorial/introduction.html",
+  "short": "An Informal Introduction to Python"
  }
 }

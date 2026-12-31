@@ -1,0 +1,9 @@
+formulas|30|December 30, 2026|A letter in a formula is a blank for a number. // Subscripts are labels, raised numbers are powers, and Σ means add them all up. // Put in the numbers, then follow the usual order of calculation.
+vectors|35|December 30, 2026|A vector is a list of numbers in a fixed order. // A dot product multiplies matching places and adds the results. // Both vectors must have the same dimension.
+slope|40|December 30, 2026|Slope is the change in output divided by the change in input. // Its sign tells you which way to move to go down. // A gradient is a list of slopes, one for each input.
+probability|40|December 30, 2026|Probabilities run from 0 to 1, and those of all possible outcomes add up to 1. // Small samples can be far from the true probability. // A conditional probability uses something you already know.
+python|40|December 30, 2026|Python runs a program from top to bottom and counts positions from 0. // A `for` loop repeats its indented lines. // Predict the output before you run a program.
+ai-ml|30||Machine learning finds patterns in examples. Rule-based AI follows rules that people wrote. // An LLM is one kind of deep learning, inside machine learning, inside AI. // Training sets the parameters. Inference uses them.
+neurons|35||A neuron multiplies inputs by weights, adds them up and adds a bias. // ReLU keeps positive totals and turns negative ones into 0. // Weights and biases are learned. Together they are the parameters.
+training|60||The loss says how wrong the model is. // Gradient descent moves each weight a small step against its slope. // Backpropagation finds the slopes by working backward from the loss. // A learning rate that is too large can make the loss grow.
+generalization|40||Fit on the training set, choose with the validation set, and use the test set once. // A large gap between training and validation results is a sign of overfitting. // Keep related records on the same side of the split.

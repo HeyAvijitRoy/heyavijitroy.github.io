@@ -23,12 +23,27 @@ function descentPlot(ws){
   const seen=ws.slice(-12).filter(w=>w>=-1&&w<=7).map(w=>[X(w),Y((w-3)**2)]), last=ws[ws.length-1], inside=last>=-1&&last<=7;
   return svg(360,190,'Loss curve with recent weights marked',path([[20,165],[345,165]],'ax')+path(curve,'cv')+(seen.length>1?path(seen,'tr'):'')+seen.map(([x,y],i)=>'<circle class="'+(inside&&i===seen.length-1?'now':'pt')+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(inside&&i===seen.length-1?7:4)+'"/>').join('')+'<text x="345" y="184" text-anchor="end">weight w (minimum at 3)</text><text x="60" y="16">loss</text>')+(inside?'':'<p><strong>The weight has left the plotted range.</strong></p>');
 }
+function slopePlot(w,h){
+  const X=v=>30+(v+1)*37.5, Y=l=>165-l*9, L=v=>(v-3)**2, curve=[], m=slopeEstimate(w,h), ends=[-1,8].map(v=>[v,L(w)+m*(v-w)]);
+  for(let v=-1;v<=7;v+=.1)curve.push([X(v),Y(L(v))]);
+  // Keep the straight line inside the plot.
+  const clip=([v,l])=>{const y=Math.max(-1.5,Math.min(17,l));return m&&y!==l?[w+(y-L(w))/m,y]:[v,l];};
+  return svg(360,190,'Loss curve with a straight line through the chosen point',path([[20,165],[345,165]],'ax')+path(curve,'cv')+path(ends.map(clip).map(([v,l])=>[X(v),Y(l)]),'tr')+'<circle class="now" cx="'+X(w)+'" cy="'+Y(L(w))+'" r="7"/><text x="345" y="184" text-anchor="end">weight w</text><text x="60" y="16">loss</text>');
+}
 function vectorPlot(q,docs){
   const X=v=>135+v*115, Y=v=>130-v*105, place={'Car maintenance':[11,14,'start'],'Bus schedules':[4,-12,'end'],'Cycling':[0,21,'middle'],'Cooking':[11,4,'start']};
   return svg(385,260,'Query and document vectors on two feature axes',path([[X(-1.1),Y(0)],[X(1.1),Y(0)]],'ax')+path([[X(0),Y(-1.15)],[X(0),Y(1.15)]],'ax')+docs.map(([n,[x,y]])=>{const [dx,dy,anchor]=place[n];return path([[X(0),Y(0)],[X(x),Y(y)]],'ax')+'<circle class="doc" cx="'+X(x)+'" cy="'+Y(y)+'" r="6"/><text x="'+(X(x)+dx)+'" y="'+(Y(y)+dy)+'" text-anchor="'+anchor+'">'+esc(n)+'</text>';}).join('')+path([[X(0),Y(0)],[X(q[0]),Y(q[1])]],'cv')+'<circle class="now" cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="8"/>')+'<p>The filled dot is your query. Transport runs across and food runs up.</p>';
 }
 const norm = v => Math.hypot(...v);
 const cosine = (a,b) => norm(a)*norm(b) ? a.reduce((s,x,i)=>s+x*b[i],0)/(norm(a)*norm(b)) : NaN;
+const dot = (a,b) => a.reduce((s,x,i)=>s+x*b[i],0);
+const slopeEstimate = (w,h) => ((w+h-3)**2-(w-3)**2)/h;
+// A small seeded generator, so the first roll is the same on every visit and in print.
+function rollDice(n,seed){
+  const counts=[0,0,0,0,0,0];let a=seed>>>0;
+  for(let i=0;i<n;i++){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);counts[Math.floor(((t^(t>>>14))>>>0)/4294967296*6)]++;}
+  return counts;
+}
 const safeNumber = el => {const value=el.valueAsNumber; return Number.isFinite(value)?Math.max(+el.min,Math.min(+el.max,value)):Math.max(0,+el.min);};
 function values(lab){
   const result={};
@@ -60,6 +75,18 @@ function sampleDistribution(t,k){
 function render(lab,state){
  const v=values(lab), kind=lab.dataset.lab, out=lab.querySelector('.lab-result');let html='';
  switch(kind){
+ case 'dot': {
+   const scores=[80,70,90],w=[v.a,v.b,v.c],total=dot(scores,w),sum=v.a+v.b+v.c,names=['Homework','Midterm','Final'];
+   html=stats([['Dot product',fmt(total)],['Weights add up to',fmt(sum)]])+bars(names.map((n,i)=>[n+': '+scores[i]+' × '+fmt(w[i]),scores[i]*w[i]/90,fmt(scores[i]*w[i])]))+'<p>'+(Math.abs(sum-1)<1e-9?'The weights add up to 1, so the result is a grade out of 100.':'The weights do not add up to 1, so the result is a score, not a grade out of 100. The weights inside a neuron do not need to add up to 1.')+'</p>';break;
+ }
+ case 'slope': {
+   const h=Number(v.h),m=slopeEstimate(v.w,h),exact=2*(v.w-3);
+   html=stats([['Loss at w',fmt((v.w-3)**2,4)],['Estimated slope',fmt(m,4)],['Exact slope 2(w−3)',fmt(exact,4)]])+slopePlot(v.w,h)+'<p>'+(exact>0?'The slope is positive, so lowering w lowers the loss.':exact<0?'The slope is negative, so raising w lowers the loss.':'The slope is zero. This is the bottom of the curve.')+'</p>';break;
+ }
+ case 'dice': {
+   const n=Number(v.n),counts=rollDice(n,state.seed);
+   html=bars(counts.map((c,i)=>['Face '+(i+1),c/n,percent(c/n)]))+'<p>Largest distance from 16.67%: '+fmt(Math.max(...counts.map(c=>Math.abs(c/n-1/6)))*100)+' percentage points.</p>';break;
+ }
  case 'neuron': {
    const z=2*v.a+3*v.b+v.c;html=stats([['Weighted sum',fmt(z)],['ReLU output',fmt(Math.max(0,z))]])+reluPlot(z)+'<p>z = 2 × '+fmt(v.a)+' + 3 × '+fmt(v.b)+' + '+fmt(v.c)+'</p>';break;
  }
@@ -118,13 +145,14 @@ function render(lab,state){
  out.innerHTML=html;
 }
 function initializeLab(lab){
-  const state={w:0,steps:0,history:[9],ws:[0]};
+  const state={seed:1,w:0,steps:0,history:[9],ws:[0]};
   const redraw=()=>render(lab,state);
   lab.addEventListener('input',()=>{delete state.sample;redraw();});
   lab.addEventListener('click',event=>{
     const btn=event.target.closest('button');if(!btn)return;
     if(btn.dataset.text!==undefined)lab.querySelector('textarea').value=btn.dataset.text;
     const action=btn.dataset.action,v=values(lab);
+    if(action==='roll')state.seed=Math.floor(Math.random()*4294967296);
     if(action==='reset'){state.w=0;state.steps=0;state.history=[9];state.ws=[0];}
     if(lab.dataset.lab==='descent'&&(action==='step'||action==='run')){
       const n=action==='run'?6:1;for(let i=0;i<n&&state.steps<100;i++){state.w-=v.rate*2*(state.w-3);state.steps++;state.history.push((state.w-3)**2);state.ws.push(state.w);}
@@ -161,7 +189,7 @@ function initializeCopy(){
 }
 function initializePrint(){
   let closed=[];
-  window.addEventListener('beforeprint',()=>{document.querySelectorAll('.lab').forEach(describeLab);closed=[...document.querySelectorAll('.check:not([open]),.code-example:not([open])')];closed.forEach(d=>d.open=true);});
+  window.addEventListener('beforeprint',()=>{document.querySelectorAll('.lab').forEach(describeLab);closed=[...document.querySelectorAll('details.check:not([open]),.code-example:not([open]),.deeper:not([open])')];closed.forEach(d=>d.open=true);});
   window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
   document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
 }
@@ -169,8 +197,8 @@ function initializeBook(){
   document.querySelectorAll('.lab').forEach(describeLab);
   document.querySelectorAll('.code-example').forEach(d=>d.open=true);
   const wanted=new URLSearchParams(location.search).get('module');
-  if(!/^[1-6]$/.test(wanted||''))return;
-  document.querySelectorAll('main>:not(#module-'+wanted+')').forEach(x=>x.remove());
+  if(!/^[0-6]$/.test(wanted||''))return;
+  document.querySelectorAll('main>:not(#module-'+wanted+'):not(#solutions-'+wanted+')').forEach(x=>x.remove());
   document.title='Understanding AI, module '+wanted;
   document.fonts.ready.then(()=>setTimeout(()=>window.print(),300));
 }
@@ -236,4 +264,4 @@ function init(){
   initializeMenu();initializeProgress(base);initializeSearch(base);
 }
 if(typeof document!=='undefined')init();
-if(typeof module!=='undefined')module.exports={softmax,cosine,evaluation,cacheBytes,sampleDistribution,tokenize,searchGuide};
+if(typeof module!=='undefined')module.exports={dot,slopeEstimate,rollDice,softmax,cosine,evaluation,cacheBytes,sampleDistribution,tokenize,searchGuide};

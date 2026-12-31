@@ -13,7 +13,8 @@ from pypdf import PdfReader, PdfWriter
 
 root = Path(__file__).parent
 code = (root / 'build.py').read_text(encoding='utf-8')
-DOI = re.search(r"^DOI = '(.+)'", code, re.M)[1]
+DOI = re.search(r"^DOI = '([^']+)'", code, re.M)[1]
+VERSION = re.search(r"^VERSION, DATE, CHECKED = '([^']+)'", code, re.M)[1]
 TITLE = 'Understanding AI: From Fundamentals to Intelligent Systems'
 
 
@@ -38,7 +39,7 @@ with sync_playwright() as p:
     browser.close()
 
 writer = PdfWriter(clone_from=second)
-writer.add_metadata({'/Title': TITLE, '/Author': 'Avijit Roy', '/Subject': f'Open educational resource, version 1.0. https://doi.org/{DOI}. CC BY 4.0',
+writer.add_metadata({'/Title': TITLE, '/Author': 'Avijit Roy', '/Subject': f'Open educational resource, version {VERSION}. https://doi.org/{DOI}. CC BY 4.0',
                      '/Keywords': 'artificial intelligence, machine learning, large language models, tokenization, AI agents, AI security, open educational resource'})
 out = root / 'understanding-ai.pdf'
 try:

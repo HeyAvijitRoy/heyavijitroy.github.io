@@ -1,6 +1,6 @@
 # Understanding AI: From Fundamentals to Intelligent Systems
 
-An open textbook and interactive guide to modern AI by Avijit Roy: 25 lessons, 15 browser labs, 26 numbered figures, five optional Python exercises, a glossary and a capstone project.
+An open textbook and interactive guide to modern AI by Avijit Roy: 30 lessons, 18 browser labs, 27 numbered figures, six optional Python exercises, a glossary and a capstone project.
 
 - Read online: https://avijitroy.com/docs/understanding-ai/
 - PDF: `understanding-ai.pdf`
@@ -13,12 +13,15 @@ An open textbook and interactive guide to modern AI by Avijit Roy: 25 lessons, 1
 | `lessons.txt` | Lesson text. Modules start with `@`; lesson fields are separated by the pipe character. |
 | `sources.json` | Every outside source. The reference list is built from it. |
 | `analogies.txt` | One everyday comparison per lesson and where it breaks down, separated by the pipe character. |
+| `extras.txt` | For lessons in the self-study layout: minutes, date the sources were checked, and recap points. A lesson listed here uses that layout. |
+| `exercises.txt` | Lesson id, level, question, hint and solution. Rows that start with `@` belong to the check at the end of a module, and their second field is the lesson to review. |
+| `boxes.txt` | Lesson id, kind (`note` or `deeper`), title and text. `deeper` boxes are optional reading. |
 | `glossary.txt` | Term, lesson id and definition, separated by the pipe character. |
 | `figures.py` | Numbered figures and their captions. |
 | `build.py` | Page templates, lesson addresses and search descriptions, lab controls and the source of the Python exercises. |
 | `labs.js`, `style.css` | Lab calculations, page behavior and design, including print styles. |
 
-In lesson text and captions, `[words](source-key)` links to an entry in `sources.json`, backticks mark formulas, and ` // ` starts a new paragraph.
+In lesson text and captions, `[words](source-key)` links to an entry in `sources.json`, backticks mark formulas, `{lesson-id}` links to another lesson with its current number, and ` // ` starts a new paragraph.
 
 ## Build
 
